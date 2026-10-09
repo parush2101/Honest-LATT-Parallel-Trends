@@ -72,11 +72,15 @@ for c in cgrid:
 # bootstrap
 B=500
 poolB=defaultdict(list); credB=defaultdict(list); attB=[]; lattB=[]; divB=[]; pathB=[]
+preB=defaultdict(list); mpsB=defaultdict(list)
 for b in range(B):
     sm={g:[random.choice(byco[g]) for _ in byco[g]] for g in cohorts}
     ntb=[random.choice(NT) for _ in NT]; nt=ntser(ntb)
     pp=eventpath(sm,nt,cohorts); cc=eventpath(sm,nt,CRED)
     for e in EVENTS: poolB[e].append(pp[e]); credB[e].append(cc[e])
+    for g in cohorts:
+        for e in range(-5,-1): preB[(g,e)].append(att_ge(sm[g],g,e,nt))
+        mpsB[g].append(maxpre(sm[g],g,nt))
     a=eff(pp); l=eff(cc); attB.append(a); lattB.append(l); divB.append(a-l)
     row=[]
     for c in cgrid:
@@ -90,6 +94,15 @@ print(f"ATT={att0:.4f} se={attse:.4f} t={att0/attse:.2f}")
 print(f"LATT(c={C}, cohorts {CRED}, n={sum(len(byco[g]) for g in CRED)})={latt0:.4f} se={lattse:.4f} t={latt0/lattse:.2f}")
 print(f"Divergence={att0-latt0:.4f} se={divse:.4f} t={(att0-latt0)/divse:.2f}")
 print("maxpre:",{g:round(mps[g],3) for g in cohorts})
+# ---- export per-cohort pre-trend coefficients (base e=-1) with bootstrap SEs ----
+with open('housing/cohort_pretrends.csv','w',newline='') as fo:
+    wr=csv.writer(fo)
+    wr.writerow(['cohort','n_counties','event_time','coef','boot_se','max_abs_pre','max_abs_pre_se','retained_c0.03'])
+    for g in cohorts:
+        for e in range(-5,-1):
+            wr.writerow([g,len(byco[g]),e,f"{att_ge(byco[g],g,e,nt0):.6f}",f"{np.std(preB[(g,e)]):.6f}",
+                         f"{mps[g]:.6f}",f"{np.std(mpsB[g]):.6f}",int(g in CRED)])
+print("saved housing/cohort_pretrends.csv")
 
 # ---- level-bound honest sensitivity on the credible aggregate (Delta_Level(M)) ----
 # FLCI half-width = cv(M/sigma)*sigma, sigma = SE of the selected-aggregate post-average.
