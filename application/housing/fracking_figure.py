@@ -103,6 +103,15 @@ with open('housing/cohort_pretrends.csv','w',newline='') as fo:
             wr.writerow([g,len(byco[g]),e,f"{att_ge(byco[g],g,e,nt0):.6f}",f"{np.std(preB[(g,e)]):.6f}",
                          f"{mps[g]:.6f}",f"{np.std(mpsB[g]):.6f}",int(g in CRED)])
 print("saved housing/cohort_pretrends.csv")
+# ---- export credibility path: LATT and 95% bootstrap band at each screen threshold c ----
+with open('housing/credibility_path.csv','w',newline='') as fo:
+    wr=csv.writer(fo)
+    wr.writerow(['c','n_cohorts','cohorts_retained','n_counties','latt','boot_se','ci_lo','ci_hi'])
+    for i,c in enumerate(cgrid):
+        keep=[g for g in cohorts if mps[g]<=c]
+        wr.writerow([f"{c:.4f}",len(keep),' '.join(map(str,keep)),sum(len(byco[g]) for g in keep),
+                     f"{lattpath[i]:.6f}",f"{np.nanstd(pathB[:,i]):.6f}",f"{pathlo[i]:.6f}",f"{pathhi[i]:.6f}"])
+print("saved housing/credibility_path.csv")
 
 # ---- level-bound honest sensitivity on the credible aggregate (Delta_Level(M)) ----
 # FLCI half-width = cv(M/sigma)*sigma, sigma = SE of the selected-aggregate post-average.
