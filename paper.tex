@@ -34,14 +34,14 @@
 fail for others, so the standard estimator is biased for the average treatment effect on the treated (ATT).
 Honest inference that keeps the ATT as the target does not repair this, reading a pooled pre-trend that the
 cohort-level violations can wash out of, so its confidence set is either wide or falsely narrow. We take a
-different route: drop the offending cohorts and target the effect for the credible ones, the
+different route. We drop the offending cohorts and target the effect for the credible ones, the
 difference-in-differences analogue of the local average treatment effect. This credible-subpopulation
 effect is point-identified under a weaker parallel-trends requirement that can hold when the ATT's fails.
 But reading the credible cohorts off the observed pre-trends revives the pre-test problem the honest-DiD
 literature was built to avoid, which existing methods do not cover because they never select. We formalize
 this change of estimand and supply honest inference for it, composing randomized selective inference
 \citep{fithian2014, tiantaylor2018} with the sensitivity bounds of \citet{rambachan2023} into an interval
-uniformly valid against both the data-driven selection and the residual violation of parallel trends the
+that, with known covariance, is uniformly valid against both the data-driven selection and the residual violation of parallel trends the
 screen cannot rule out. We characterize in closed form when narrowing the target lowers risk. In an application to the shale
 boom, a relative-magnitudes analysis certifies a significantly positive pooled effect on house prices, but
 the credible subpopulation shows no effect, locating the pooled positive in cohorts already trending before
@@ -126,8 +126,9 @@ inference. We combine randomized selective inference \citep{tiantaylor2018}, in 
 of \citet{fithian2014} and implemented through the polyhedral lemma of \citet{lee2016}, with the
 sensitivity bounds of \citet{rambachan2023} into a single interval
 for the LATT that is uniformly valid in the data-generating parameter, with no separation or
-consistent-selection condition when the event-study covariance is known, and to first order when it is
-consistently estimated. The carved component absorbs the data-driven
+consistent-selection condition, when the event-study covariance is known. With an estimated covariance the
+plug-in interval is first-order valid when cohorts are separated from the screening threshold, and we
+characterize what is lost without separation. The carved component absorbs the data-driven
 selection and the level bound absorbs the residual identification failure, and the two compose. Neither
 ingredient suffices alone. Selective inference \citep{fithian2014, lee2016, tiantaylor2018} delivers valid
 inference when the target is point-identified conditional on the selected set. Here it is not, so carving alone leaves a residual violation it
@@ -139,9 +140,9 @@ We characterize in closed form when the trade pays, when the credible-subpopulat
 shorter than the honest interval for the ATT. A width-dominance theorem gives the explicit threshold on the dropped cohorts' violation
 above which the credible-subpopulation interval is strictly shorter than the honest ATT interval, a
 threshold estimable from the covariance and the chosen sensitivity bounds. The closed-form threshold is for
-the fixed-length intervals of ex-ante selection. Under data-driven selection the carved interval's expected
-length is infinite, so the comparison there is by coverage and median length rather than a
-width threshold. We turn the characterization into an estimable rule reported alongside both
+the fixed-length intervals of ex-ante selection. Under data-driven selection the carved interval's length is
+random and heavy-tailed near the threshold, and its expectation is infinite whenever the truncation can be
+one-sided, so the comparison there is by coverage and median length rather than a width threshold. We turn the characterization into an estimable rule reported alongside both
 honest intervals. Because both intervals are honest, the rule can never cost
 coverage, only efficiency. Under homogeneous effects it selects the lower-risk procedure with probability
 approaching one, and under heterogeneity it returns a breakdown value $\Gamma^\ast$ in the idiom of a
@@ -158,7 +159,7 @@ weighting of cohorts by credibility net of noise, of which the flatness screen i
 completing the analogy to the variance-minimizing overlap weights of \citet{crump2009}. The most closely
 related prior work is \citet{dechaisemartin2026}, which also brings the pre-trends into the inference rather
 than leaving them to a pre-test, but keeps the ATT and bounds it by ranking the post-treatment differences
-against the pre-treatment ones; we instead change the target to the credible subpopulation, so the object
+against the pre-treatment ones. We instead change the target to the credible subpopulation, so the object
 inference must be valid against is the data-driven cohort selection, not the extrapolation across periods.
 A related strategy of trading applicability for credibility is that of \citet{callaway2025beyond}, who
 select comparison groups matching the treated group's pre-treatment outcomes to recover the ATT robustly
@@ -286,9 +287,8 @@ average treatment effect \citep{imbens1994}, and under heterogeneous effects it 
 than the ATT for the full treated population. We handle this directly. The gap between the two is the
 composition gap $\Gamma$, unidentified because it depends on the effects of the discarded cohorts, so we
 always report both honest intervals with the breakdown value $\Gamma^\ast$, and the reader sees the
-full-population target alongside the credible one and how far the discarded cohorts' effects must differ to
-overturn the
-reading, and wherever the retained set admits a substantive description, in the application of
+full-population target alongside the credible one and how far the discarded cohorts' effects must differ
+before the LATT stops being the better estimate of the full-population ATT, and wherever the retained set admits a substantive description, in the application of
 Section~\ref{sec:app}, the counties whose oil-and-gas onset did not coincide with the mid-2000s housing
 run-up, lead with that description, which converts a cohort selected for a convenient statistical
 property into a subpopulation a reader can name, characterizing it by its covariates the way applied work
@@ -430,7 +430,7 @@ interval it implies, together with the breakdown value $M^\ast$, the smallest po
 which the stated conclusion no longer follows. This is the level-bound analogue of the breakdown reporting of
 \citet{rambachan2023}. The honest object is not a claim that the retained cohorts' post-trends are flat, which no pre-trend can
 establish, but the map of how flat they must be for the reading to stand. Because $M$ and $M^\ast$ are in
-the outcome's own units, $M^\ast$ is directly interpretable. We benchmark it two ways: against the retained
+the outcome's own units, $M^\ast$ is directly interpretable. We benchmark it two ways, against the retained
 cohorts' own pre-trends, which the screen holds below $c$ in the same units, and against the effect at
 stake. An $M^\ast$ several times the retained cohorts' visible pre-trends signals a conclusion surviving
 violations far larger than anything the pre-period displays. Section~\ref{sec:app} reports both benchmarks.
@@ -461,12 +461,12 @@ conditions and on the classical post-selection lemma, both collected here so the
 self-contained.
 
 \begin{assumption}[Carved-inference conditions]\label{ass:carve}
-In addition to Assumption~\ref{ass:main}, the finite-sample carved inference maintains. (i) the Gaussian
+In addition to Assumption~\ref{ass:main}, the finite-sample carved inference maintains the following. (i) The Gaussian
 model $\hat\beta\sim\mathcal N(\beta,\Sigma)$ with $\Sigma$ known, the estimated-$\Sigma$ case treated in
-Remark~\ref{rem:sigmahat}. (ii) the data-driven flatness screen $R$ of \eqref{eq:rule}, randomized at a
-scale $\gamma\ge0$, and (iii) conditioning on the realized selection event together with the active
-pre-period constraints and their signs, for each retained cohort the constraints that bind, for each
-dropped cohort a breaching coordinate and its sign.
+Remark~\ref{rem:sigmahat}. (ii) The data-driven flatness screen $R$ of \eqref{eq:rule}, randomized at a
+scale $\gamma\ge0$. (iii) Conditioning on the realized selection event together with the active
+pre-period constraints, which are the full box of flatness constraints for each retained cohort and a
+breaching coordinate with its sign for each dropped cohort.
 \end{assumption}
 
 \begin{lemma}[Polyhedral lemma, \citealp{lee2016}]\label{lem:poly}
@@ -483,7 +483,7 @@ conditional on the event alone by iterated expectations.
 The construction randomizes the screen and conditions on its outcome, the randomized selective inference of
 \citet{tiantaylor2018} in the data-carving framework of \citet{fithian2014}, with the exact truncation of
 each realized selection computed by the polyhedral lemma of \citet{lee2016}. The non-randomized limit
-$\gamma=0$ is the exact polyhedral method of \citet{lee2016}; the randomization scale $\gamma>0$ is the
+$\gamma=0$ is the exact polyhedral method of \citet{lee2016}. The randomization scale $\gamma>0$ is the
 device of \citet{tiantaylor2018}, and an approximate-likelihood alternative is \citet{panigrahi2023}. In
 the reduced-form model
 $\hat\beta\sim\mathcal N(\beta,\Sigma)$ with $\Sigma$ known, draw independent noise
@@ -543,10 +543,10 @@ The limits $[\mathcal V^-,\mathcal V^+]$ are the intersection, over retained coh
 constraints $\lvert\hat\beta_{g,\mathrm{pre}}+\omega_g\rvert\le c$ and over dropped cohorts of the one-sided
 active constraint $\pm(\hat\beta_{g,\mathrm{pre}}(e_g^\ast)+\omega_g)>c$, of the intervals these place on
 $\hat\theta_S$ once $r$ is held fixed. With a single pre-period per cohort, and when the dropped cohorts'
-screening statistics are uncorrelated with $\hat\theta_S$, the retained-cohort constraints alone bind; in
+screening statistics are uncorrelated with $\hat\theta_S$, the retained-cohort constraints alone bind. In
 general the dropped-cohort constraints also enter and are retained. The scale $\gamma$ is a power
-parameter, not a validity parameter. At $\gamma=0$ the interval is fully conditional; intermediate $\gamma$
-carves, recovering efficiency that full conditioning spends while retaining exact validity; and as
+parameter, not a validity parameter. At $\gamma=0$ the interval is fully conditional. Intermediate $\gamma$
+carves, recovering efficiency that full conditioning spends while retaining exact validity. As
 $\gamma\to\infty$ the noise decorrelates the selection from $\hat\theta_S$ but sends every retention
 probability to zero, so $\hat S=\varnothing$ with probability approaching one. The useful regime is
 intermediate $\gamma$, and on the empty event the procedure reports the ATT interval.
@@ -554,9 +554,9 @@ intermediate $\gamma$, and on the empty event the procedure reports the ATT inte
 
 Theorem~\ref{thm:carve} upgrades the pointwise oracle coverage of Remark~\ref{rem:oracle} to a
 uniform guarantee, precisely across the local-to-threshold configurations that obstruct it. The guarantee is
-exact for known $\Sigma$ and degrades to first-order validity when $\Sigma$ is consistently estimated
-(Remark~\ref{rem:sigmahat}). That is the paper's single scope qualification, and we do not restate it
-elsewhere. It does so for
+exact for known $\Sigma$. When $\Sigma$ is consistently estimated it degrades to first-order validity under
+the separation condition of Remark~\ref{rem:oracle} (Remark~\ref{rem:sigmahat}), and without separation
+Proposition~\ref{prop:sigmahat-ceiling} bounds what any feasible interval can deliver. The guarantee holds for
 the sampling and selection uncertainty in the reduced-form aggregate. The identification gap remains with
 the level bound, which we now fold in to reach the causal target.
 
@@ -609,7 +609,7 @@ an upper quantile of the residual-violation distribution makes $\pi_M$ small but
 coverage $1-\alpha-\pi_M$ rather than exactly $1-\alpha$ unless the error budget is widened to absorb
 $\pi_M$. That distribution is unidentified, which is
 why the reported object is the breakdown curve rather than a single $M$, read as a whole and with the
-breakdown value $M^\ast$ read conservatively: a bound calibrated to the typical selected set would place a
+breakdown value $M^\ast$ read conservatively, since a bound calibrated to the typical selected set would place a
 falsely narrow interval at the small-$M$ end.
 \end{remark}
 
@@ -633,9 +633,10 @@ the separation condition of Remark~\ref{rem:oracle} holds, the truncation limits
 $\hat\Sigma$ and the selection event is correctly classified with probability approaching one, so by Slutsky
 the pivot converges to $\mathrm{Uniform}[0,1]$. The known-$\Sigma$ exactness degrades to first-order valid
 coverage, which the panel simulation of Section~\ref{sec:calib}, estimating the covariance from the data,
-bears out. This is the same feasibility standard the honest-DiD benchmark itself meets: the
-fixed-length interval of \citet{rambachan2023} likewise plugs in $\hat\Sigma$ and is uniformly valid only
-to first order. Under a separation condition the degradation is asymptotically inconsequential, and plug-in
+bears out in designs where selection is nearly deterministic. The fixed-length interval of
+\citet{rambachan2023} also plugs in $\hat\Sigma$, but there $\Sigma$ enters only the standard error, so its
+first-order validity needs no separation. Here it also enters the selection geometry, which is why
+separation matters. Under a separation condition the degradation is asymptotically inconsequential, and plug-in
 selective inference is uniformly asymptotically valid, so that the bootstrap may be used to calibrate it
 \citep{tibshirani2018}. What separation buys, and what its absence costs, is worth stating precisely,
 because it marks the boundary of what any feasible procedure can deliver.
@@ -656,25 +657,25 @@ first-order efficient \citep{tibshirani2018}.
 \item[(ii)] (\emph{Without separation, exact efficiency is unattainable.}) If $h$ is left free, no feasible
 interval is simultaneously (a) uniformly asymptotically valid, (b) separation-free, and (c) asymptotically
 equal in expected length to the known-selection oracle. Near the threshold every uniformly valid feasible
-interval is strictly longer than the oracle; the excess length is irreducible.
+interval is strictly longer than the oracle, and the excess length is irreducible.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}[Sketch]
-The local parameter $h$ is not consistently estimable: $\hat h=h+O_p(1)$, since $\hat\beta_g$ is
+The local parameter $h$ is not consistently estimable, because $\hat h=h+O_p(1)$ when $\hat\beta_g$ is
 $\sqrt n$-consistent for $\beta_g$ and $\beta_g$ approaches $c$ at rate $1/\sqrt n$. The post-selection law
 is a discontinuous function of $h$ at $h=0$, so by \citet{leeb2005,leeb2008} it admits no uniformly
-consistent estimator; a feasible plug-in is therefore pointwise but not uniformly exact. Part~(i) removes the
+consistent estimator. A feasible plug-in is therefore pointwise but not uniformly exact. Part~(i) removes the
 discontinuity by keeping $h$ bounded away from it, restoring uniform Slutsky continuity. Part~(ii) is the
-oracle-length lower bound: recovering the known-selection length uniformly would require consistent
-classification of $\{\hat S=S\}$, hence consistent $h$, which is impossible; any uniformly valid feasible
+oracle-length lower bound. Recovering the known-selection length uniformly would require consistent
+classification of $\{\hat S=S\}$, hence consistent $h$, which is impossible. Any uniformly valid feasible
 interval must instead hedge over the range of $h$ consistent with the data, and this hedge has strictly
 positive length at $h=0$.
 \end{proof}
 
 The proposition delimits, rather than diminishes, what precedes it. The exact guarantee of
-Theorem~\ref{thm:carve} is a known-$\Sigma$ benchmark; feasibly, separation recovers it asymptotically, and
-without separation one keeps uniform validity at a characterized cost in length. Only the single corner that
+Theorem~\ref{thm:carve} is a known-$\Sigma$ benchmark. Feasibly, separation recovers it asymptotically,
+and without separation uniform validity can be kept only by accepting extra length near the threshold. Only the single corner that
 is exact, efficient, uniform, and separation-free at once is closed off, and it is closed by a theorem, not
 by an unfinished derivation. A researcher unwilling to assume separation should therefore accept the
 near-threshold length inflation, hold the carving scale $\gamma$ away from its degenerate limit, or use the
@@ -685,7 +686,7 @@ survives estimated $\hat\Sigma$ without a separation condition, at a cost in pow
 
 The deliverable of this section is a rule the practitioner reports alongside both honest intervals. Prefer
 the credible-subpopulation LATT when narrowing lowers risk, and the ATT otherwise. Three forces set whether
-narrowing helps: the violation the screen removes, the variance that dropping a cohort costs, and the
+narrowing helps, namely the violation the screen removes, the variance that dropping a cohort costs, and the
 heterogeneity between the retained subpopulation and the full one. The sign of the advantage turns on their
 balance, not on the informativeness of the pre-trends, which governs only how much of a fixed-sign
 advantage is realized. The mean-squared-error account of these forces supplies the intuition and the
@@ -750,28 +751,34 @@ See Appendix~\ref{app:proofs}.
 Under data-driven selection the LATT interval is instead the carved interval of Theorem~\ref{thm:carve},
 whose truncated-normal inversion gives a data-dependent, generally asymmetric length rather than the
 fixed half-width $h(B_S,s_S)$. Here the width comparison does not extend, and for a definite reason. The
-carved interval inverts a truncated-normal pivot, and by \citet{kivaranovicleeb2021} such an interval has
-\emph{infinite} conditional expected length, so an expected-length threshold is not merely unproven but
-ill-posed; Proposition~\ref{prop:nolength} records this. The honest data-driven comparison is therefore by
+carved interval inverts a truncated-normal pivot, and by \citet{kivaranovicleeb2021} the expected length of
+such an interval is finite only when the truncation is bounded on both sides, and grows without bound as the
+estimate approaches a truncation limit. Proposition~\ref{prop:nolength} records when each case arises under
+the flatness screen. In either case the length depends on where the realized estimate falls relative to the
+truncation limits, so no fixed threshold of the kind in Theorem~\ref{thm:width} applies. The honest
+data-driven comparison is therefore by
 coverage, both intervals valid by Theorem~\ref{thm:carve} and Corollary~\ref{cor:causal}, together with a
 robust length summary such as the median, which the simulation of Section~\ref{sec:calib} reports. An
 approximate-likelihood construction \citep{panigrahi2023} would trade the exactness of the truncated-normal
-pivot for finite expected length; we retain the exact interval and summarize its length by the median. The
+pivot for finite expected length in every case. We retain the exact interval and summarize its length by
+the median. The
 fixed-length statement of Theorem~\ref{thm:width} is accordingly stated for ex-ante selection, where the
 intervals are the fixed-length construction \eqref{eq:flci-hw} and the threshold is exact.
 
-\begin{proposition}[No expected-length dominance under data-driven selection]\label{prop:nolength}
-Maintain Assumption~\ref{ass:carve}. Under data-driven selection the carved interval
-$\mathcal C_{1-\alpha}(\hat S)$ of Theorem~\ref{thm:carve} is the polyhedral inversion of the
-truncated-normal pivot $F_{\theta_S,s_S^2}^{[\mathcal V^-,\mathcal V^+]}$, and for every $\beta$ and every
-$S\neq\varnothing$,
-\[
-\mathbb E\big[\,\lvert\mathcal C_{1-\alpha}(S)\rvert\ \big|\ \hat S=S\,\big]\;=\;\infty.
-\]
-Consequently no expected-length ordering between the carved LATT interval and the ATT interval exists, and
-the width comparison of Theorem~\ref{thm:width} is well-posed only for the ex-ante fixed-length intervals.
-The randomization scale does not remove this, since every finite $\gamma$ conditions on $\{\hat S=S\}$ and
-the active screen coordinates, leaving the pivot truncated normal.
+\begin{proposition}[Length of the carved interval]\label{prop:nolength}
+Maintain Assumption~\ref{ass:carve}, fix $S\neq\varnothing$, and write $x_{g,e}=\hat\beta_{g,\mathrm{pre}}(e)
++\omega_g(e)$ for the noised screening coordinates.
+\begin{enumerate}
+\item[(i)] (\emph{Bounded truncation.}) If some retained cohort $g\in S$ has a coordinate with
+$\mathrm{Cov}(x_{g,e},\hat\theta_S)\neq0$, then $[\mathcal V^-,\mathcal V^+]$ is bounded on the event
+$\{\hat S=S\}$ and $\mathbb E\big[\lvert\mathcal C_{1-\alpha}(S)\rvert\mid\hat S=S\big]<\infty$.
+\item[(ii)] (\emph{One-sided truncation.}) If every retained coordinate is uncorrelated with $\hat\theta_S$
+but the active breach $x_{g,e_g^\ast}$ of some dropped cohort is correlated with it, then the truncation is
+a half-line and $\mathbb E\big[\lvert\mathcal C_{1-\alpha}(S)\rvert\mid\hat S=S\big]=\infty$.
+\end{enumerate}
+In both cases the realized length is unbounded as $\hat\theta_S$ approaches a finite truncation limit, and it
+depends on the realized remainder $r$, so no fixed-length threshold of the kind in Theorem~\ref{thm:width}
+holds for the carved interval. That comparison is well-posed only for the ex-ante fixed-length intervals.
 \end{proposition}
 
 \begin{proof}
@@ -813,20 +820,23 @@ intervals, for the ATT and for the LATT, and prefer whichever is shorter. Becaus
 own target whatever the data say, ranking them can misfire on efficiency but never on coverage.
 
 \begin{proposition}[A feasible and honest switching rule]\label{prop:switch}
-Suppose the researcher reports the honest level-bound interval for both the ATT and the LATT, with
-half-widths $h_{\mathcal G}=h(B_{\mathcal G},s_{\mathcal G})$ and $h_S=h(B_S,s_S)$ of \eqref{eq:flci-hw},
-together with the rule. Prefer the LATT when its honest interval is strictly shorter, $h_S<h_{\mathcal G}$,
-and the ATT otherwise. Then the following hold.
+Suppose the researcher reports an honest interval for both the ATT and the LATT, the level-bound interval
+\eqref{eq:flci-hw} for the ATT and, for the LATT, the same construction under ex-ante selection or the
+widened carved interval of Corollary~\ref{cor:causal} under data-driven selection. The rule prefers the LATT
+when its reported interval is strictly shorter and the ATT otherwise. Then the following hold.
 \begin{enumerate}
 \item[(i)] (Honesty is unconditional.) Each reported interval covers its own target at level
-$1-\alpha$ for every $\beta$, by the validity of the level-bound interval (carved, under data-driven
-selection, by Theorem~\ref{thm:carve}). Since both are always reported, the rule, however it
-decides, cannot affect coverage. It ranks the two honest intervals and is an efficiency device only.
-\item[(ii)] (Feasibility.) The rule is computable from $\hat\Sigma$ and the chosen bounds alone. By
-Theorem~\ref{thm:width}, $h_S<h_{\mathcal G}$ if and only if the ATT's honest bound $B_{\mathcal G}$, which
-carries the dropped cohorts' aggregate violation $B_{\mathcal F}$, exceeds the threshold
-$B_{\mathcal G}^\ast$, so a minimum dropped violation is required before the LATT interval is the shorter
-one. The gap between the two point estimators $\hat D=\hat\theta_{\mathcal G}-\hat\theta_{\hat S}$, testable
+$1-\alpha$ whenever its maintained bound holds, by the validity of the level-bound interval under ex-ante
+selection and by Corollary~\ref{cor:causal} under data-driven selection. Since both are always reported,
+the rule, however it decides, cannot affect coverage. It ranks the two honest intervals and is an
+efficiency device only.
+\item[(ii)] (Feasibility.) The rule compares the realized lengths of two reported intervals, so it is
+computable from the data, $\hat\Sigma$, and the chosen bounds. Under ex-ante selection the lengths are
+fixed, and by Theorem~\ref{thm:width} the LATT interval is shorter if and only if the ATT's honest bound
+$B_{\mathcal G}$, which carries the dropped cohorts' aggregate violation $B_{\mathcal F}$, exceeds the
+threshold $B_{\mathcal G}^\ast$, so a minimum dropped violation is required before the LATT interval is the
+shorter one. Under data-driven selection the carved length is random (Proposition~\ref{prop:nolength}), so
+the comparison is made on the realized intervals and has no closed-form threshold. The gap between the two point estimators $\hat D=\hat\theta_{\mathcal G}-\hat\theta_{\hat S}$, testable
 with the carved standard error of Theorem~\ref{thm:carve} applied to the contrast
 $(\ell_{\mathcal G}-\ell_S)'\hat\beta_{\mathrm{post}}$, consistently estimates that dropped violation net
 of the composition gap in the informative limit, when the retained set's own residual violation is
@@ -835,8 +845,8 @@ negligible.
 retained and discarded cohorts differ in effect, so the ranking can misfire on efficiency but never on
 coverage. The one quantity the data cannot identify is the composition gap
 $\Gamma=\theta_{\hat S}-\theta_{\mathcal G}$. We report it as a breakdown $\Gamma^\ast$ in the same idiom as
-$M^\ast$, the amount by which the discarded cohorts' effects must differ from the retained cohorts' to
-overturn the reading, with its explicit form $\Gamma^\ast=(\Delta\mathrm{Var}-D^2)/(2D)$ derived in
+$M^\ast$, the composition gap at which the LATT stops being the lower-risk estimator of the
+full-population ATT, with its explicit form $\Gamma^\ast=(\Delta\mathrm{Var}-D^2)/(2D)$ derived in
 Appendix~\ref{app:mse}. This is a signed threshold defined for $D\neq0$, with dominance requiring
 $\Gamma>\Gamma^\ast$ when $D>0$ and $\Gamma<\Gamma^\ast$ when $D<0$. At $D=0$ the advantage is
 $-\Delta\mathrm{Var}\le0$, so no finite breakdown exists, and the plug-in $\hat\Gamma^\ast$ is unstable when
@@ -868,8 +878,8 @@ by screening the pre-trends for flatness (data-driven).
 \item Report honest inference, the level-bound sensitivity interval on the retained set, carved for
 the selection when it is data-driven (Theorem~\ref{thm:carve}), together with the breakdown violation
 $M^\ast$.
-\item Report the trade, both honest intervals (LATT and ATT), preferring whichever is shorter by the
-width comparison (Theorem~\ref{thm:width}), with the breakdown value $\Gamma^\ast$ for the unidentified
+\item Report the trade, both honest intervals (LATT and ATT), preferring whichever is shorter, with the
+threshold of Theorem~\ref{thm:width} under ex-ante selection, and with the breakdown value $\Gamma^\ast$ for the unidentified
 composition gap (Proposition~\ref{prop:switch}).
 \end{enumerate}
 \end{algorithm}
@@ -931,12 +941,12 @@ covariance from the data.}
 & Estimand & Scope & Honest cov.\ & Panel \\
 & (Table~\ref{tab:tier1}) & (Fig.~\ref{fig:scope}) & (Table~\ref{tab:flci}, Fig.~\ref{fig:layer2}) & (Sec.~\ref{sec:calib}) \\
 \midrule
-Cohorts (clean/confounded) & $6$ ($4/2$) & $12$ ($6/6$) &, & $6$ ($3/3$) \\
+Cohorts (clean/confounded) & $6$ ($4/2$) & $12$ ($6/6$) & -- & $6$ ($3/3$) \\
 Post-treatment violation $V$ & $0.8$ & $0.6$ & $0.3,\ 0.6$ & $0.6$ \\
-Informativeness $\phi$ & $1.0$ & $[0,1.5]$ &, & $[0,1.5]$ \\
-Screen threshold $c$ & $0.40$ & $0.40$ &, & $0.40$ \\
+Informativeness $\phi$ & $1.0$ & $[0,1.5]$ & -- & $[0,1.5]$ \\
+Screen threshold $c$ & $0.40$ & $0.40$ & -- & $0.40$ \\
 Noise & $s{=}0.03\text{--}0.40$ & $\sigma{=}0.20$ & $\sigma_{\mathrm{agg}}{=}0.10$ & $\sigma_\epsilon{=}0.5$ \\
-Pre/post correlation $\rho$ & $0.5$ & $0.5$ &, & estimated \\
+Pre/post correlation $\rho$ & $0.5$ & $0.5$ & -- & estimated \\
 Replications & $20{,}000$ & $8{,}000$ & $4{,}000$ & $2000\text{--}3000$ \\
 \bottomrule
 \end{tabular}
@@ -978,8 +988,8 @@ same-sample conditioning.}
 & ATT & LATT & LATT \\
 & & (full) & (split) \\
 \midrule
-Point estimate & $1.267$ & $1.000$ &, \\
-Bias vs.\ truth & $+0.267$ & $+0.000$ &, \\
+Point estimate & $1.267$ & $1.000$ & -- \\
+Bias vs.\ truth & $+0.267$ & $+0.000$ & -- \\
 \midrule
 \multicolumn{4}{l}{Residual LATT bias as sampling noise $s$ falls}\\
 $s=0.40$ & $+0.265$ & $+0.013$ & $+0.014$ \\
@@ -1097,8 +1107,8 @@ panel is the sensitivity/breakdown curve, with $M^\ast$ in outcome units.}
 
 \subsection{Width dominance and the shorter honest interval}\label{sec:width}
 
-Having confirmed that the honest interval covers, we return to the decision of Section~\ref{sec:dominance}.
-when is it actually shorter than the ATT's? Theorem~\ref{thm:width} answered this analytically, with the
+Having confirmed that the honest interval covers, we return to the decision of Section~\ref{sec:dominance}
+and ask when it is actually shorter than the ATT's. Theorem~\ref{thm:width} answered this analytically, with the
 explicit equal-weights threshold $V>1.59\,\sigma$ at $K=2$, $k=1$. We confirm it directly and check the point
 that makes the comparison meaningful. The width gain is between two valid intervals, not an artifact
 of undercoverage.
@@ -1183,21 +1193,21 @@ cohorts sit near the flatness threshold and the pre- and post-period estimation 
 the naive interval on the selected aggregate undercovers. Table~\ref{tab:carve} traces the sweep. The
 carved interval covers at the nominal level for every $\gamma$, where the naive interval undercovers,
 confirming the exact conditional coverage of Theorem~\ref{thm:carve} on the selected set. Its length is
-summarized by the median rather than the mean, because the carved interval has infinite expected length
-(Proposition~\ref{prop:nolength}): the mean is dominated by the rare near-boundary replications where the
-truncation collapses, a heavy tail visible in the ninety-fifth percentile, while the median is stable.
+summarized by the median rather than the mean, because the carved interval is heavy-tailed
+(Proposition~\ref{prop:nolength}). The mean is dominated by the rare replications where the estimate falls
+near a truncation limit, a tail visible in the ninetieth percentile, while the median is stable.
 On the median the carved interval is comparable to a proper $\sqrt2$ sample-split, not uniformly shorter,
 and its median length grows with $\gamma$ as the noised screen shrinks the retained set and the
 empty-selection event, on which the procedure reports the ATT interval, becomes non-negligible. The carved
 interval's advantage over splitting is thus not width but that it uses the whole sample deterministically,
-with the randomization $\gamma$ trading the length tail against the empty-selection rate; the useful
+with the randomization $\gamma$ trading the length tail against the empty-selection rate. The useful
 regime is a small $\gamma$.
 
 \begin{table}[t]
 \centering
 \caption{The carved interval across the randomization scale $\gamma$ (reduced-form model,
-selection-isolation design, causal target $=1$). Coverage is over non-empty selections; length is the
-median, since the carved interval has infinite expected length (Proposition~\ref{prop:nolength}). The
+selection-isolation design, causal target $=1$). Coverage is over non-empty selections. Length is the
+median, since the carved interval is heavy-tailed (Proposition~\ref{prop:nolength}). The
 carved interval covers where the naive interval undercovers, at a median length comparable to a proper
 $\sqrt2$ sample-split.}
 \begin{tabular}{cccccccc}
@@ -1251,21 +1261,19 @@ climbs through the onset date to a house-price effect of $+6.7$ log points ($t=8
 a practitioner would report as a clear positive effect of the boom. But the pooled path is already
 trending before treatment, and the effect is inherited from the dropped cohorts. Restricted to the
 credible subpopulation, the three cohorts whose pre-trends are essentially flat (the screen at
-$c\approx0.03$), the event study is flat both before and after onset, and the LATT is $-0.2$ log points,
+$c\approx3$ log points), the event study is flat both before and after onset, and the LATT is $-0.2$ log points,
 indistinguishable from zero. The gap between the two, $+6.9$ log points, is itself sharply
-estimated ($t=5$). Honest inference confirms the reading rather than resting on the point estimate.
-Applying the level bound of Section~\ref{sec:approach} to the credible aggregate at the illustrative value $M$
-equal to the screen tolerance $c\approx0.03$, one point on the breakdown curve, the LATT's fixed-length
-interval runs from $-5.9$ to $+5.5$ log points, which contains zero and excludes the pooled $+6.7$. The
-choice $M=c$ is a benchmark rather than a consequence of the screen, since $c$ bounds the pre-treatment
-coefficients while $M$ bounds the unobserved post-treatment violation, so the interval is honest only under
-the maintained level bound at that $M$. The breakdown value is $M^\ast\approx4.2$ log points, so reconciling the credible near-zero
-reading with the pooled effect would require countenancing a post-treatment violation about $1.4$ times the
-screen tolerance and larger than any retained cohort's own pre-trend. Panel (c) traces
+estimated ($t=5$). Honest inference, developed below, confirms the reading rather than
+resting on the point estimate. As a first pass that treats the retained set as fixed, the level bound of
+Section~\ref{sec:approach} at the illustrative value $M$ equal to the screen tolerance, $M=c\approx3$ log
+points, gives a fixed-length interval for the LATT from $-5.9$ to $+5.5$ log points, which contains zero and
+excludes the pooled $+6.7$. The choice $M=c$ is a benchmark rather than a consequence of the screen, since
+$c$ bounds the pre-treatment coefficients while $M$ bounds the unobserved post-treatment violation, so the
+interval is honest only under the maintained level bound at that $M$. Panel (c) traces
 the estimate along the credibility path of Section~\ref{sec:select}. It stays flat and close to zero
 across the whole range of genuinely flat pre-trends, cohorts with $\max_e|\hat\beta_{g,\mathrm{pre}}(e)|$
-below about $0.03$, and climbs toward the pooled $+6.7$ only once the threshold is loosened enough to
-readmit cohorts whose own pre-trends, around $0.07$--$0.08$, are as large as the effect in question.
+below about $3$ log points, and climbs toward the pooled $+6.7$ only once the threshold is loosened enough
+to readmit cohorts whose own pre-trends, around $7$--$8$ log points, are as large as the effect in question.
 Reading the LATT at that lax end simply rebuilds the pooled estimate out of its least credible cohorts,
 and the positive figure survives only by abandoning the credibility standard, not by tolerating a
 residual violation of the credible set.
@@ -1276,15 +1284,21 @@ coefficients by a cluster bootstrap over counties, the estimated-$\Sigma$ case o
 Remark~\ref{rem:sigmahat}. The screen boundary is genuinely uncertain here, which is what makes carving
 operative rather than cosmetic. Only the 2003 cohort is retained by a wide margin, and 2007, 2008, and
 2011 are dropped by one, while four of the nine cohorts sit within about one bootstrap standard error of
-the threshold, 2004 and 2005 retained and 2006 and 2009 dropped. Carrying that selection uncertainty, the
-carved interval for the credible LATT at $\gamma=0$ is $[-4.3,+3.3]$ log points, tracking the naive
-interval because the retained aggregate stays near zero across the plausible selected sets. Composing it
-with the level bound at $M=c$, the fully honest data-driven object of Corollary~\ref{cor:causal}, gives
-$[-7.3,+6.3]$ log points, which still contains zero with its upper edge below the pooled $+6.7$; the
-near-optimal fixed-length interval $[-5.9,+5.5]$ is its counterpart valid under separation
-(Remark~\ref{rem:oracle}). The carved machinery thus confirms that the near-zero credible reading is robust
-to the selection uncertainty the pre-trend screen introduces, and not an artifact of conditioning on the
-realized selected set.
+the threshold, 2004 and 2005 retained and 2006 and 2009 dropped. Separation therefore fails here, so the
+fixed-length interval $[-5.9,+5.5]$ of the previous paragraph, whose validity under data-driven selection
+rests on separation (Remark~\ref{rem:oracle}), is not the honest summary. Carrying the selection
+uncertainty, the carved interval for the credible LATT at $\gamma=0$ is $[-4.3,+3.3]$ log points, tracking
+the naive interval because the retained aggregate stays near zero across the plausible selected sets.
+Composing it with the level bound at $M=c$, the honest data-driven object of Corollary~\ref{cor:causal},
+gives $[-7.3,+6.3]$ log points, and this is the interval we report. It contains zero, and its upper edge
+lies $0.4$ log points below the pooled $+6.7$. On this interval the breakdown value for excluding the pooled
+estimate is $M^\ast\approx3.4$ log points (against $4.2$ for the fixed-set interval), so reconciling the
+credible reading with the pooled effect requires a post-treatment violation slightly above the screen
+tolerance and larger than any retained cohort's own pre-trend. Two qualifications keep this reading modest.
+The margin over the pooled estimate is thin, and with a bootstrap $\hat\Sigma$ and four cohorts near the
+threshold the carved interval is itself only approximately valid (Proposition~\ref{prop:sigmahat-ceiling}).
+The robust finding is that zero lies inside every honest interval for the credible cohorts, while the
+exclusion of the pooled $+6.7$ is close rather than decisive.
 
 We checked this against the sensitivity analysis a fixed-target approach would actually run, the HonestDiD
 implementation of \citet{rambachan2023} applied to the pooled event study. We use their relative-magnitudes
@@ -1305,7 +1319,8 @@ real data.
 The complementary smoothness restriction $\Delta^{SD}(M)$ fails in the opposite direction, for a reason
 specific to this confound. Run on the same pooled event study through the same conditional--hybrid procedure,
 its honest confidence set admits zero once the post-treatment differential trend is allowed to curve by
-$M\approx0.001$, a fifth of the $\approx\!0.005$ curvature the pooled pre-trend itself displays, so it
+$M\approx0.1$ log points, a fifth of the roughly $0.5$ log points of curvature the pooled pre-trend itself
+displays, so it
 neither certifies the $+6.7$ effect nor localizes it, but widens to include both zero and the full
 effect.\footnote{We report $\Delta^{SD}$ through the same conditional least-favourable hybrid used for
 $\Delta^{RM}$, so the two restrictions are compared under one inference procedure. The smoothness class also
@@ -1329,11 +1344,13 @@ two point estimators is $\hat D=\hat\theta_{\mathcal G}-\hat\theta_{\hat S}=+6.9
 carved standard error), and it splits as $\hat D=B_{\mathcal F}-\Gamma$ into the dropped cohorts'
 differential trend $B_{\mathcal F}$, a pre-trend violation, and the composition gap $\Gamma$, a difference
 in true effects, which the data cannot separate. The breakdown value is $\Gamma^\ast\approx-3.3$ log
-points, so the credible reading is overturned only if more than about half of the divergence, $3.3$ of the
-$6.9$ log points, reflects genuine treatment-effect heterogeneity rather than differential pre-trend.
-Reporting both honest intervals with $\Gamma^\ast$ completes the standing rule; the width comparison of the
-switching rule is an efficiency question, demonstrated in Section~\ref{sec:width}, and here the two honest
-intervals disagree on substance rather than width.
+points. It answers a question about the full-population ATT, not about the credible reading. The near-zero
+LATT is a statement about the retained cohorts and stands whatever $\Gamma$ is. What $\Gamma^\ast$ says is
+that the LATT remains the lower-risk estimate of the full-population ATT unless more than about half of the
+divergence, $3.3$ of the $6.9$ log points, reflects genuine treatment-effect heterogeneity rather than
+differential trend. Reporting both honest intervals with $\Gamma^\ast$ completes the standing rule. The
+width comparison of the switching rule is an efficiency question, demonstrated in Section~\ref{sec:width},
+and here the two honest intervals disagree on substance rather than width.
 
 \begin{figure}[t]
 \centering
@@ -1341,7 +1358,7 @@ intervals disagree on substance rather than width.
 \caption{The shale boom and county house prices. (a) Cohort credibility map, the maximum pre-treatment
 violation by onset cohort with the flatness screen, where the later, trending cohorts are dropped. (b)
 Event study, all cohorts (pooled estimate) versus the credible subpopulation (LATT) at the illustrative
-threshold $c\approx0.03$, with $95\%$ bands. (c) The credibility path, the LATT as the screen threshold
+threshold $c\approx3$ log points ($0.03$ in the figure's log units), with $95\%$ bands. (c) The credibility path, the LATT as the screen threshold
 $c$ is relaxed, near zero across the flat-pre-trend cohorts and rising toward the pooled estimate only as
 trending cohorts are readmitted.}
 \label{fig:frack}
@@ -1375,7 +1392,8 @@ Where they are not, only economic context can carry the assumption. Under data-d
 estimator carries a pre-test bias that vanishes as pre-trends grow informative. The inference we
 recommend is honest regardless, combining randomized selective inference \citep{fithian2014, tiantaylor2018}
 with the sensitivity bounds of \citet{rambachan2023} into an interval uniformly valid against both the
-selection and the residual violation. We also make the scope condition operational. A feasible rule, reported alongside both honest
+selection and the residual violation when the covariance is known, and first-order valid with an estimated
+covariance when cohorts are separated from the threshold. We also make the scope condition operational. A feasible rule, reported alongside both honest
 intervals, signals when narrowing the target lowers risk, with a breakdown value $\Gamma^\ast$ standing in
 for the one quantity, the effects of the discarded cohorts, that the data cannot identify.
 
@@ -1486,7 +1504,7 @@ Theorem~\ref{thm:carve}, which conditions on a fixed contrast, does not extend t
 interval. The level bound $M$ absorbs the residual identification bias, but the sampling and selection
 uncertainty from estimating the weights requires a separate argument, which we leave to future work.
 A practitioner wanting the feasible weighting with valid inference today can estimate the weights on an
-independent split and invert on the other, at the usual efficiency cost; honest inference that carves the
+independent split and invert on the other, at the usual efficiency cost. Honest inference that carves the
 continuous weighting without that split is the open question.
 
 \subsection{The optimal weighting improves on the hard screen}\label{sec:optsim}
@@ -1499,9 +1517,9 @@ the same value and mean squared error is comparable), against the ATT, the best-
 the optimal weighting in an oracle form ($m_g=V_g$ known) and a feasible form
 ($\hat m_g=\max_e\lvert\hat\beta_{g,\mathrm{pre}}(e)\rvert$ estimated at informativeness $\phi=1.5$).
 Table~\ref{tab:prop11} reports the result. Against the best tabulated hard screen the oracle weighting lowers
-MSE by $63\%$ and the feasible weighting by $54\%$; against a feasible hard screen that also estimates
+MSE by $63\%$ and the feasible weighting by $54\%$. Against a feasible hard screen that also estimates
 $\hat m_g$ the reduction is $28\%$, and across $500$ random DGPs the typical gain is $14\%$. The mechanism is
-the precision channel the proposition predicts: at a common credibility level the optimal weighting loads on
+the precision channel the proposition predicts. At a common credibility level the optimal weighting loads on
 the precisely estimated cohort and soft-thresholds the credibility gradient where the hard screen weights
 retained cohorts equally. The gap between the oracle and feasible numbers is the price of estimating $m_g$
 from noisy pre-trends, the open question the conclusion notes.
@@ -1716,21 +1734,29 @@ deterministically, so $\{\theta_{\hat S}\in\mathcal C_{1-\alpha}(\hat S)\}\subse
 \begin{proof}[Proof of Proposition~\ref{prop:nolength}]
 By Theorem~\ref{thm:carve}, conditional on $\{\hat S=S\}$ and the orthogonal remainder $r$,
 $\hat\theta_S\sim\mathcal{TN}(\theta_S,s_S^2,[\mathcal V^-,\mathcal V^+])$, and $\mathcal C_{1-\alpha}(S)$
-inverts the truncated-normal pivot in $\theta_S$, which is exactly the confidence set of \citet{lee2016}
-for a normal mean under a polyhedral, hence after conditioning on $r$ interval, truncation.
-\citet{kivaranovicleeb2021} show this set has infinite expected length whenever the truncation is one-sided
-with positive probability. Under the flatness screen a retained cohort's binding constraint is two-sided
-only when both faces $\lvert\hat\beta_{g,\mathrm{pre}}(e)+\omega_g\rvert\le c$ are active; generically one
-face binds and the induced bound on $\hat\theta_S$ is one-sided, an event of positive probability, so the
-hypothesis holds. Averaging over $S$ preserves the conclusion. That only $\gamma\to\infty$ escapes is
-immediate, since it empties the selection.
+inverts the truncated-normal pivot in $\theta_S$, which is the confidence set of \citet{lee2016} for a
+normal mean truncated to an interval. Write each screening coordinate as $x_{g,e}=a_{g,e}\hat\theta_S+r_{g,e}$
+with $a_{g,e}=\mathrm{Cov}(x_{g,e},\hat\theta_S)/s_S^2$. The polyhedral lemma uses every constraint of the
+conditioned event, not only those that are nearly active. (i) For a retained cohort both faces
+$-c\le x_{g,e}\le c$ enter. If $a_{g,e}\neq0$ they give $\hat\theta_S\in[(-c-r_{g,e})/a_{g,e},(c-r_{g,e})/a_{g,e}]$,
+with the endpoints ordered by the sign of $a_{g,e}$, a bounded interval. Intersecting with the remaining
+constraints keeps $[\mathcal V^-,\mathcal V^+]$ bounded, and its length is at most $2c/\lvert a_{g,e}\rvert$
+for every $r$. \citet{kivaranovicleeb2021} show that the expected length of this confidence set is finite
+when the truncation interval is bounded, and the uniform bound on its length carries the conclusion through
+the average over $r$. (ii) If every retained coordinate has $a_{g,e}=0$, the retained constraints place no
+bound on $\hat\theta_S$. A dropped cohort's active constraint $\pm x_{g,e_g^\ast}>c$ with $a_{g,e_g^\ast}\neq0$
+bounds $\hat\theta_S$ on one side only, and if all such bounds point the same way the truncation is a
+half-line, the case in which \citet{kivaranovicleeb2021} show the expected length is infinite. In both cases
+the interval inverts a pivot whose quantiles diverge as $\hat\theta_S$ approaches a finite truncation limit,
+which gives the final claim.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:switch}]
-(i) Each interval's coverage is a property of that interval alone and holds for every $\beta$. Reporting
-both leaves each untouched, so whichever the rule recommends, the reader is handed an interval that covers
-at $1-\alpha$. (ii) By Theorem~\ref{thm:width}, $h_S<h_{\mathcal G}\iff B_{\mathcal G}>B_{\mathcal G}^\ast$,
-and both half-widths are functions of $\hat\Sigma$ and the chosen bounds. For a fixed retained set
+(i) Each interval's coverage is a property of that interval alone and holds for every $\beta$ at which
+its maintained bound holds. Reporting both leaves each untouched, so whichever the rule recommends, the
+reader is handed an interval that covers at $1-\alpha$. (ii) Both reported intervals are computed from the
+data, $\hat\Sigma$, and the chosen bounds, so their realized lengths can be compared. Under ex-ante
+selection, Theorem~\ref{thm:width} gives $h_S<h_{\mathcal G}\iff B_{\mathcal G}>B_{\mathcal G}^\ast$. For a fixed retained set
 $\hat D\xrightarrow{p}-\Gamma+(\delta_{\mathcal G}-\delta_S)$, which equals $B_{\mathcal F}-\Gamma$ in the
 informative limit where the retained aggregate violation vanishes and the full aggregate violation is
 carried by the dropped cohorts. Its standard error is that of the contrast
@@ -1785,10 +1811,9 @@ $h_{\mathcal G}=h(B_{\mathcal G},s_{\mathcal G})$, and under ex-ante $S$ the sam
 LATT, so $h_S=h(B_S,s_S)$. Both half-widths then share $\varphi(B,s)=s\,\mathrm{cv}_\alpha(B/s)$, so
 $h_S<h_{\mathcal G}$ is the displayed inequality. Under data-driven selection
 $\hat\theta_S\mid\{\hat S=S\}$ is truncated Gaussian, so the honest LATT interval is the carved interval of
-Theorem~\ref{thm:carve} rather than the fixed-length \eqref{eq:flci-hw}. Its length is data-dependent and
-generally asymmetric, and its conditional expected length is infinite by
-Proposition~\ref{prop:nolength}, so no expected-length ordering is well-posed; the displayed threshold is
-therefore stated for the fixed-length intervals of ex-ante selection only.
+Theorem~\ref{thm:carve} rather than the fixed-length \eqref{eq:flci-hw}. Its length is data-dependent,
+generally asymmetric, and heavy-tailed by Proposition~\ref{prop:nolength}, so the displayed threshold is
+stated for the fixed-length intervals of ex-ante selection only.
 Fix $(s_{\mathcal G},s_S,B_S)$ and set
 $c_0=s_S\,\mathrm{cv}_\alpha(B_S/s_S)$. The map $g(B)=s_{\mathcal G}\,\mathrm{cv}_\alpha(B/s_{\mathcal G})$
 is continuous and strictly increasing, from $g(0)=s_{\mathcal G}\,z_{1-\alpha/2}$ to $\infty$. Since
