@@ -306,17 +306,30 @@ Because rule~\eqref{eq:rule} uses estimated pre-trends, a cohort that violates p
 chance.
 
 \begin{proposition}[Pre-test bias]\label{prop:pretest}
-Under data-driven selection, $\hat\theta_{\hat S}$ carries a finite-sample bias whose leading term is the
-weighted average of the post-treatment violations of the cohorts wrongly kept, times their probability of being
-kept. As the precision of the cohort estimates grows, this probability tends to zero for a cohort whose
-population pre-trend exceeds the threshold, $\max_{e<0}\lvert\beta_{g,\mathrm{pre}}(e)\rvert>c$, and its
-contribution vanishes. It tends to one for a cohort with $\max_{e<0}\lvert\beta_{g,\mathrm{pre}}(e)\rvert<c$,
-so if that cohort violates parallel trends after treatment, its contribution persists at every sample size.
+Let $\hat\beta\sim\mathcal N(\beta,\Sigma_n)$ and let $\hat S$ follow rule~\eqref{eq:rule}. Write
+$\lambda_g(S)=w_g/\sum_{h\in S}w_h$ for $g\in S$ and $\lambda_g(S)=0$ otherwise, and
+$\varepsilon_g=a(\hat\beta_{g,\mathrm{post}})-a(\beta_{g,\mathrm{post}})$. Then
+\[
+\mathbb E\big[(\hat\theta_{\hat S}-\theta_{\hat S})\,\mathbf 1\{\hat S\neq\varnothing\}\big]
+=\sum_g \mathbb E\big[\lambda_g(\hat S)\big]\,V_g+R_n,\qquad
+\lvert R_n\rvert\le\mathbb E\big[\max_g\lvert\varepsilon_g\rvert\big].
+\]
+Let $m_g=\max_{e<0}\lvert\beta_{g,\mathrm{pre}}(e)\rvert$ be the size of the population pre-trend. If $\Sigma_n\to0$,
+then $R_n\to0$, and the weight $\mathbb E[\lambda_g(\hat S)]$ tends to zero for every cohort with $m_g>c$. If in
+addition no cohort has $m_g=c$, the weight of every cohort with $m_g<c$ tends to $\lambda_g(S_0)>0$, where
+$S_0=\{g:m_g<c\}$.
 \end{proposition}
 
-More data therefore solves one problem and leaves the other. It removes the cohorts whose pre-trends are
-visibly large, but not those that look flat before treatment and diverge afterwards. The interval in the next
-section has to account for both.
+\begin{proof}
+See Appendix~\ref{app:proofs}.
+\end{proof}
+
+The bias has two sources. The sum collects the violations of the cohorts that are kept, each weighted by how often
+the cohort is kept and how much it then counts. The remainder $R_n$ arises because the noise that decides which
+cohorts are kept is correlated with the noise in their estimated effects, and it vanishes as the estimates become
+precise. So does the contribution of a cohort whose true pre-trend exceeds the threshold. A cohort whose pre-trend is
+below the threshold but which violates parallel trends after treatment continues to contribute at any precision. More data
+therefore solves one problem and leaves the other, and the interval in the next section has to account for both.
 
 \section{Inference after selection}\label{sec:honest}
 
@@ -647,33 +660,29 @@ estimate \citet{callaway2021} group-time effects against never-treated counties,
 production, screen cohorts on the flatness of their estimated pre-trend, and report the level bound of
 Section~\ref{sec:honest} for the selected aggregate.
 
-Onset is gradual and partly endogenous, which is what makes the setting instructive. A county's
-production ramps up over several years, and where it does so during a regional housing upswing its
-prices are already climbing before the boom is dated. Figure~\ref{fig:frack}(a) shows the result. The
-early cohorts have flat pre-trends and are retained, while the later cohorts, whose onset coincides
-with the mid-2000s house-price run-up, carry pre-treatment trends several times larger and are dropped.
+Onset is gradual and its timing may depend on local conditions, so there is little reason to expect parallel
+trends in every cohort. Figure~\ref{fig:frack}(a) shows the result of the screen. The cohorts of 2003 to 2005 have
+pre-trends of at most $2.2$ log points and are kept. The six later cohorts have pre-trends between $4$ and $11$ log
+points and are dropped. They contain $80$ of the $118$ counties, so most of the design fails the screen. Their
+pre-trends also differ in direction. Relative to the comparison counties, house prices were falling before onset in
+the cohorts of 2006 to 2009 and rising in those of 2010 and 2011.
 
-The two aggregates part ways (Figure~\ref{fig:frack}b). Pooled across all cohorts, the event study
-climbs through the onset date to a house-price effect of $+6.7$ log points ($t=8$), the kind of estimate
-a practitioner would report as a clear positive effect of the boom. But the pooled path is already
-trending before treatment, and the effect is inherited from the dropped cohorts. Restricted to the
-credible subpopulation, the three cohorts whose pre-trends are essentially flat (the screen at
-$c\approx3$ log points), the event study is flat both before and after onset, and the LATT is $-0.2$ log points,
-indistinguishable from zero. The gap between the two, $+6.9$ log points, is itself sharply
-estimated ($t=5$). Honest inference, developed below, confirms the reading rather than
-resting on the point estimate. As a first pass that treats the retained set as fixed, the level bound of
-Section~\ref{sec:honest} at the illustrative value $M$ equal to the screen tolerance, $M=c\approx3$ log
-points, gives a fixed-length interval for the LATT from $-5.9$ to $+5.5$ log points, which contains zero and
-excludes the pooled $+6.7$. The choice $M=c$ is a benchmark rather than a consequence of the screen, since
-$c$ bounds the pre-treatment coefficients while $M$ bounds the unobserved post-treatment violation, so the
-interval is honest only under the maintained level bound at that $M$. Panel (c) traces
-the estimate along the credibility path of Section~\ref{sec:select}. It stays flat and close to zero
-across the whole range of genuinely flat pre-trends, cohorts with $\max_e|\hat\beta_{g,\mathrm{pre}}(e)|$
-below about $3$ log points, and climbs toward the pooled $+6.7$ only once the threshold is loosened enough
-to readmit cohorts whose own pre-trends, around $7$--$8$ log points, are as large as the effect in question.
-Reading the LATT at that lax end simply rebuilds the pooled estimate out of its least credible cohorts,
-and the positive figure survives only by abandoning the credibility standard, not by tolerating a
-residual violation of the credible set.
+The pooled event study shows none of this (Figure~\ref{fig:frack}b). No pooled pre-treatment coefficient exceeds one
+log point, and a joint test does not reject flat pre-trends at the $5\%$ level ($p=0.08$). After onset the pooled
+path rises, and the average effect is $+6.7$ log points ($t=8$). For the three cohorts that are kept, with the screen
+at $c\approx3$ log points, the path stays close to zero before and after onset, and the LATT is $-0.2$ log points.
+The gap between the two estimates is $+6.9$ log points ($t=5$). The LATT is itself an average of different cohort
+effects, which are $-6.5$, $+1.6$, and $+7.0$ log points, so a value near zero does not mean that no county was
+affected.
+
+As a first pass that treats the kept cohorts as fixed, the level bound of Section~\ref{sec:honest} at the
+illustrative value $M=c\approx3$ log points gives a fixed-length interval for the LATT from $-5.9$ to $+5.5$ log
+points. It contains zero and excludes the pooled $+6.7$. The choice $M=c$ is a benchmark and does not follow from
+the screen, since $c$ limits the pre-treatment coefficients while $M$ limits the violation after treatment, which is
+not observed. Panel (c) of Figure~\ref{fig:frack} traces the estimate as the threshold changes. It stays close to
+zero while only cohorts with pre-trends below about $3$ log points are kept. It rises to about $3$ log points when
+the cohorts of 2006 and 2009 enter, and reaches the pooled estimate only when cohorts with pre-trends of $7$ to $8$
+log points are kept, which is as large as the effect in question.
 
 Because the credible set is read from the same estimated pre-trends, we apply the selection adjustment of
 Theorem~\ref{thm:carve}, estimating the covariance of the stacked cohort event-study
@@ -685,9 +694,9 @@ fixed-length interval $[-5.9,+5.5]$ ignores this uncertainty about which cohorts
 selection-adjusted interval is $[-4.4,+3.4]$ log points. Widening it by the bound $M=c$, as in
 Corollary~\ref{cor:causal}, gives $[-7.4,+6.4]$ log points, and this is the interval we report. It contains
 zero, and its upper edge
-lies less than half a log point below the pooled $+6.7$. On this interval the breakdown value for excluding the pooled
+lies less than half a log point below the pooled $+6.7$. The breakdown value for excluding the pooled
 estimate is $M^\ast\approx3.4$ log points (against $4.2$ for the fixed-set interval), so reconciling the
-credible reading with the pooled effect requires a post-treatment violation slightly above the screen
+LATT with the pooled effect requires a post-treatment violation slightly above the screen
 tolerance and larger than any retained cohort's own pre-trend. Two qualifications keep this reading modest.
 The margin over the pooled estimate is thin, and with a bootstrap $\hat\Sigma$ and four cohorts near the
 threshold the interval is itself only approximately valid (Remark~\ref{rem:sigmahat}).
@@ -696,27 +705,22 @@ exclusion of the pooled $+6.7$ is close rather than decisive.
 
 We checked this against the sensitivity analysis a fixed-target approach would actually run, the HonestDiD
 implementation of \citet{rambachan2023} applied to the pooled event study. We use their relative-magnitudes
-restriction $\Delta^{RM}(\bar M)$, the ``post bounded by pre'' restriction, which
-bounds post-treatment trend changes by $\bar M$ times the largest
-pre-treatment one, because it reads robustness directly off the observed pre-trend, the mechanism at issue
-here. The honest ATT confidence set is $[+1.0,+13.3]$ log points at $\bar M=1$, wider than the
-naive interval $[+5.1,+8.4]$, but still excluding zero, and first admits zero only at a breakdown of
-$\bar M^\ast=1.2$. The relative-magnitudes restriction thus reports the $+6.7$
-effect as robust, surviving post-treatment violations larger than the entire visible pre-trend. That
-robustness is an artifact of aggregation. The pooled pre-trend is nearly flat, its largest pre-treatment
-coefficient is under one log point, because the confounded cohorts are a minority whose large,
-differently-timed pre-trends wash out in the all-cohort average, even as their own pre-trends reach eleven log
-points. Reading only the aggregate, the restriction cannot detect this and certifies the effect, the false
-precision that Section~\ref{sec:honest} anticipated for a bound read off an uninformative pre-trend, here on
-real data.
+restriction $\Delta^{RM}(\bar M)$, which bounds trend changes after treatment by $\bar M$ times the largest one
+before it, because it ties robustness directly to the observed pre-trend. The confidence set for the ATT is
+$[+1.0,+13.3]$ log points at $\bar M=1$, wider than the conventional interval $[+5.1,+8.4]$ but still above zero. It
+first includes zero at $\bar M^\ast=1.2$. This analysis therefore reports that the pooled effect survives violations
+somewhat larger than any seen in the pooled pre-trend. The pooled pre-trend is a poor guide to the size of the
+violations, however. It is nearly flat because falling prices in some dropped cohorts offset rising prices in others,
+while the pre-trends of individual cohorts reach $11$ log points. This is the cancellation described in
+Section~\ref{sec:hide}, and the analysis of the pooled event study cannot detect it.
 
-The credible-subpopulation screen, reading pre-trends cohort by cohort, drops exactly the bubble cohorts and
-returns the near-zero LATT. Unlike the analysis of the pooled event study, it both shows no effect for the
-credible cohorts and locates the pooled positive in the dropped ones, because the information distinguishing
-bubble from effect lives in the cross-cohort composition that the aggregate analysis first averages away.
-Whether the dropped cohorts' excess is differential trend or genuine heterogeneous effect is the unidentified
-composition gap, so the analysis concentrates the pooled positive in cohorts with nonflat pre-trends rather
-than proving the full-population effect zero.
+The screen works cohort by cohort, so it shows where the pooled effect comes from. The average effect in the kept cohorts is
+close to zero, and the positive estimate comes from cohorts whose pre-trends are not flat. This does not prove that the
+boom had no effect in the dropped cohorts. In the cohorts of 2010 and 2011, prices were already rising before onset,
+and part of the later gain may be a continuation of that rise. In the cohorts of 2006 to 2009, prices were falling
+before onset and rose afterwards, so a continuing trend cannot explain the gain. It may be an effect of the boom, or a
+recovery that would have happened anyway. The design cannot tell these apart, because it offers no credible path for
+what prices in these counties would have done without the boom.
 
 \begin{figure}[t]
 \centering
@@ -730,13 +734,10 @@ trending cohorts are readmitted.}
 \label{fig:frack}
 \end{figure}
 
-The reading is that the pooled effect reflects a pre-existing trend in the counties that adopt late rather
-than a credibly causal effect, and a near-zero net effect for the credible subpopulation is what the
-offsetting amenity and disamenity channels of local energy development would predict
-\citep{muehlenbachs2015}. The method identifies the effect for the credible cohorts alone, and the excess
-in the dropped cohorts blends their steep pre-trends with any genuine difference in their treatment
-effects, a mixture the design cannot separate and need not, since the credible reading stands on the
-retained cohorts.
+The conclusion we draw is therefore limited. For the counties where parallel trends is most credible, the average
+effect on house prices is close to zero, which is possible if the gains and the local costs of energy development
+offset each other \citep{muehlenbachs2015}. For the other counties, the evidence for a positive effect rests on
+comparisons that were not parallel before the boom.
 
 \section{Conclusion}\label{sec:conc}
 
@@ -775,6 +776,22 @@ For $g\in S$, $\beta_{g,\mathrm{post}} = \tau_{g,\mathrm{post}}+\delta_{g,\mathr
 = a(\tau_{g,\mathrm{post}}) = \mathrm{ATT}(g,\cdot)$. The reweighted sum over $S$
 therefore equals the weighted average of the aggregated causal effects, which is $\theta_S$ by definition.
 Cohorts outside $S$ receive zero weight, so their differential trends do not enter.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pretest}]
+When $\hat S\neq\varnothing$, $\hat\theta_{\hat S}=\sum_g\lambda_g(\hat S)\,a(\hat\beta_{g,\mathrm{post}})$ and
+$\theta_{\hat S}=\sum_g\lambda_g(\hat S)\,a(\tau_{g,\mathrm{post}})$. By \eqref{eq:decomp},
+$a(\hat\beta_{g,\mathrm{post}})=a(\tau_{g,\mathrm{post}})+V_g+\varepsilon_g$, so
+$\hat\theta_{\hat S}-\theta_{\hat S}=\sum_g\lambda_g(\hat S)V_g+\sum_g\lambda_g(\hat S)\varepsilon_g$. Taking
+expectations gives the decomposition with $R_n=\mathbb E[\sum_g\lambda_g(\hat S)\varepsilon_g]$. The weights are
+nonnegative and sum to at most one, which gives the bound on $\lvert R_n\rvert$.
+
+If $\Sigma_n\to0$, then $\mathbb E[\max_g\lvert\varepsilon_g\rvert]\le\sum_g\mathbb E\lvert\varepsilon_g\rvert\to0$,
+and $\max_{e<0}\lvert\hat\beta_{g,\mathrm{pre}}(e)\rvert$ converges in probability to $m_g$. If
+$m_g>c$, then $\Pr(g\in\hat S)\to0$, and
+$\mathbb E[\lambda_g(\hat S)]\le\Pr(g\in\hat S)\to0$. If no cohort has $m_g=c$, then
+$\Pr(\hat S=S_0)\to1$ because there are finitely many cohorts. Since $\lambda_g$ lies between zero and one,
+$\mathbb E[\lambda_g(\hat S)]\to\lambda_g(S_0)$, which is positive for $g\in S_0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:carve}]
