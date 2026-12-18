@@ -207,20 +207,52 @@ independent split of the data, so the selected set $S$ is fixed and independent 
 $\hat\beta$. Under data-driven selection, credibility is read from the estimated pre-trends
 $\hat\beta_{\mathrm{pre}}$, so the selected set $\hat S$ is random and depends on the estimation sample.
 
+\subsection{What a flat pooled pre-trend can hide}\label{sec:hide}
+
+Let $w_g>0$ be cohort weights, such as cohort sizes, and let $\bar w_g$ be the same weights scaled to sum to one
+over all treated cohorts. Let $a(\cdot)$ be a linear summary of a cohort's post-treatment path, such as one
+event time or an average over event times. The effect of cohort $g$ is
+$\mathrm{ATT}(g,\cdot)=a(\tau_{g,\mathrm{post}})$, and $V_g=a(\delta_{g,\mathrm{post}})$ is its violation of
+parallel trends after treatment.
+
+\begin{proposition}[Pooled and cohort trends]\label{prop:pooled}
+\begin{enumerate}
+\item[(i)] The estimated effect of cohort $g$ is biased by its own violation,
+$a(\beta_{g,\mathrm{post}})=\mathrm{ATT}(g,\cdot)+V_g$. An average of cohort effects with weights $\lambda_g$
+that sum to one has bias $\sum_g\lambda_gV_g$, so the ATT is unbiased if and only if $\sum_g\bar w_gV_g=0$.
+\item[(ii)] Let $b_g$ be a linear summary of the pre-trend $\delta_{g,\mathrm{pre}}$, the same for every cohort,
+and write $V_g=\kappa_gb_g$, where $\kappa_g$ measures how much of the pre-trend carries over after treatment. If
+the pooled pre-trend is zero, $\sum_g\bar w_g\,\delta_{g,\mathrm{pre}}(e)=0$ for every $e<0$, the bias of the ATT
+is
+\[
+\sum_g\bar w_g\,V_g\;=\;\sum_g\bar w_g\,(\kappa_g-\bar\kappa)\,b_g,\qquad \bar\kappa=\sum_g\bar w_g\,\kappa_g .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proofs}.
+\end{proof}
+
+Part (i) says that a violation in one cohort always biases the effect estimated for that cohort, whatever happens
+in the others. Cancellation can rescue an average, but only for the weights under which it occurs. Part (ii)
+shows what a flat pooled pre-trend leaves open. The bias of the ATT is the covariance across cohorts between the
+size of the pre-trend and the degree to which it continues. It is zero when the trends continue to the same degree
+in every cohort. It is not zero when, for example, upward trends continue and downward trends stop. The pooled
+pre-trend is flat in both cases, so it cannot tell them apart. Sensitivity bounds that are scaled to the pooled
+pre-trend inherit the problem. As the estimates become precise, the estimated pooled pre-trend approaches zero and
+the bounds allow for almost no violation, even when the ATT is biased.
+
 \subsection{Estimand and identification}
 
 Let $S$ denote a set of cohorts judged to have credible parallel trends. The target is the average treatment
 effect for those cohorts.
 
 \begin{definition}[Credible-subpopulation LATT]
-For cohort weights $w_g>0$ (e.g.\ proportional to cohort size) and a within-cohort aggregation $a(\cdot)$, a
-linear functional of a cohort's post-treatment vector (a fixed event-time, selecting one coordinate, or an
-average over post-treatment periods), the credible-subpopulation local ATT, defined for any nonempty $S$, is
+For any nonempty set of cohorts $S$, the credible-subpopulation local ATT is
 \begin{equation}
-\theta_S \;=\; \frac{\sum_{g\in S} w_g\,\mathrm{ATT}(g,\cdot)}{\sum_{g\in S} w_g},
-\qquad \mathrm{ATT}(g,\cdot)\;=\;a\!\left(\tau_{g,\mathrm{post}}\right),
+\theta_S \;=\; \frac{\sum_{g\in S} w_g\,\mathrm{ATT}(g,\cdot)}{\sum_{g\in S} w_g}.
 \end{equation}
-the aggregated causal effect of cohort $g$.
 \end{definition}
 
 \begin{proposition}[Identification]\label{prop:id}
@@ -623,6 +655,14 @@ has to rest on what is known about why each cohort adopted when it did.
 \appendix
 
 \section{Proofs}\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pooled}]
+(i) By \eqref{eq:decomp} and linearity of $a$,
+$a(\beta_{g,\mathrm{post}})=a(\tau_{g,\mathrm{post}})+a(\delta_{g,\mathrm{post}})$, and averaging with weights
+$\lambda_g$ gives the bias. (ii) Because $b_g$ is the same linear function of each cohort's pre-trend,
+$\sum_g\bar w_gb_g$ is that function of the pooled pre-trend, which is zero. Hence
+$\sum_g\bar w_gV_g=\sum_g\bar w_g\kappa_gb_g=\sum_g\bar w_g(\kappa_g-\bar\kappa)b_g$.
+\end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:id}]
 For $g\in S$, $\beta_{g,\mathrm{post}} = \tau_{g,\mathrm{post}}+\delta_{g,\mathrm{post}}
