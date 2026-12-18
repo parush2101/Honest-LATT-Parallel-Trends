@@ -30,22 +30,18 @@
 \maketitle
 
 \begin{abstract}
-\noindent In staggered difference-in-differences, parallel trends may hold for some treated cohorts and
-fail for others, so the standard estimator is biased for the average treatment effect on the treated (ATT).
-Honest inference that keeps the ATT as the target does not repair this, reading a pooled pre-trend that the
-cohort-level violations can wash out of, so its confidence set is either wide or falsely narrow. We take a
-different route. We drop the offending cohorts and target the effect for the credible ones, the
-difference-in-differences analogue of the local average treatment effect. This credible-subpopulation
-effect is point-identified under a weaker parallel-trends requirement that can hold when the ATT's fails.
-But reading the credible cohorts off the observed pre-trends revives the pre-test problem the honest-DiD
-literature was built to avoid, which existing methods do not cover because they never select. We formalize
-this change of estimand and supply honest inference for it, composing randomized selective inference
-\citep{fithian2014, tiantaylor2018} with the sensitivity bounds of \citet{rambachan2023} into an interval
-that, with known covariance, is uniformly valid against both the data-driven selection and the residual violation of parallel trends the
-screen cannot rule out. We characterize in closed form when narrowing the target lowers risk. In an application to the shale
-boom, a relative-magnitudes analysis certifies a significantly positive pooled effect on house prices, but
-the credible subpopulation shows no effect, locating the pooled positive in cohorts already trending before
-onset.
+\noindent Staggered difference-in-differences designs average effects that are estimated cohort by cohort, and
+each of these effects is credible only if parallel trends holds for that cohort. When parallel trends fails
+for some cohorts, their estimated effects are biased, and so is any average that includes them unless the
+violations happen to cancel. A pooled pre-trend can look flat and hide the problem. Existing sensitivity
+methods keep the target fixed and adjust the inference. We change the target. We keep the cohorts with nearly
+flat pre-trends and estimate the average effect for them, which gives up scope to gain credibility. Because
+the data choose these cohorts, the usual confidence intervals need no longer be valid. We provide an interval
+that accounts for this choice and allows for bounded violations of parallel trends after treatment. It is
+uniformly valid when the covariance matrix of the estimates is known. We also show when it pays to narrow the
+target. In an application to the shale boom, the pooled estimate
+is a 6.7 log point rise in house prices, and it survives a standard sensitivity analysis. The estimate for the
+credible cohorts is close to zero, so the pooled effect comes from cohorts with large pre-trends.
 \end{abstract}
 
 \medskip
@@ -58,121 +54,107 @@ onset.
 
 \section{Introduction}
 
-Difference-in-differences is among the most widely used research designs in empirical economics, and its
-credibility rests on the parallel trends assumption, that absent treatment treated and comparison units
-would have evolved in parallel. Researchers assess it by testing for pre-treatment differences in trends,
-but that practice is fragile. Pre-trends tests are often underpowered against economically meaningful
-violations \citep{bilinski2020, freyaldenhoven2019, kahnlang2020, roth2022pretrends}. Conditioning on
-passing them induces a pre-test selection bias \citep{roth2022pretrends}, though such conditional inference
-remains valid, if conservative, when parallel trends holds \citep{dechaisemartin2024pretest}. And even a clean pre-period
-does not guarantee a clean post-period, since nothing prevents a confound from arriving at the moment of
-treatment \citep{kahnlang2020}.
+Staggered difference-in-differences designs are built from effects estimated cohort by cohort, where a cohort
+is the group of units first treated at the same date. These cohort effects, the conditional average treatment
+effects on the treated (CATTs), are then averaged into a summary such as the average treatment effect on the
+treated (ATT). Each cohort effect is credible only if parallel trends holds for that cohort, so that its
+outcomes would have moved in parallel with those of the comparison group without treatment. There is little
+reason to expect this to hold for every cohort or to fail for every cohort. Cohorts adopt at different times
+and for different reasons \citep{ghanem2022selection}. One cohort may adopt at a date that has nothing to do
+with its outcomes, while another adopts just as a separate shock arrives. Parallel trends is therefore
+naturally a property of each cohort, and a design can be credible for some cohorts and not for others.
 
-A growing literature, surveyed in \citet{roth2023trending}, responds by relaxing parallel trends. Building
-on \citet{manski2018}, \citet{rambachan2023} bound how far
-post-treatment violations can depart from the observed pre-trends and report a uniformly valid confidence
-set for the ATT. \citet{kwonroth2024} sharpen the set with an empirical-Bayes prior on the violation, and
-\citet{dechaisemartin2026} rank the post-treatment differences against the pre-treatment ones. All keep
-the ATT and use the pre-trends to extrapolate the violation across periods. But the ATT is where a
-structural difficulty lies. When parallel trends fails for some cohorts and holds for others, the ATT is
-an average over all treated cohorts, including the offenders, and its point estimate is biased. Staggered
-adoption makes such heterogeneity the rule rather than the exception. Each cohort's timing must be defended
-on its own, one cohort's adoption perhaps as good as randomly timed while another's coincides with a
-confounding shock, so parallel trends is naturally a cohort-level property, credible for some and not for
-others, governed by how each cohort selects into treatment \citep{ghanem2022selection}. Honest inference that keeps the ATT as the target does not repair this. It reads a pre-trend that pools the
-cohorts, and the failure takes one of two forms. When the aggregate pre-trend reveals the violation, the
-honest set is valid but wide, accommodating the worst cohort. When the offending cohorts' pre-trends wash
-out of the aggregate, a minority, differently timed, the honest set is instead falsely precise, tight
-around the biased estimate. As Section~\ref{sec:app} shows, a relative-magnitudes sensitivity analysis then
-certifies a spurious effect. Either way the fixed-target analysis on the aggregate is the wrong instrument,
-because the violation is a property of the cohort composition that the aggregate hides.
+Existing methods respond to doubts about parallel trends by keeping the target fixed and adjusting the
+inference. \citet{rambachan2023}, building on \citet{manski2018}, bound how far trends can diverge after
+treatment and report a confidence set for the average effect that is valid under the bound.
+\citet{kwonroth2024} add prior information about the violation, and \citet{dechaisemartin2026} uses the size
+of the pre-treatment differences to judge the post-treatment ones. \citet{liu2026} places the bounds on each
+cohort, so that a restriction is imposed on a cohort's own trend and not on a mixture of cohorts.
+\citet{mikhaeil2026} provide intervals for the ATT that remain valid after a design has passed a pre-trend
+test. All of these methods take the treated cohorts as given. A different question remains open. If only some
+cohorts are credible, what effect can we report for them, and how do we conduct inference when the data decide
+which cohorts they are?
 
-Our response is to change the target. When parallel trends fails for some cohorts, we drop them and report
-the effect for the credible ones. The obstacle is inference. Selecting the credible cohorts from the
-pre-trends revives the very pre-test bias honest-DiD exists to avoid, and no existing honest method
-addresses it, because none selects. This paper supplies that inference. Applied practice already retreats
-to the part of a design it trusts, but piecemeal and without inference to match. Researchers exclude
-treated units whose inclusion would contaminate the comparison, select and weight comparison units for
-pre-treatment fit \citep{abadie2010}, and, less formally, adjust samples and specifications until the
-pre-trends look flat, the specification search whose statistical costs \citet{roth2022pretrends}
-documents. Each is a retreat to a more credible subpopulation, made ad hoc or on design grounds, and none
-carries inference valid against the selection it performs. When the population ATT is not credibly
-identified, we make that retreat explicit and give it a target and an inference. We drop to the
-subpopulation of cohorts where identification is credible, the logic of the local average treatment
-effect \citep{imbens1994}, of the optimal-subpopulation average treatment effect under limited overlap
-\citep{crump2009}, and of overlap weighting \citep{li2018}, each of which trades the original estimand for
-a credibly identified effect on a selected subpopulation. The credible-subpopulation LATT is a reweighting
-of standard group-time effects \citep{callaway2021} over the cohorts whose parallel trends is
-credible.\footnote{These estimators
-\citep{callaway2021, sun2021, borusyak2024, dechaisemartin2020} repair the aggregation failure of
-two-way fixed effects under staggered adoption \citep{goodmanbacon2021}, whose implicit weights can turn
-negative under treatment-effect heterogeneity. That repair concerns aggregation, not identification,
-since they maintain parallel trends and are biased when it fails, which is the failure we address.}
-Credibility can be decided ex ante, from covariates or institutional knowledge, but in the leading case it
-is read from the pre-trends themselves, the same pre-trends used for estimation, which is exactly the
-selection the honest-DiD literature avoided. The paper thus makes two contributions. The first is to
-propose and formalize this change of estimand for staggered difference-in-differences, giving the
-credible-subpopulation effect an identification result and a rule for when to adopt it. The second, where
-the work lies, is to make the data-driven selection honest, with inference for the LATT that is uniformly
-valid against both the selection and the residual violation of parallel trends that a pre-trend screen
-cannot rule out.
+This paper answers that question. We change the target from the average effect for all treated cohorts to the
+average effect for the credible ones, which in the leading case are the cohorts with nearly flat pre-trends.
+We call this the credible-subpopulation effect, or LATT, because it is local to a subpopulation in the same
+way as the local average treatment effect of \citet{imbens1994}. The change gives up scope to gain
+credibility. The LATT is identified if parallel trends holds for the cohorts we keep, whatever happens in the
+cohorts we drop. The price is that it answers a narrower question, so the cohorts it describes must be
+reported along with the estimate. The same trade is familiar from designs with limited overlap, where
+\citet{crump2009} and \citet{li2018} move the target to the units for which a comparison is credible. Once the
+cohorts are chosen, estimation is simple. The LATT is a weighted average of standard group-time effects
+\citep{callaway2021} over the cohorts that remain.\footnote{Any of the estimators designed for staggered
+adoption can supply these effects \citep{callaway2021, sun2021, borusyak2024, dechaisemartin2020}. They
+correct the weighting problems of two-way fixed effects regressions \citep{goodmanbacon2021}. They still
+assume parallel trends and are biased when it fails, which is the problem we address.}
 
-The LATT is point-identified under parallel trends on the selected cohorts alone, a weaker requirement that
-can hold when the ATT's fails, and this identification is immediate. The work is inference. Because the
-screen selects on pre-trends, and a flat pre-trend does not certify the flat post-trend that identification
-requires, the honest interval, not the point, is the object we carry. This second contribution, the
-inference a data-driven selection demands, has three parts. First, and centrally, honest post-selection
-inference. We combine randomized selective inference \citep{tiantaylor2018}, in the data-carving framework
-of \citet{fithian2014} and implemented through the polyhedral lemma of \citet{lee2016}, with the
-sensitivity bounds of \citet{rambachan2023} into a single interval
-for the LATT that is uniformly valid in the data-generating parameter, with no separation or
-consistent-selection condition, when the event-study covariance is known. With an estimated covariance the
-plug-in interval is first-order valid when cohorts are separated from the screening threshold, and we
-characterize what is lost without separation. The carved component absorbs the data-driven
-selection and the level bound absorbs the residual identification failure, and the two compose. Neither
-ingredient suffices alone. Selective inference \citep{fithian2014, lee2016, tiantaylor2018} delivers valid
-inference when the target is point-identified conditional on the selected set. Here it is not, so carving alone leaves a residual violation it
-cannot touch, and composing it with a sensitivity class is what restores honesty. This is the step the
-fixed-target sensitivity analysis never takes, because it never selects, and it carries selection and
-identification uncertainty on separate instruments. Second, a feasible
-decision rule.
-We characterize in closed form when the trade pays, when the credible-subpopulation honest interval is
-shorter than the honest interval for the ATT. A width-dominance theorem gives the explicit threshold on the dropped cohorts' violation
-above which the credible-subpopulation interval is strictly shorter than the honest ATT interval, a
-threshold estimable from the covariance and the chosen sensitivity bounds. The closed-form threshold is for
-the fixed-length intervals of ex-ante selection. Under data-driven selection the carved interval's length is
-random and heavy-tailed near the threshold, and its expectation is infinite whenever the truncation can be
-one-sided, so the comparison there is by coverage and median length rather than a width threshold. We turn the characterization into an estimable rule reported alongside both
-honest intervals. Because both intervals are honest, the rule can never cost
-coverage, only efficiency. Under homogeneous effects it selects the lower-risk procedure with probability
-approaching one, and under heterogeneity it returns a breakdown value $\Gamma^\ast$ in the idiom of a
-sensitivity analysis. Third, evidence. Simulations trace the method's advantage across the
-informativeness of pre-trends and confirm the width dominance directly. Once the dropped violation is large
-enough, the honest credible-subpopulation interval is strictly shorter than the honest ATT interval, both
-covering. An
-application to the shale boom then withdraws a spuriously positive pooled estimate of the effect on house prices.
-A relative-magnitudes sensitivity analysis certifies a $+6.7$ log-point effect, yet the credible
-subpopulation, the counties whose onset did not coincide with the housing run-up, reveals essentially zero,
-locating the pooled effect in the cohorts already trending before onset. An appendix develops the optimal credible
-weighting that the same sensitivity class implies, a soft-thresholded
-weighting of cohorts by credibility net of noise, of which the flatness screen is a special case,
-completing the analogy to the variance-minimizing overlap weights of \citet{crump2009}. The most closely
-related prior work is \citet{dechaisemartin2026}, which also brings the pre-trends into the inference rather
-than leaving them to a pre-test, but keeps the ATT and bounds it by ranking the post-treatment differences
-against the pre-treatment ones. We instead change the target to the credible subpopulation, so the object
-inference must be valid against is the data-driven cohort selection, not the extrapolation across periods.
-A related strategy of trading applicability for credibility is that of \citet{callaway2025beyond}, who
-select comparison groups matching the treated group's pre-treatment outcomes to recover the ATT robustly
-across identification strategies, where we select among the treated cohorts and change the target, so the
-selection our inference must address is of the credible subpopulation itself.
+Inference is the harder part, and it is our main contribution. Two problems have to be handled together. The
+first is that the pre-trends used to choose the cohorts come from the same data that are used to estimate the
+effect. A cohort may be kept only because noise made its pre-trend look flat, and conventional intervals
+ignore this. It is the cohort version of the pre-testing problem documented by \citet{roth2022pretrends}. The
+second is that a flat pre-trend does not guarantee parallel trends after treatment. A confounding shock may
+arrive with the treatment itself \citep{kahnlang2020}, and pre-trend tests often have little power to detect
+violations that matter \citep{freyaldenhoven2019, bilinski2020, roth2022pretrends}. We address the first
+problem with selective inference, which adjusts the interval for the event that these cohorts were the ones
+selected \citep{fithian2014, lee2016, tiantaylor2018}. We address the second by widening the interval to allow
+for violations up to a bound, in the spirit of \citet{rambachan2023}. Each tool leaves the other problem
+untouched, and the interval we propose combines them. When the covariance matrix of the estimates is known, the
+interval is valid uniformly, even when some cohorts are close to the cutoff for being kept. When the covariance
+matrix is estimated, validity is approximate and requires cohorts to be clearly separated from the cutoff. We
+show what is lost when they are not. The size of the bound cannot be learned from the data, so we report how
+large a violation would have to be before the conclusion changes.
 
-The remainder of the paper is organized as follows. Section~\ref{sec:approach} fixes the staggered-DiD
-setup, defines the credible-subpopulation LATT, and develops its identification and estimation.
-Section~\ref{sec:honest} develops the honest inference that a data-driven selection demands, and
-Section~\ref{sec:dominance} the decision of when to narrow the target. Section~\ref{sec:sim} reports the
-simulation study,
-Section~\ref{sec:app} applies the method to the local house-price effect of the shale boom, and
-Section~\ref{sec:conc} concludes.
+We also show when the trade is worth making. Dropping cohorts removes the bias they bring, but it also
+discards data. For cohorts chosen in advance, we derive the exact point at which the interval for the credible
+cohorts becomes shorter than the interval for all cohorts. With two equally sized cohorts, one of them
+credible, this happens when the violation in the other exceeds about 1.6 standard errors of a single cohort's
+effect. When the data choose the cohorts, the length of the interval is random and no such fixed threshold
+exists, so we compare the two reported intervals directly. In both cases we recommend reporting the interval
+for all cohorts next to the interval for the credible ones. We add a measure of how different the effects in
+the dropped cohorts would have to be before the LATT stops being the better estimate of the ATT. Simulations
+confirm these results and show their limits. Choosing cohorts by their pre-trends helps only to the extent that
+pre-trends are informative about what happens after treatment.
+
+These results matter because the usual check can miss the problem. A pooled pre-trend averages over cohorts,
+so it can look flat when the trends of individual cohorts are large and move in opposite directions. If those
+trends continue after treatment, the effects estimated for the affected cohorts are biased and their confidence
+intervals are misleading. Differences in trends can then be mistaken for differences in treatment effects, for
+example when early adopters appear to gain more than late ones. Any average that includes these cohorts is
+also biased unless the violations happen to cancel. They may cancel in one average and not in another, because
+each average weights the cohorts differently, and a flat pooled pre-trend does not show that they still cancel
+after treatment. Sensitivity bounds that are scaled to the pooled pre-trend inherit the same weakness and can be
+too narrow. The LATT is not immune, since it is also biased if it keeps a cohort whose trend diverges after
+treatment. This is why the interval has to allow for both mistakes in selection and violations that the
+pre-trends do not reveal.
+
+Our application to the shale boom shows the problem in practice. The pooled estimate implies that the boom
+raised county house prices by 6.7 log points. The pooled pre-trend gives little warning, since none of its
+coefficients exceeds one log point. Behind it, cohort pre-trends are as large as 11 log points. Relative to
+the comparison counties, prices were falling before the boom in some cohorts and rising in others, and these
+movements largely cancel in the pooled average. A standard sensitivity analysis based on the pooled
+pre-trend still finds a positive effect when violations after treatment are allowed to be as large as the
+largest one seen before it. For the three cohorts with nearly flat pre-trends, the estimated average effect is $-0.2$ log
+points, and our interval runs from $-7.3$ to $6.3$ when violations of up to 3 log points are allowed. This
+interval is approximate, because the covariance matrix is estimated and four of the nine cohorts lie close to
+the cutoff. The pooled gain thus comes from the cohorts with large pre-trends. The data cannot tell us whether those
+cohorts had larger effects or only different trends. They do show that the positive estimate depends on the
+part of the design where parallel trends is hardest to defend.
+
+Our work is also related to papers that choose what to compare in order to make a design more credible.
+Synthetic control methods select and weight comparison units to match the treated unit before treatment
+\citep{abadie2010}, and \citet{callaway2025beyond} select comparison groups with similar pre-treatment outcomes
+so that the ATT is recovered under several identification strategies. These methods choose among comparison
+units and keep the treated group fixed. We choose among treated cohorts, which changes the effect being
+estimated and calls for inference that accounts for the choice. \citet{roth2023trending} survey the wider
+literature on difference-in-differences, and \citet{dechaisemartin2024pretest} study when inference after a
+pre-trend test remains reliable.
+
+The rest of the paper is organized as follows. Section~\ref{sec:approach} sets up the design, defines the LATT,
+and studies its identification and estimation. Section~\ref{sec:honest} develops inference when the data choose
+the cohorts. Section~\ref{sec:dominance} shows when narrowing the target pays. Section~\ref{sec:sim} reports
+simulations, Section~\ref{sec:app} presents the shale application, and Section~\ref{sec:conc} concludes.
+An appendix derives the weights on cohorts that minimize the worst-case error when partial weights are allowed.
 
 \section{The credible-subpopulation effect}\label{sec:approach}
 
