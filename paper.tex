@@ -97,12 +97,15 @@ second is that a flat pre-trend does not guarantee parallel trends after treatme
 arrive with the treatment itself \citep{kahnlang2020}, and pre-trend tests often have little power to detect
 violations that matter \citep{freyaldenhoven2019, bilinski2020, roth2022pretrends}. We address the first
 problem with selective inference, which adjusts the interval for the event that these cohorts were the ones
-selected \citep{fithian2014, lee2016}. We address the second by widening the interval to allow
-for violations up to a bound, in the spirit of \citet{rambachan2023}. Each tool leaves the other problem
-untouched, and the interval we propose combines them. When the covariance matrix of the estimates is known, the
-interval is valid uniformly, even when some cohorts are close to the cutoff for being kept. When the covariance
-matrix is estimated, validity is approximate and requires cohorts to be clearly separated from the cutoff. The size of the bound cannot be learned from the data, so we report how
-large a violation would have to be before the conclusion changes.
+selected \citep{fithian2014, lee2016}. We use the hybrid form of this adjustment \citep{andrews2024,
+mccloskey2024}, which keeps the interval from becoming very long when cohorts are close to the cutoff for being
+kept. We address the second by widening the interval to allow for violations up to a bound, in the spirit of
+\citet{rambachan2023}. Each tool leaves the other problem untouched, and the interval we propose combines them.
+When the covariance matrix of the estimates is known, the interval is valid uniformly, even when some cohorts
+are close to the cutoff. When the covariance matrix is estimated, the guarantee is approximate and requires
+cohorts to be clearly separated from the cutoff, although in our simulations coverage stays close to its nominal
+level without this separation. The size of the bound cannot be learned from the data, so we report how large a
+violation would have to be before the conclusion changes.
 
 We also show when the trade is worth making. Dropping cohorts removes the bias they bring, but it also
 discards data. For cohorts chosen in advance, we derive the exact point at which the interval for the credible
@@ -110,9 +113,10 @@ cohorts becomes shorter than the interval for all cohorts. With two equally size
 credible, this happens when the violation in the other exceeds about 1.6 standard errors of a single cohort's
 effect. When the data choose the cohorts, the length of the interval is random and no such fixed threshold
 exists. In both cases we recommend reporting the interval for all cohorts next to the interval for the credible
-ones. Simulations show that the adjustment for selection restores coverage that the usual interval loses. They
-also show the limit of the approach. Choosing cohorts by their pre-trends helps only to the extent that
-pre-trends are informative about what happens after treatment.
+ones. Simulations show that the adjustment for selection restores coverage that the usual interval loses, and
+that the adjusted interval is typically shorter than the one obtained by splitting the sample. They also show the
+limit of the approach. Choosing cohorts by their pre-trends helps only to the extent that pre-trends are
+informative about what happens after treatment.
 
 These results matter because the usual check can miss the problem. A pooled pre-trend averages over cohorts,
 so it can look flat when the trends of individual cohorts are large and move in opposite directions. If those
@@ -121,8 +125,10 @@ intervals are misleading. Differences in trends can then be mistaken for differe
 example when early adopters appear to gain more than late ones. Any average that includes these cohorts is
 also biased unless the violations happen to cancel. They may cancel in one average and not in another, because
 each average weights the cohorts differently, and a flat pooled pre-trend does not show that they still cancel
-after treatment. Sensitivity bounds that are scaled to the pooled pre-trend inherit the same weakness and can be
-too narrow. The LATT is not immune, since it is also biased if it keeps a cohort whose trend diverges after
+after treatment. Sensitivity bounds that are scaled to the pooled pre-trend inherit the same weakness when the
+estimates are precise. In one of our simulations the pooled pre-trend test passes $95\%$ of the time, yet the
+confidence set based on these bounds contains the true effect in fewer than one percent of samples. When the
+estimates are noisy the bounds do cover, but the confidence set is wide. The LATT is not immune, since it is also biased if it keeps a cohort whose trend diverges after
 treatment. This is why the interval has to allow for both mistakes in selection and violations that the
 pre-trends do not reveal.
 
@@ -133,7 +139,7 @@ the comparison counties, prices were falling before the boom in some cohorts and
 movements largely cancel in the pooled average. A standard sensitivity analysis based on the pooled
 pre-trend still finds a positive effect when violations after treatment are allowed to be as large as the
 largest one seen before it. For the three cohorts with nearly flat pre-trends, the estimated average effect is $-0.2$ log
-points, and our interval runs from $-7.3$ to $6.3$ when violations of up to 3 log points are allowed. This
+points, and our interval runs from $-7.4$ to $6.4$ when violations of up to 3 log points are allowed. This
 interval is approximate, because the covariance matrix is estimated and four of the nine cohorts lie close to
 the cutoff. The pooled gain thus comes from the cohorts with large pre-trends. The data cannot tell us whether those
 cohorts had larger effects or only different trends. They do show that the positive estimate depends on the
@@ -241,7 +247,8 @@ size of the pre-trend and the degree to which it continues. It is zero when the 
 in every cohort. It is not zero when, for example, upward trends continue and downward trends stop. The pooled
 pre-trend is flat in both cases, so it cannot tell them apart. Sensitivity bounds that are scaled to the pooled
 pre-trend inherit the problem. As the estimates become precise, the estimated pooled pre-trend approaches zero and
-the bounds allow for almost no violation, even when the ATT is biased.
+the bounds allow for almost no violation, even when the ATT is biased. Section~\ref{sec:cancel} shows how much
+this matters at different levels of precision.
 
 \subsection{Estimand and identification}
 
@@ -344,24 +351,42 @@ Write $\beta_S=\ell_S'\beta_{\mathrm{post}}$ for the population value of the est
 $\hat\theta_S=\ell_S'\hat\beta_{\mathrm{post}}$, where $\ell_S$ carries the weights on $S$. It equals the LATT
 $\theta_S$ when parallel trends holds for $S$, and otherwise it equals $\theta_S$ plus the remaining violation.
 
+Conditioning alone gives a valid interval, but one that can be extremely long when the estimate falls near a
+limit of the values compatible with the selection \citep{kivaranovicleeb2021}. We therefore use the hybrid
+construction of \citet{andrews2024} and \citet{mccloskey2024}. It spends a small part $\gamma<\alpha$ of the
+permitted error on ruling out values that are implausibly far from the estimate, and conditions on the selection
+at the level that remains. Let $s_S^2=\ell_S'\Sigma_{\mathrm{post}}\,\ell_S$ be the variance of $\hat\theta_S$,
+and let $q_\gamma$ be the $1-\gamma$ quantile of
+$\max_{S\neq\varnothing}\lvert\hat\theta_S-\beta_S\rvert/s_S$, where the maximum runs over every set of cohorts
+that could have been selected \citep{berk2013}. It depends only on $\Sigma$ and the weights and is easily simulated.
+
 \begin{theorem}[Valid inference after selection]\label{thm:carve}
-Maintain Assumption~\ref{ass:carve}. Conditional on $\{\hat S=S\}$ and the part $r$ of
-$\hat\beta_{\mathrm{pre}}$ that is independent of $\hat\theta_S$, the estimator $\hat\theta_S$ has the
-$\mathcal N(\beta_S,s_S^2)$ distribution truncated to a set $\mathcal V$, where
-$s_S^2=\ell_S'\Sigma_{\mathrm{post}}\,\ell_S$. The set $\mathcal V$ is a finite union of intervals that can be
-computed from $\Sigma$, $c$, and $r$. Inverting the distribution function of this truncated normal in $\beta_S$ yields an
-interval $\mathcal C_{1-\alpha}(S)$ with exact conditional coverage
-$\Pr(\beta_S\in\mathcal C_{1-\alpha}(S)\mid\hat S=S)=1-\alpha$ for every $S\neq\varnothing$ and every $\beta$.
-Hence $\Pr(\beta_{\hat S}\in\mathcal C_{1-\alpha}(\hat S)\mid\hat S\neq\varnothing)=1-\alpha$, uniformly in
-$\beta$ and wherever the cohorts lie relative to the threshold.
+Maintain Assumption~\ref{ass:carve}.
+\begin{enumerate}
+\item[(i)] Conditional on $\{\hat S=S\}$ and the part $r$ of $\hat\beta_{\mathrm{pre}}$ that is independent of
+$\hat\theta_S$, the estimator $\hat\theta_S$ has the $\mathcal N(\beta_S,s_S^2)$ distribution truncated to a set
+$\mathcal V$, which is a finite union of intervals that can be computed from $\Sigma$, $c$, and $r$.
+\item[(ii)] Let $\mathcal C_{1-\alpha}(S)$ collect the values $\mu$ that an equal-tailed test of level
+$(\alpha-\gamma)/(1-\gamma)$ does not reject, when $\hat\theta_S$ has the $\mathcal N(\mu,s_S^2)$ distribution
+truncated to $\mathcal V\cap[\mu-q_\gamma s_S,\,\mu+q_\gamma s_S]$. Then $\mathcal C_{1-\alpha}(S)$ is an interval
+of length at most $2q_\gamma s_S$, and
+\[
+\Pr\big(\hat S\neq\varnothing,\ \beta_{\hat S}\notin\mathcal C_{1-\alpha}(\hat S)\big)\ \le\ \alpha,
+\]
+uniformly in $\beta$ and wherever the cohorts lie relative to the threshold.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
 See Appendix~\ref{app:proofs}.
 \end{proof}
 
-We call $\mathcal C_{1-\alpha}(\hat S)$ the selection-adjusted interval. It covers the population value of the
-estimator. The next result widens it to cover the causal effect.
+We call $\mathcal C_{1-\alpha}(\hat S)$ the selection-adjusted interval. No interval is reported when no cohort
+passes the screen, and when at least one always passes the interval covers with probability at least $1-\alpha$.
+We set $\gamma=\alpha/10$ throughout, the value recommended by \citet{mccloskey2024}, so that the choice is not
+made by looking at the data. It matters little. In six simulated designs, values of $\gamma$ between $0.05\%$ and
+$1\%$ leave coverage between $94.7\%$ and $96.2\%$ and change the median length by at most $14\%$. The interval
+covers the population value of the estimator, and the next result widens it to cover the causal effect.
 
 \begin{corollary}[Interval for the LATT]\label{cor:causal}
 Let
@@ -373,7 +398,7 @@ periods. Then the interval
 \sup\mathcal C_{1-\alpha}(\hat S)+B_{\hat S}\,\big]
 \]
 covers the causal effect of the selected cohorts,
-$\Pr\big(\theta_{\hat S}\in\mathcal C^{M}_{1-\alpha}(\hat S)\mid\hat S\neq\varnothing\big)\ge1-\alpha$,
+$\Pr\big(\hat S\neq\varnothing,\ \theta_{\hat S}\notin\mathcal C^{M}_{1-\alpha}(\hat S)\big)\le\alpha$,
 uniformly in $\beta$, whenever $\delta_{\hat S,\mathrm{post}}\in\Delta^{\mathrm{Level}}(M)$.
 \end{corollary}
 
@@ -383,23 +408,25 @@ See Appendix~\ref{app:proofs}.
 
 This is the interval we recommend when the data choose the cohorts. Conditioning on the selection leaves the
 remaining violation untouched, and bounding the violation leaves the selection untouched, so both steps are
-needed. The interval is conservative, because it adds the worst-case bias to an interval that is already exact
+needed. The interval is conservative, because it adds the worst-case bias to an interval that already accounts
 for the selection. The bound must hold for the cohorts that are actually selected. If the violation of a random
-selected set exceeds $M$ with probability $\pi_M$, coverage is at least $1-\alpha-\pi_M$.
+selected set exceeds $M$ with probability $\pi_M$, the probability of missing the effect is at most
+$\alpha+\pi_M$.
 
 \begin{remark}[Estimated covariance]\label{rem:sigmahat}
-In practice $\Sigma$ is replaced by an estimate, which enters the truncation set as well as the standard
-error. If every cohort's population pre-trend is separated from the threshold, the selection is classified
+In practice $\Sigma$ is replaced by an estimate, which enters the truncation set and $q_\gamma$ as well as the
+standard error. If every cohort's population pre-trend is separated from the threshold, the selection is classified
 correctly with probability approaching one and the interval is first-order valid \citep{tibshirani2018}. If
 some cohorts are close to the threshold, the selection remains uncertain even in large samples
-\citep{leeb2005, leeb2008}, and uniform coverage is not guaranteed. Choosing the cohorts on an independent
-split of the data avoids the problem at a cost in precision.
+\citep{leeb2005, leeb2008}, and uniform coverage is not guaranteed. Section~\ref{sec:calib} finds that coverage
+stays close to $95\%$ in simulated panels with cohorts near the threshold and few units per cohort.
 \end{remark}
 
 Finally, we caution against one natural choice of bound. The relative-magnitudes restriction
 $\Delta^{RM}(\bar M)$ of \citet{rambachan2023}, following \citet{manski2018}, bounds post-treatment
 violations by $\bar M$ times the largest observed pre-treatment violation. When the observed pre-trend is
-small but the true violation is not, the restriction excludes the truth and the confidence set is too narrow.
+small but the true violation is not, the restriction excludes the truth, and the confidence set is too narrow once
+the estimates are precise.
 The bound $\Delta^{\mathrm{Level}}(M)$ is set by the researcher and does not shrink with the observed
 pre-trend, though it too is valid only when $M$ contains the true violation.
 
@@ -441,8 +468,7 @@ With two cohorts, one of them kept, this is $V>1.59\,\sigma$ at $\alpha=0.05$. I
 from this design the two intervals cross at this value and both cover at $95\%$.
 
 The result applies to cohorts chosen in advance. When the data choose the cohorts, the length of the
-selection-adjusted interval is random and can be very large when the estimate falls near a truncation limit
-\citep{kivaranovicleeb2021}, so no fixed threshold exists and we summarize its length by the median. The
+selection-adjusted interval is random, so no fixed threshold exists and we summarize its length by the median. The
 comparison also depends on the bounds, which the researcher sets. It describes the cost of narrowing the
 target and is not a rule for choosing the target, because the two intervals cover different effects. We
 recommend reporting both. Algorithm~\ref{alg:procedure} summarizes the procedure.
@@ -462,8 +488,9 @@ recommend reporting both. Algorithm~\ref{alg:procedure} summarizes the procedure
 
 \section{Simulation study}\label{sec:sim}
 
-We use simulations for two questions. The first is when choosing cohorts by their pre-trends removes bias. The
-second is whether the selection-adjusted interval has correct coverage when the usual interval does not.
+We use simulations for three questions. The first is when choosing cohorts by their pre-trends removes bias. The
+second is what happens when cohort trends cancel in the pooled study. The third is whether the selection-adjusted
+interval has correct coverage when the usual interval does not.
 
 \subsection{When selection on pre-trends helps}\label{sec:scope}
 
@@ -503,31 +530,109 @@ matrix. The bias of the ATT estimator again stays near $0.30$ and that of the LA
 selection is uncertain, the conventional standard error is too small ($0.016$ against a true value of $0.024$
 at $\phi=0.75$), because it ignores the variation that comes from choosing the cohorts.
 
-\subsection{Coverage after selection}\label{sec:calib}
+\subsection{When cohort trends cancel}\label{sec:cancel}
 
-We next isolate the effect of selection. There are eight cohorts, all of which satisfy parallel trends after
-treatment, so the target is one for any selected set. Six of them have pre-trends of $0.36$, just below the
-threshold of $0.40$, and the errors before and after treatment are strongly correlated. The design draws the
-coefficients with a known covariance matrix and uses $2{,}500$ replications.
-
-Table~\ref{tab:carve} reports the results. The conventional interval covers $90.6\%$ of the time, and the
-selection-adjusted interval covers $95.4\%$. Sample splitting also has correct coverage, and its median length
-is shorter in this design. The selection-adjusted interval uses the full sample for both choosing the cohorts
-and estimating the effect, so its result does not depend on how the data are split. Its length varies widely
-across samples, as the ninetieth percentile shows.
+We now study the problem described in Section~\ref{sec:hide}. Twelve equally sized cohorts have a treatment effect
+of one, so the ATT and the LATT are equal. Six have flat pre-trends, three trend upward by $0.10$ per period, and
+three trend downward by the same amount, so the pooled pre-trend is zero in the population. A pooled pre-trend
+test passes $95\%$ of the time, as it should. In the first design the upward trends continue after treatment and
+the downward trends stop. In the second design the six flat cohorts also have a violation of $0.10$ after treatment,
+which no pre-trend reveals. The covariance matrix is known, with an AR(1) correlation of $0.5$ within cohorts. Cohorts
+are kept when no pre-treatment coefficient exceeds $c=0.25$. For the pooled study we report the conventional
+interval and the confidence set of \citet{rambachan2023} that allows violations after treatment as large as the
+largest one before it ($\bar M=1$). For the LATT we report the interval of Corollary~\ref{cor:causal} with
+$M=0.10$, the true size of the hidden violation.
 
 \begin{table}[t]
 \centering
-\caption{Coverage after selection. All cohorts satisfy parallel trends after treatment, and the target is one.
-Sample splitting chooses the cohorts on one half of the data and estimates the effect on the other.}
-\label{tab:carve}
-\begin{tabular}{lccc}
+\caption{Cohort trends that cancel in the pooled study. In design A downward trends stop at treatment and upward
+trends continue. Design B adds a violation of $0.10$ after treatment in the cohorts with flat pre-trends. Noise is
+the standard error of one cohort coefficient. Results use $50{,}000$ draws, and the relative-magnitudes set uses
+$1{,}000$ draws for coverage and $100$ for length.}
+\label{tab:cancel}
+\begin{tabular}{lcccccccc}
 \toprule
-Interval & Coverage (\%) & Median length & 90th percentile of length \\
+& \multicolumn{5}{c}{Pooled study (ATT)} & \multicolumn{3}{c}{Credible cohorts (LATT)} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-9}
+& \multicolumn{2}{c}{Conventional} & \multicolumn{3}{c}{Relative magnitudes} & \multicolumn{3}{c}{Selection-adjusted, $M=0.10$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+& \multicolumn{2}{c}{Coverage (\%)} & \multicolumn{2}{c}{Coverage (\%)} & Median & \multicolumn{2}{c}{Coverage (\%)} & Median \\
+Noise & A & B & A & B & length & A & B & length \\
 \midrule
-Conventional & $90.6$ & $0.314$ & -- \\
-Selection-adjusted & $95.4$ & $0.545$ & $2.47$ \\
-Sample splitting & $94.6$ & $0.444$ & -- \\
+$0.03$ & $0.0$ & $0.0$ & $63.4$ & $0.5$ & $0.127$ & $100.0$ & $97.8$ & $0.235$ \\
+$0.05$ & $0.0$ & $0.0$ & $99.6$ & $46.6$ & $0.214$ & $100.0$ & $97.7$ & $0.259$ \\
+$0.10$ & $15.0$ & $0.0$ & $100.0$ & $99.9$ & $0.427$ & $100.0$ & $97.0$ & $0.317$ \\
+$0.15$ & $48.3$ & $4.9$ & $100.0$ & $100.0$ & $0.641$ & $99.6$ & $97.0$ & $0.435$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cancel} reports the results. The conventional interval for the ATT fails in both designs, although
+the pooled pre-trend is flat. The relative-magnitudes set depends on precision. When the estimates are precise, the
+estimated pooled pre-trend is close to zero, the set allows for little violation, and coverage falls to $0.5\%$ in
+the second design. When the estimates are noisy, the noise itself makes the largest pre-treatment violation look
+large. The set then covers, but it is longer than the interval for the LATT. The interval for the LATT covers in
+every row.
+
+Two qualifications apply. First, the interval for the LATT depends on $M$. In the second design with $M=0$, its
+coverage is zero in the first two rows, $12.5\%$ in the third, and $59.1\%$ in the last. With $M=0.25$ it covers in
+every row, but at a noise level of $0.10$ its median length is $0.617$, longer than the relative-magnitudes set.
+Second, the pooled study is not always wrong. If every trend continues after treatment, the violations still cancel
+and the conventional interval for the ATT covers $95\%$ of the time. The interval for the LATT with $M=0$ then
+covers between $90.9\%$ and $95.4\%$, because noise lets some trending cohorts through the screen. A flat pooled pre-trend
+cannot tell the researcher which of these cases holds.
+
+\subsection{Coverage after selection}\label{sec:calib}
+
+We next isolate the effect of selection. Every cohort satisfies parallel trends after treatment, so the target is
+one for any selected set and we set $M=0$. There are eight cohorts, the threshold is $c=0.40$, and the standard
+error of one cohort coefficient is $0.16$. Cohorts near the cutoff have a pre-trend of $0.36$. The rest have either
+a flat pre-trend or one of $1.20$. We compare the selection-adjusted interval with the conventional interval, with
+the conditional interval that sets $\gamma=0$, and with sample splitting, which chooses the cohorts on one half of
+the data and estimates the effect on the other.
+
+Panel A of Table~\ref{tab:carve} varies the number of cohorts near the cutoff when the covariance matrix is known and
+the errors before and after treatment are strongly correlated. With no cohort near the cutoff, ignoring the selection
+does no harm. With all eight near it, the conventional interval covers only $81.1\%$ of the time. The other three
+intervals have correct coverage throughout. The selection-adjusted interval has a shorter median length than sample splitting in
+every row. The conditional interval has a similar median length when few cohorts are near the cutoff, but it can
+become very long. With all eight near it, one interval in ten is longer than $3.99$, against $0.66$ for the
+selection-adjusted interval.
+
+Panel B uses simulated unit-level panels and estimates the covariance matrix in every sample. There are sixteen
+periods, eight adoption dates, serially correlated errors, and treatment effects that vary across units. Cohorts
+share one never-treated group with ten times as many units as a cohort. Six of the eight cohorts are near the
+cutoff. Errors are scaled so that the standard error of a cohort coefficient stays at $0.16$ whatever the number of
+units, which isolates the effect of estimating the covariance matrix from few units. The selection-adjusted interval
+covers at least $94.5\%$ of the time in every row, even with four units per cohort. Sample splitting does worse in
+small cohorts, because each half contains few units. Skewed errors, a control group one fifth as large, and designs
+with no cohort near the cutoff give similar results, and the lowest coverage of the selection-adjusted interval
+across all of them is $94.3\%$. These panels have independent units and usually keep several cohorts, so they do not
+speak to designs with few clusters or with a single very small credible cohort.
+
+\begin{table}[t]
+\centering
+\caption{Coverage and length after selection. The target is one. Conv. is the conventional interval, Cond. conditions
+on the selection only, Adj. is the selection-adjusted interval, and Split is sample splitting. Panel A uses
+$100{,}000$ draws with a known covariance matrix. Panel B uses $6{,}000$ simulated panels per row with an estimated
+covariance matrix and six of eight cohorts near the cutoff.}
+\label{tab:carve}
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{4}{c}{Coverage (\%)} & \multicolumn{4}{c}{Median length} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+& Conv. & Cond. & Adj. & Split & Conv. & Cond. & Adj. & Split \\
+\midrule
+\multicolumn{9}{l}{\textit{Panel A. Cohorts near the cutoff, out of eight}} \\
+0 & $96.0$ & $94.9$ & $95.4$ & $95.0$ & $0.314$ & $0.352$ & $0.359$ & $0.512$ \\
+4 & $93.1$ & $95.0$ & $95.5$ & $94.8$ & $0.314$ & $0.532$ & $0.457$ & $0.512$ \\
+8 & $81.1$ & $95.0$ & $95.4$ & $95.1$ & $0.362$ & $0.850$ & $0.472$ & $0.512$ \\
+\addlinespace
+\multicolumn{9}{l}{\textit{Panel B. Treated units per cohort, estimated covariance}} \\
+4 & $90.7$ & $94.1$ & $94.5$ & $87.4$ & $0.251$ & $0.442$ & $0.344$ & $0.350$ \\
+10 & $92.1$ & $94.4$ & $94.9$ & $93.7$ & $0.258$ & $0.396$ & $0.338$ & $0.382$ \\
+50 & $92.7$ & $95.2$ & $95.7$ & $95.0$ & $0.260$ & $0.375$ & $0.334$ & $0.388$ \\
+200 & $92.9$ & $95.0$ & $95.5$ & $94.9$ & $0.259$ & $0.378$ & $0.334$ & $0.395$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -577,10 +682,10 @@ Remark~\ref{rem:sigmahat}. Only the 2003 cohort is retained by a wide margin, an
 2011 are dropped by one, while four of the nine cohorts sit within about one bootstrap standard error of
 the threshold, 2004 and 2005 retained and 2006 and 2009 dropped. The
 fixed-length interval $[-5.9,+5.5]$ ignores this uncertainty about which cohorts belong in the set. The
-selection-adjusted interval is $[-4.3,+3.3]$ log points. Widening it by the bound $M=c$, as in
-Corollary~\ref{cor:causal}, gives $[-7.3,+6.3]$ log points, and this is the interval we report. It contains
+selection-adjusted interval is $[-4.4,+3.4]$ log points. Widening it by the bound $M=c$, as in
+Corollary~\ref{cor:causal}, gives $[-7.4,+6.4]$ log points, and this is the interval we report. It contains
 zero, and its upper edge
-lies $0.4$ log points below the pooled $+6.7$. On this interval the breakdown value for excluding the pooled
+lies less than half a log point below the pooled $+6.7$. On this interval the breakdown value for excluding the pooled
 estimate is $M^\ast\approx3.4$ log points (against $4.2$ for the fixed-set interval), so reconciling the
 credible reading with the pooled effect requires a post-treatment violation slightly above the screen
 tolerance and larger than any retained cohort's own pre-trend. Two qualifications keep this reading modest.
@@ -682,17 +787,33 @@ an interval of values of $\hat\theta_S$. A cohort outside $S$ requires
 $\lvert a_{g,e}\hat\theta_S+r_{g,e}\rvert>c$ for some $e$, which is a finite union of intervals. The set
 $\mathcal V$ is the intersection of these sets over cohorts, so it is a finite union of intervals, and
 conditional on $\{\hat S=S\}$ and $r$ the estimator is normal with mean $\beta_S$ and variance $s_S^2$,
-truncated to $\mathcal V$. Its distribution function evaluated at $\hat\theta_S$ is uniform on $[0,1]$ and
-strictly decreasing in $\beta_S$, so inverting it gives an interval with coverage $1-\alpha$ conditional on
-$\{\hat S=S\}$ and $r$. Averaging over $r$ and then over nonempty $S$ gives the two statements. Nothing in the
-argument depends on $\beta$, so coverage is uniform.
+truncated to $\mathcal V$. This is (i).
+
+For (ii), let $A$ be the event that $\hat S\neq\varnothing$ and
+$\lvert\hat\theta_{\hat S}-\beta_{\hat S}\rvert\le q_\gamma s_{\hat S}$. By the definition of $q_\gamma$, the
+inequality holds for every $S$ at once with probability $1-\gamma$, so with $p=\Pr(\hat S\neq\varnothing)$ we have
+$\Pr(A)\ge p-\gamma$. Given $\{\hat S=S\}$, $r$, and $A$, part (i) implies that $\hat\theta_S$ is
+$\mathcal N(\beta_S,s_S^2)$ truncated to $\mathcal V\cap[\beta_S-q_\gamma s_S,\beta_S+q_\gamma s_S]$. The test of
+the true value $\mu=\beta_S$ therefore rejects with probability exactly $(\alpha-\gamma)/(1-\gamma)$, and
+$\beta_S\in\mathcal C_{1-\alpha}(S)$ with conditional probability $(1-\alpha)/(1-\gamma)$. Averaging over $r$ and
+$S$,
+\[
+\Pr\big(\hat S\neq\varnothing,\ \beta_{\hat S}\notin\mathcal C_{1-\alpha}(\hat S)\big)
+\le p-\frac{1-\alpha}{1-\gamma}\,(p-\gamma)
+=\frac{p\,(\alpha-\gamma)+\gamma\,(1-\alpha)}{1-\gamma}\le\alpha,
+\]
+where the last step uses $p\le1$. Nothing in the argument depends on $\beta$, so the bound is uniform. A value $\mu$
+with $\lvert\hat\theta_S-\mu\rvert>q_\gamma s_S$ is always rejected, which gives the bound on the length. Finally, the
+truncated densities have a monotone likelihood ratio in $\mu$, because the normal density does and both ends of the
+truncation window rise with $\mu$. Their distribution function at $\hat\theta_S$ is therefore decreasing in $\mu$,
+and the values that are not rejected form an interval.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:causal}]
-Theorem~\ref{thm:carve} gives $\beta_{\hat S}\in\mathcal C_{1-\alpha}(\hat S)$ with probability $1-\alpha$. Under
-the maintained bound, $\lvert\theta_{\hat S}-\beta_{\hat S}\rvert\le B_{\hat S}$, so
-$\{\beta_{\hat S}\in\mathcal C_{1-\alpha}(\hat S)\}\subseteq\{\theta_{\hat S}\in\mathcal C^{M}_{1-\alpha}(\hat S)\}$,
-and monotonicity of probability gives the result.
+Under the maintained bound, $\lvert\theta_{\hat S}-\beta_{\hat S}\rvert\le B_{\hat S}$. If
+$\theta_{\hat S}\notin\mathcal C^{M}_{1-\alpha}(\hat S)$, then
+$\beta_{\hat S}\notin\mathcal C_{1-\alpha}(\hat S)$, and Theorem~\ref{thm:carve} bounds the probability of this event
+together with $\hat S\neq\varnothing$ by $\alpha$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:width}]
