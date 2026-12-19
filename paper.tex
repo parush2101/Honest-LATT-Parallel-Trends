@@ -92,6 +92,16 @@ adoption can supply these effects \citep{callaway2021, sun2021, borusyak2024, de
 correct the weighting problems of two-way fixed effects regressions \citep{goodmanbacon2021}. They still
 assume parallel trends and are biased when it fails, which is the problem we address.}
 
+The change of target matters because the usual check can miss the problem. A pooled pre-trend averages over
+cohorts, so it can look flat when individual cohorts have large trends that move in opposite directions. If
+those trends continue after treatment, the estimated effects for these cohorts are biased, their confidence
+intervals are misleading, and differences in trends can be mistaken for differences in treatment effects. Any
+average that includes these cohorts is also biased unless the violations cancel, and a flat pooled pre-trend
+does not show that they still cancel after treatment. Sensitivity bounds scaled to the pooled pre-trend inherit
+this weakness when the estimates are precise. In one of our simulations the pooled pre-trend test passes $95\%$
+of the time, yet the confidence set based on these bounds contains the true effect in fewer than one percent of
+samples. When the estimates are noisy, the bounds do cover, but the confidence set is wide.
+
 Inference is the harder part. Two problems have to be handled together. The
 first is that the pre-trends used to choose the cohorts come from the same data that are used to estimate the
 effect. A cohort may be kept only because noise made its pre-trend look flat, and conventional intervals
@@ -117,20 +127,6 @@ the interval for all cohorts. We recommend reporting both intervals. Simulations
 that the adjusted interval is typically shorter than the one obtained by splitting the sample.
 Choosing cohorts by their pre-trends helps only to the extent that pre-trends are
 informative about what happens after treatment.
-
-These results matter because the usual check can miss the problem. A pooled pre-trend averages over cohorts,
-so it can look flat when the trends of individual cohorts are large and move in opposite directions. If those
-trends continue after treatment, the effects estimated for the affected cohorts are biased and their confidence
-intervals are misleading. Differences in trends can then be mistaken for differences in treatment effects, for
-example when early adopters appear to gain more than late ones. Any average that includes these cohorts is
-also biased unless the violations happen to cancel. They may cancel in one average and not in another, because
-each average weights the cohorts differently, and a flat pooled pre-trend does not show that they still cancel
-after treatment. Sensitivity bounds that are scaled to the pooled pre-trend inherit the same weakness when the
-estimates are precise. In one of our simulations the pooled pre-trend test passes $95\%$ of the time, yet the
-confidence set based on these bounds contains the true effect in fewer than one percent of samples. When the
-estimates are noisy the bounds do cover, but the confidence set is wide. The LATT is not immune, since it is also biased if it keeps a cohort whose trend diverges after
-treatment. This is why the interval has to allow for both mistakes in selection and violations that the
-pre-trends do not reveal.
 
 Our application to the shale boom shows the problem in practice. The pooled estimate implies that the boom
 raised county house prices by 6.7 log points. The pooled pre-trend gives little warning, since none of its
