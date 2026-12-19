@@ -105,35 +105,29 @@ for i in range(0, len(info_grid), 2):
     print(f"{info_grid[i]:5.2f} | {cs_bias[i]:+8.3f} {latt_bias[i]:+9.3f} | "
           f"{id_gap[i]:7.3f} | {cov_naive[i]:7.1f} {cov_split[i]:7.1f} | {conf_included[i]:8.2f}")
 
-fig, ax = plt.subplots(2, 2, figsize=(11, 8))
-fig.suptitle("Master-axis sweep: everything is governed by pre-trend informativeness\n"
-             "(theta=1 for all cohorts, so true ATT = true LATT = 1; flatness screen)", fontsize=12)
+plt.rcParams.update({"font.size": 12, "axes.spines.top": False, "axes.spines.right": False})
+fig, ax = plt.subplots(2, 2, figsize=(11, 7.6)); xl = r"How informative pre-trends are ($\phi$)"
+ORANGE, BLUE, GREY = "#d95f0e", "#2c7fb8", "#555555"
 
-a = ax[0, 0]
-a.axhline(0, color="gray", lw=.8, ls=":")
-a.plot(info_grid, cs_bias, "o-", color="#c0392b", label="CS estimator (targets ATT)")
-a.plot(info_grid, latt_bias, "s-", color="#2471a3", label="reweighted LATT (ours)")
-a.set_title("Point-estimate bias vs truth (=1)")
-a.set_xlabel("pre-trend informativeness  (phi)"); a.set_ylabel("bias"); a.legend(fontsize=8)
+a = ax[0, 0]; a.axhline(0, color="gray", lw=.8, ls=":")
+a.plot(info_grid, cs_bias, "o-", ms=4, color=ORANGE, label="ATT (all cohorts)")
+a.plot(info_grid, latt_bias, "s-", ms=4, color=BLUE, label="LATT (kept cohorts)")
+a.set_title("(a) Bias of the estimate"); a.set_ylabel("Bias"); a.legend(frameon=False, loc="center right")
 
-a = ax[0, 1]
-a.axhline(0, color="gray", lw=.8, ls=":")
-a.plot(info_grid, id_gap, "d-", color="#7d3c98")
-a.set_title("Identification gap in the selected set\n(mean post-treatment violation among selected)")
-a.set_xlabel("pre-trend informativeness  (phi)"); a.set_ylabel("residual violation")
+a = ax[0, 1]; a.axhline(0, color="gray", lw=.8, ls=":")
+a.plot(info_grid, id_gap, "s-", ms=4, color=BLUE)
+a.set_title("(b) Average violation in the kept cohorts"); a.set_ylabel("Violation after treatment")
 
-a = ax[1, 0]
-a.axhline(95, color="green", lw=.9, ls="--", label="95% nominal")
-a.plot(info_grid, cov_naive, "o-", color="#e67e22", label="naive CI")
-a.plot(info_grid, cov_split, "s-", color="#16a085", label="sample-split CI")
-a.set_title("Causal coverage of the selected LATT")
-a.set_xlabel("pre-trend informativeness  (phi)"); a.set_ylabel("coverage (%)"); a.set_ylim(0, 100); a.legend(fontsize=8)
+a = ax[1, 0]; a.axhline(95, color="gray", lw=.9, ls="--"); a.text(0, 96.5, "95%", color="gray", fontsize=10)
+a.plot(info_grid, cov_naive, "o-", ms=4, color=GREY, label="Conventional")
+a.plot(info_grid, cov_split, "s-", ms=4, color=BLUE, label="Sample splitting")
+a.set_title("(c) Coverage without a bound on violations"); a.set_ylabel("Coverage (%)"); a.set_ylim(0, 103)
+a.legend(frameon=False, loc="lower right")
 
-a = ax[1, 1]
-a.plot(info_grid, conf_included, "^-", color="#555555")
-a.set_title("Mechanism: confounded cohorts slipping into selection\n(out of 6 confounded)")
-a.set_xlabel("pre-trend informativeness  (phi)"); a.set_ylabel("avg # confounded selected")
+a = ax[1, 1]; a.plot(info_grid, conf_included, "s-", ms=4, color=BLUE)
+a.set_title("(d) Violating cohorts that are kept, out of six"); a.set_ylabel("Number of cohorts")
+for a in ax.flat: a.set_xlabel(xl)
 
-plt.tight_layout(rect=[0, 0, 1, 0.94])
-plt.savefig("master_axis.png", dpi=130)
-print("\nSaved figure -> master_axis.png")
+plt.tight_layout()
+plt.savefig("figures/master_axis.png", dpi=200)
+print("\nSaved figure -> figures/master_axis.png")

@@ -89,7 +89,7 @@ adoption can supply these effects \citep{callaway2021, sun2021, borusyak2024, de
 correct the weighting problems of two-way fixed effects regressions \citep{goodmanbacon2021}. They still
 assume parallel trends and are biased when it fails, which is the problem we address.}
 
-Inference is the harder part, and it is our main contribution. Two problems have to be handled together. The
+Inference is the harder part. Two problems have to be handled together. The
 first is that the pre-trends used to choose the cohorts come from the same data that are used to estimate the
 effect. A cohort may be kept only because noise made its pre-trend look flat, and conventional intervals
 ignore this. It is the cohort version of the pre-testing problem documented by \citet{roth2022pretrends}. The
@@ -100,20 +100,17 @@ problem with selective inference, which adjusts the interval for the event that 
 selected \citep{fithian2014, lee2016}. We use the hybrid form of this adjustment \citep{andrews2024,
 mccloskey2024}, which keeps the interval from becoming very long when cohorts are close to the cutoff for being
 kept. We address the second by widening the interval to allow for violations up to a bound, in the spirit of
-\citet{rambachan2023}. Each tool leaves the other problem untouched, and the interval we propose combines them.
-When the covariance matrix of the estimates is known, the interval is valid uniformly, even when some cohorts
+\citet{rambachan2023}. These tools are not new, but each leaves the other problem untouched. Our contribution is to
+combine them for an effect whose cohorts are chosen by their pre-trends, so that a single interval accounts for both
+problems. When the covariance matrix of the estimates is known, the interval is valid uniformly, even when some cohorts
 are close to the cutoff. When the covariance matrix is estimated, the guarantee is approximate and requires
 cohorts to be clearly separated from the cutoff, although in our simulations coverage stays close to its nominal
 level without this separation. The size of the bound cannot be learned from the data, so we report how large a
 violation would have to be before the conclusion changes.
 
-We also show when the trade is worth making. Dropping cohorts removes the bias they bring, but it also
-discards data. For cohorts chosen in advance, we derive the exact point at which the interval for the credible
-cohorts becomes shorter than the interval for all cohorts. With two equally sized cohorts, one of them
-credible, this happens when the violation in the other exceeds about 1.6 standard errors of a single cohort's
-effect. When the data choose the cohorts, the length of the interval is random and no such fixed threshold
-exists. In both cases we recommend reporting the interval for all cohorts next to the interval for the credible
-ones. Simulations show that the adjustment for selection restores coverage that the usual interval loses, and
+Dropping cohorts removes the bias they bring, but it also discards data. For cohorts chosen in advance, we derive
+how large the violations in the dropped cohorts must be before the interval for the credible cohorts is shorter than
+the interval for all cohorts. We recommend reporting both intervals. Simulations show that the adjustment for selection restores coverage that the usual interval loses, and
 that the adjusted interval is typically shorter than the one obtained by splitting the sample. They also show the
 limit of the approach. Choosing cohorts by their pre-trends helps only to the extent that pre-trends are
 informative about what happens after treatment.
@@ -443,48 +440,7 @@ the estimates are precise.
 The bound $\Delta^{\mathrm{Level}}(M)$ is set by the researcher and does not shrink with the observed
 pre-trend, though it too is valid only when $M$ contains the true violation.
 
-\section{When the trade pays}\label{sec:dominance}
-
-Dropping cohorts removes the violations they bring, but it also discards data. This section shows when the
-first effect dominates, so that the interval for the LATT is shorter than the interval for the ATT. Let
-$\hat\theta_{\mathcal G}$ be the estimator that uses the full set of cohorts $\mathcal G$, with standard error
-$s_{\mathcal G}$ and a bound $B_{\mathcal G}$ on its bias, and let $\hat\theta_S$ have standard error $s_S$ and
-bound $B_S$.
-
-\begin{theorem}[Interval length]\label{thm:width}
-Suppose $S$ is chosen ex ante and both intervals are the fixed-length construction \eqref{eq:flci-hw}, with
-half-widths $h_S=h(B_S,s_S)$ and $h_{\mathcal G}=h(B_{\mathcal G},s_{\mathcal G})$. Holding
-$(s_{\mathcal G},s_S,B_S)$ fixed, if $s_S\ge s_{\mathcal G}$ there is a unique threshold
-\[
-B_{\mathcal G}^\ast\;=\;s_{\mathcal G}\,\mathrm{cv}_\alpha^{-1}\!\Big(\tfrac{s_S}{s_{\mathcal G}}\,
-\mathrm{cv}_\alpha\!\big(B_S/s_S\big)\Big)
-\]
-such that $h_S<h_{\mathcal G}$ if and only if $B_{\mathcal G}>B_{\mathcal G}^\ast$. If $s_S>s_{\mathcal G}$ the
-threshold is strictly positive.
-\end{theorem}
-
-\begin{proof}
-See Appendix~\ref{app:proofs}.
-\end{proof}
-
-The bound $B_{\mathcal G}$ has to cover the violations of every cohort, including those that would be dropped,
-while $B_S$ does not. A minimum violation in the dropped cohorts is therefore needed before the narrower target
-gives the shorter interval. Equal weights make the threshold explicit. Let $K$ cohorts have independent
-estimates with common variance $\sigma^2$, of which $k$ satisfy parallel trends and are kept, and $K-k$ have
-violation $V$ and are dropped. With $f=(K-k)/K$ and $B_S=0$,
-\[
-h_S<h_{\mathcal G}\quad\Longleftrightarrow\quad
-V>V^\ast:=\frac{\sigma}{f\sqrt K}\,
-\mathrm{cv}_\alpha^{-1}\!\Big(\sqrt{\tfrac{K}{k}}\,z_{1-\alpha/2}\Big).
-\]
-With two cohorts, one of them kept, this is $V>1.59\,\sigma$ at $\alpha=0.05$. In $40{,}000$ simulated draws
-from this design the two intervals cross at this value and both cover at $95\%$.
-
-The result applies to cohorts chosen in advance. When the data choose the cohorts, the length of the
-selection-adjusted interval is random, so no fixed threshold exists and we summarize its length by the median. The
-comparison also depends on the bounds, which the researcher sets. It describes the cost of narrowing the
-target and is not a rule for choosing the target, because the two intervals cover different effects. We
-recommend reporting both. Algorithm~\ref{alg:procedure} summarizes the procedure.
+Algorithm~\ref{alg:procedure} summarizes the procedure.
 
 \begin{algorithm}[H]
 \caption{The credible-subpopulation procedure}
@@ -498,6 +454,35 @@ recommend reporting both. Algorithm~\ref{alg:procedure} summarizes the procedure
 \item Report the interval for the ATT alongside it, and describe the cohorts that were kept.
 \end{enumerate}
 \end{algorithm}
+
+\section{When the trade pays}\label{sec:dominance}
+
+Dropping cohorts removes the violations they bring, but it also discards data. This section shows when the first
+effect dominates for cohorts chosen in advance. Let $\hat\theta_{\mathcal G}$ be the estimator that uses the full set
+of cohorts $\mathcal G$, with standard error $s_{\mathcal G}$ and a bound $B_{\mathcal G}$ on its bias, and let
+$\hat\theta_S$ have standard error $s_S$ and bound $B_S$.
+
+\begin{proposition}[Interval length]\label{thm:width}
+Let $S$ be chosen ex ante, let both intervals have the form \eqref{eq:flci-hw}, and let $s_S\ge s_{\mathcal G}$. The
+interval for the LATT is shorter than the interval for the ATT if and only if $B_{\mathcal G}>B_{\mathcal G}^\ast$,
+where
+\[
+B_{\mathcal G}^\ast\;=\;s_{\mathcal G}\,\mathrm{cv}_\alpha^{-1}\!\Big(\tfrac{s_S}{s_{\mathcal G}}\,
+\mathrm{cv}_\alpha\!\big(B_S/s_S\big)\Big).
+\]
+If $s_S>s_{\mathcal G}$ the threshold is strictly positive.
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proofs}.
+\end{proof}
+
+The bound $B_{\mathcal G}$ has to cover the violations of every cohort, while $B_S$ covers only those of the cohorts
+that are kept. With two equally sized cohorts whose estimates are independent, one of which satisfies parallel trends and is kept, the interval for the
+LATT is shorter once the violation in the other exceeds $1.59$ standard errors of a single cohort's effect, at
+$\alpha=0.05$. When the data choose the cohorts, the length of the selection-adjusted interval is random and no fixed
+threshold exists, so in the simulations we summarize it by the median. The result describes the cost of narrowing the
+target. It is not a rule for choosing the target, because the two intervals cover different effects.
 
 \section{Simulation study}\label{sec:sim}
 
@@ -530,10 +515,9 @@ bound $M$.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{master_axis.png}
-\caption{Selection on pre-trends and the informativeness of pre-trends $\phi$. The bias of the ATT estimator is
-constant, and the bias of the LATT falls as pre-trends become informative. Intervals without a bound on the
-violation lose coverage at low $\phi$ with and without sample splitting, because the kept cohorts still violate
-parallel trends.}
+\caption{Selection on pre-trends when pre-trends are more or less informative. At $\phi=0$ violations after treatment
+leave no trace before it, and at $\phi=1$ they are fully visible. Intervals without a bound on the violation lose
+coverage at low $\phi$ with and without sample splitting, because the kept cohorts still violate parallel trends.}
 \label{fig:scope}
 \end{figure}
 
@@ -675,11 +659,7 @@ The gap between the two estimates is $+6.9$ log points ($t=5$). The LATT is itse
 effects, which are $-6.5$, $+1.6$, and $+7.0$ log points, so a value near zero does not mean that no county was
 affected.
 
-As a first pass that treats the kept cohorts as fixed, the level bound of Section~\ref{sec:honest} at the
-illustrative value $M=c\approx3$ log points gives a fixed-length interval for the LATT from $-5.9$ to $+5.5$ log
-points. It contains zero and excludes the pooled $+6.7$. The choice $M=c$ is a benchmark and does not follow from
-the screen, since $c$ limits the pre-treatment coefficients while $M$ limits the violation after treatment, which is
-not observed. Panel (c) of Figure~\ref{fig:frack} traces the estimate as the threshold changes. It stays close to
+Panel (c) of Figure~\ref{fig:frack} traces the estimate as the threshold changes. It stays close to
 zero while only cohorts with pre-trends below about $3$ log points are kept. It rises to about $3$ log points when
 the cohorts of 2006 and 2009 enter, and reaches the pooled estimate only when cohorts with pre-trends of $7$ to $8$
 log points are kept, which is as large as the effect in question.
@@ -690,12 +670,14 @@ coefficients by a cluster bootstrap over counties, the estimated-$\Sigma$ case o
 Remark~\ref{rem:sigmahat}. Only the 2003 cohort is retained by a wide margin, and 2007, 2008, and
 2011 are dropped by one, while four of the nine cohorts sit within about one bootstrap standard error of
 the threshold, 2004 and 2005 retained and 2006 and 2009 dropped. The
-fixed-length interval $[-5.9,+5.5]$ ignores this uncertainty about which cohorts belong in the set. The
-selection-adjusted interval is $[-4.4,+3.4]$ log points. Widening it by the bound $M=c$, as in
-Corollary~\ref{cor:causal}, gives $[-7.4,+6.4]$ log points, and this is the interval we report. It contains
+selection-adjusted interval is $[-4.4,+3.4]$ log points. Widening it by the bound $M=c\approx3$ log points, as in
+Corollary~\ref{cor:causal}, gives $[-7.4,+6.4]$ log points, and this is the interval we report. With the same bound, the
+interval that ignores the selection is $[-5.9,+5.5]$. The choice $M=c$ is a benchmark and does not follow from the
+screen, since $c$ limits the pre-treatment coefficients while $M$ limits the violation after treatment, which is not
+observed. The reported interval contains
 zero, and its upper edge
 lies less than half a log point below the pooled $+6.7$. The breakdown value for excluding the pooled
-estimate is $M^\ast\approx3.4$ log points (against $4.2$ for the fixed-set interval), so reconciling the
+estimate is $M^\ast\approx3.4$ log points, so reconciling the
 LATT with the pooled effect requires a post-treatment violation slightly above the screen
 tolerance and larger than any retained cohort's own pre-trend. Two qualifications keep this reading modest.
 The margin over the pooled estimate is thin, and with a bootstrap $\hat\Sigma$ and four cohorts near the
@@ -741,8 +723,10 @@ comparisons that were not parallel before the boom.
 
 \section{Conclusion}\label{sec:conc}
 
-Parallel trends can hold for some treated cohorts and fail for others. We have argued that a productive
-response is to change the target from the average effect for all cohorts to the average effect for the credible
+Parallel trends can hold for some treated cohorts and fail for others, and the usual check can miss this. When the
+trends of different cohorts move in opposite directions, they can cancel in the pooled pre-trend, which then looks flat
+even though the estimated effects of individual cohorts are biased and their average may be as well. Sensitivity analysis based on the
+pooled pre-trend shares this weakness when the estimates are precise. We have argued that a productive response is to change the target from the average effect for all cohorts to the average effect for the credible
 ones. This effect is identified under parallel trends for the selected cohorts alone and is estimated by a
 simple reweighting of standard group-time effects. Because the cohorts are usually chosen from their
 pre-trends, and because a flat pre-trend does not rule out a later violation, we provide an interval that
@@ -833,7 +817,8 @@ $\beta_{\hat S}\notin\mathcal C_{1-\alpha}(\hat S)$, and Theorem~\ref{thm:carve}
 together with $\hat S\neq\varnothing$ by $\alpha$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:width}]
+\begin{proof}[Proof of Proposition~\ref{thm:width}]
+Write $h_S=h(B_S,s_S)$ and $h_{\mathcal G}=h(B_{\mathcal G},s_{\mathcal G})$ for the two half-widths.
 Set $c_0=s_S\,\mathrm{cv}_\alpha(B_S/s_S)=h_S$. The map
 $g(B)=s_{\mathcal G}\,\mathrm{cv}_\alpha(B/s_{\mathcal G})$ is continuous and strictly increasing, from
 $g(0)=s_{\mathcal G}\,z_{1-\alpha/2}$ to $\infty$. When $s_S\ge s_{\mathcal G}$ we have
