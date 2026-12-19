@@ -1,31 +1,35 @@
 \documentclass[12pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath, amssymb, amsthm}
-\usepackage{graphicx}
-\graphicspath{{figures/}{./}}
-\usepackage{booktabs}
-\usepackage{float}
-\usepackage{algorithm}
-\usepackage{caption}
-\usepackage[round]{natbib}
-\usepackage{setspace}
-\usepackage{microtype}
-\doublespacing
-\interfootnotelinepenalty=10000
 
+% Format follows the Partial Homogeneity paper
+\usepackage[utf8]{inputenc}
+\usepackage[affil-it]{authblk}
+\usepackage[margin=1in]{geometry}
+\usepackage{natbib}
+\usepackage{graphicx}
+\usepackage{float}
+\graphicspath{{figures/}{./}}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{subcaption}
+\usepackage{newpxtext,newpxmath}
+\setlength{\parskip}{.75em}
+\let\openbox\relax % avoid clash between newpxmath and amsthm
+\usepackage{amsthm}
 \newtheorem{theorem}{Theorem}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
-\newtheorem{lemma}{Lemma}
-\newtheorem{assumption}{Assumption}
-\newtheorem{definition}{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}{Remark}
+\usepackage{booktabs}
+\usepackage{algorithm}
 
 \title{\textbf{Trading Scope for Credibility in Difference-in-Differences}}
-\author{Parush Arora\thanks{Department of Economics, Ashoka University.} \and Abhishek Chand\thanks{Independent researcher.}}
+\author{Parush Arora\thanks{Department of Economics, Ashoka University.} and Abhishek Chand\thanks{Independent researcher.}}
 \date{}
 
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 
@@ -44,11 +48,11 @@ is a 6.7 log point rise in house prices, and it survives a standard sensitivity 
 credible cohorts is close to zero, so the pooled effect comes from cohorts with large pre-trends.
 \end{abstract}
 
-\medskip
-\noindent\textbf{Keywords. } Difference-in-differences, Staggered adoption, Parallel trends, Robust inference, Sensitivity analysis, Partial identification.
+\bigskip
+\noindent\textbf{Keywords:} difference-in-differences, staggered adoption, parallel trends, robust inference, sensitivity analysis, partial identification.
 
-\smallskip
-\noindent\textbf{JEL classification. } C1, C23, C51.
+\bigskip
+\noindent\textbf{JEL Codes:} C1, C23, C51.
 
 \newpage
 
@@ -445,7 +449,7 @@ Algorithm~\ref{alg:procedure} summarizes the procedure.
 \begin{algorithm}[H]
 \caption{The credible-subpopulation procedure}
 \label{alg:procedure}
-\begin{enumerate}\setlength\itemsep{2pt}
+\begin{enumerate}\setlength\itemsep{2pt}\setlength\parskip{0pt}
 \item Estimate group-time effects and pre-trends for each cohort with any heterogeneity-robust estimator.
 \item Select the credible cohorts, either ex ante or with rule~\eqref{eq:rule}.
 \item Estimate the LATT by reweighting the post-treatment effects of the selected cohorts.
@@ -512,7 +516,7 @@ estimated on the other, which removes any distortion from selection. The failure
 still violate parallel trends, and it is the reason the interval in Corollary~\ref{cor:causal} includes the
 bound $M$.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{master_axis.png}
 \caption{Selection on pre-trends when pre-trends are more or less informative. At $\phi=0$ violations after treatment
@@ -540,13 +544,15 @@ interval and the confidence set of \citet{rambachan2023} that allows violations 
 largest one before it ($\bar M=1$). For the LATT we report the interval of Corollary~\ref{cor:causal} with
 $M=0.10$, the true size of the hidden violation.
 
-\begin{table}[t]
+\begin{table}[H]
 \centering
 \caption{Cohort trends that cancel in the pooled study. In design A downward trends stop at treatment and upward
 trends continue. Design B adds a violation of $0.10$ after treatment in the cohorts with flat pre-trends. Noise is
 the standard error of one cohort coefficient. Results use $50{,}000$ draws, and the relative-magnitudes set uses
 $1{,}000$ draws for coverage and $100$ for length.}
 \label{tab:cancel}
+\small
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{lcccccccc}
 \toprule
 & \multicolumn{5}{c}{Pooled study (ATT)} & \multicolumn{3}{c}{Credible cohorts (LATT)} \\
@@ -607,13 +613,14 @@ with no cohort near the cutoff give similar results, and the lowest coverage of 
 across all of them is $94.3\%$. These panels have independent units and usually keep several cohorts, so they do not
 speak to designs with few clusters or with a single very small credible cohort.
 
-\begin{table}[t]
+\begin{table}[H]
 \centering
 \caption{Coverage and length after selection. The target is one. Conv. is the conventional interval, Cond. conditions
 on the selection only, Adj. is the selection-adjusted interval, and Split is sample splitting. Panel A uses
 $100{,}000$ draws with a known covariance matrix. Panel B uses $6{,}000$ simulated panels per row with an estimated
 covariance matrix and six of eight cohorts near the cutoff.}
 \label{tab:carve}
+\small
 \begin{tabular}{lcccccccc}
 \toprule
 & \multicolumn{4}{c}{Coverage (\%)} & \multicolumn{4}{c}{Median length} \\
@@ -704,7 +711,7 @@ before onset and rose afterwards, so a continuing trend cannot explain the gain.
 recovery that would have happened anyway. The design cannot tell these apart, because it offers no credible path for
 what prices in these counties would have done without the boom.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{fracking_diagnostic.png}
 \caption{The shale boom and county house prices. (a) Cohort credibility map, the maximum pre-treatment
@@ -737,11 +744,11 @@ kept, and these must be described. The limit is that choosing cohorts by their p
 pre-trends are informative about what happens after treatment. Where they are not, the case for parallel trends
 has to rest on what is known about why each cohort adopted when it did.
 
-\clearpage
+\newpage
 \bibliographystyle{aer}
 \bibliography{refs}
 
-\clearpage
+\newpage
 \appendix
 
 \section{Proofs}\label{app:proofs}
