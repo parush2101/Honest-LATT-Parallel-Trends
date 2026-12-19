@@ -171,10 +171,10 @@ special cases.
 It is convenient to work with the event-study representation and the decomposition of
 \citet{rambachan2023}. Let $\hat\beta=(\hat\beta_{\mathrm{pre}}',\hat\beta_{\mathrm{post}}')'$ be an
 asymptotically normal vector of event-study coefficients, with
-$\sqrt{n}(\hat\beta-\beta)\to\mathcal{N}(0,\Sigma)$. Each cohort is compared with never-treated units, and all of its
-coefficients are measured from one fixed pre-treatment period, as in \citet{callaway2021} with a fixed base period or
-\citet{sun2021}. This choice matters here. Estimators that also use other treated cohorts as comparisons, or that
-impose parallel trends on all cohorts jointly to gain precision, can let the trend of a dropped cohort enter the
+$\sqrt{n}(\hat\beta-\beta)\to\mathcal{N}(0,\Sigma)$. Every cohort is compared with the same group of units,
+which is never itself dropped. We use never-treated units, and measure all coefficients from one fixed pre-treatment
+period, as in \citet{callaway2021} with a fixed base period or \citet{sun2021}. Dropping a cohort then leaves the
+estimates for the others unchanged. If dropped cohorts also served as comparisons, their trends would enter the
 estimates for the cohorts we keep. The finite-sample covariance of
 $\hat\beta$ is then $\Sigma_n=\Sigma/n$, and the Gaussian working model of Section~\ref{sec:honest},
 together with the standard errors and truncation sets used throughout, is stated in
