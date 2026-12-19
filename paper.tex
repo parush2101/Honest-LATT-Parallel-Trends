@@ -87,10 +87,11 @@ cohorts we drop. The price is that it answers a narrower question, so the cohort
 reported along with the estimate. The same trade is familiar from designs with limited overlap, where
 \citet{crump2009} and \citet{li2018} move the target to the units for which a comparison is credible. Once the
 cohorts are chosen, estimation is simple. The LATT is a weighted average of standard group-time effects
-\citep{callaway2021} over the cohorts that remain.\footnote{Any of the estimators designed for staggered
-adoption can supply these effects \citep{callaway2021, sun2021, borusyak2024, dechaisemartin2020}. They
-correct the weighting problems of two-way fixed effects regressions \citep{goodmanbacon2021}. They still
-assume parallel trends and are biased when it fails, which is the problem we address.}
+\citep{callaway2021} over the cohorts that remain.\footnote{Several
+estimators avoid the weighting problems of two-way fixed effects regressions \citep{goodmanbacon2021}. They include
+\citet{callaway2021}, \citet{sun2021}, \citet{dechaisemartin2020}, \citet{borusyak2024}, \citet{gardner2022},
+\citet{wooldridge2025}, and \citet{arora2026}. They still assume parallel trends and are biased when it fails, which
+is the problem we address.}
 
 The change of target matters because the usual check can miss the problem. A pooled pre-trend averages over
 cohorts, so it can look flat when individual cohorts have large trends that move in opposite directions. If
@@ -169,8 +170,12 @@ special cases.
 
 It is convenient to work with the event-study representation and the decomposition of
 \citet{rambachan2023}. Let $\hat\beta=(\hat\beta_{\mathrm{pre}}',\hat\beta_{\mathrm{post}}')'$ be an
-asymptotically normal vector of event-study coefficients estimated by any of the heterogeneity-robust
-procedures above, with $\sqrt{n}(\hat\beta-\beta)\to\mathcal{N}(0,\Sigma)$. The finite-sample covariance of
+asymptotically normal vector of event-study coefficients, with
+$\sqrt{n}(\hat\beta-\beta)\to\mathcal{N}(0,\Sigma)$. Each cohort is compared with never-treated units, and all of its
+coefficients are measured from one fixed pre-treatment period, as in \citet{callaway2021} with a fixed base period or
+\citet{sun2021}. This choice matters here. Estimators that also use other treated cohorts as comparisons, or that
+impose parallel trends on all cohorts jointly to gain precision, can let the trend of a dropped cohort enter the
+estimates for the cohorts we keep. The finite-sample covariance of
 $\hat\beta$ is then $\Sigma_n=\Sigma/n$, and the Gaussian working model of Section~\ref{sec:honest},
 together with the standard errors and truncation sets used throughout, is stated in
 terms of $\Sigma_n$, and we write $\Sigma$ for $\Sigma_n$ when no confusion arises. The estimand decomposes as
@@ -282,7 +287,7 @@ Under data-driven selection, a cohort enters $S$ when its estimated pre-trend is
 \end{equation}
 for a threshold $c$. This is the direct reading of parallel trends, under which the difference between treated
 and comparison units stays constant without treatment. The estimator $\hat\theta_S$ reweights the sample
-group-time effects over the selected cohorts, and any heterogeneity-robust estimator can supply those effects.
+group-time effects over the selected cohorts. These effects come from an estimator of the kind described in Section~\ref{sec:setup}.
 For a fixed $S$ it is consistent for $\theta_S$ when parallel trends holds for the cohorts in $S$, and it is
 usually less precise than an estimator that uses every cohort.
 
@@ -440,7 +445,7 @@ Algorithm~\ref{alg:procedure} summarizes the procedure.
 \caption{The credible-subpopulation procedure}
 \label{alg:procedure}
 \begin{enumerate}\setlength\itemsep{2pt}\setlength\parskip{0pt}
-\item Estimate group-time effects and pre-trends for each cohort with any heterogeneity-robust estimator.
+\item Estimate group-time effects and pre-trends for each cohort relative to never-treated units, from one fixed base period.
 \item Select the credible cohorts, either ex ante or with rule~\eqref{eq:rule}.
 \item Estimate the LATT by reweighting the post-treatment effects of the selected cohorts.
 \item Report the interval for the LATT over a range of $M$, with the breakdown value $M^\ast$. Use
