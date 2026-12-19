@@ -102,24 +102,19 @@ this weakness when the estimates are precise. In one of our simulations the pool
 of the time, yet the confidence set based on these bounds contains the true effect in fewer than one percent of
 samples. When the estimates are noisy, the bounds do cover, but the confidence set is wide.
 
-Inference is the harder part. Two problems have to be handled together. The
-first is that the pre-trends used to choose the cohorts come from the same data that are used to estimate the
-effect. A cohort may be kept only because noise made its pre-trend look flat, and conventional intervals
-ignore this. It is the cohort version of the pre-testing problem documented by \citet{roth2022pretrends}. The
-second is that a flat pre-trend does not guarantee parallel trends after treatment. A confounding shock may
-arrive with the treatment itself \citep{kahnlang2020}, and pre-trend tests often have little power to detect
-violations that matter \citep{freyaldenhoven2019, bilinski2020, roth2022pretrends}. We address the first
-problem with selective inference, which adjusts the interval for the event that these cohorts were the ones
-selected \citep{fithian2014, lee2016}. We use the hybrid form of this adjustment \citep{andrews2024,
-mccloskey2024}, which keeps the interval from becoming very long when cohorts are close to the cutoff for being
-kept. We address the second by widening the interval to allow for violations up to a bound, in the spirit of
-\citet{rambachan2023}. These tools are not new, but each leaves the other problem untouched. Our contribution is to
-combine them for an effect whose cohorts are chosen by their pre-trends, so that a single interval accounts for both
-problems. When the covariance matrix of the estimates is known, the interval is valid uniformly, even when some cohorts
-are close to the cutoff. When the covariance matrix is estimated, the guarantee is approximate and requires
-cohorts to be clearly separated from the cutoff, although in our simulations coverage stays close to its nominal
-level without this separation. The size of the bound cannot be learned from the data, so we report how large a
-violation would have to be before the conclusion changes.
+Inference is the harder part, because two problems have to be handled together. The first is that the same data
+choose the cohorts and estimate their effect. A cohort may be kept only because noise made its pre-trend look flat,
+and conventional intervals ignore this \citep{roth2022pretrends}. The second is that a flat pre-trend does not
+guarantee parallel trends after treatment. A shock may arrive with the treatment itself \citep{kahnlang2020}, and
+pre-trend tests often have little power \citep{freyaldenhoven2019, bilinski2020}. For the first problem we use
+selective inference, which adjusts the interval for the choice of cohorts \citep{fithian2014, lee2016}, in a hybrid
+form that keeps the interval from becoming very long \citep{andrews2024, mccloskey2024}. For the second we widen the
+interval to allow for violations up to a bound, in the spirit of \citet{rambachan2023}. These tools are not new, but
+each leaves the other problem untouched. Our contribution is to combine them, so that a single interval accounts for
+both problems. The interval is uniformly valid when the covariance matrix of the estimates is known. When it is
+estimated, the guarantee is approximate and requires cohorts to be clearly separated from the cutoff for being kept,
+although coverage in our simulations stays close to nominal without this separation. The data cannot reveal the size
+of the bound, so we report how large a violation would have to be before the conclusion changes.
 
 Dropping cohorts removes the bias they bring, but it also discards data. For cohorts chosen in advance, we derive
 how large the violations in the dropped cohorts must be before the interval for the credible cohorts is shorter than
