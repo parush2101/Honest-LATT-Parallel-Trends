@@ -37,9 +37,10 @@
 \noindent Staggered difference-in-differences designs average effects that are estimated cohort by cohort, and
 each of these effects is credible only if parallel trends holds for that cohort. When parallel trends fails
 for some cohorts, their estimated effects are biased, and so is any average that includes them unless the
-violations happen to cancel. A pooled pre-trend can look flat and hide the problem. Existing sensitivity
-methods keep the target fixed and adjust the inference. We change the target. We keep the cohorts with nearly
-flat pre-trends and estimate the average effect for them, which gives up scope to gain credibility. Because
+violations happen to cancel. A flat pooled pre-trend can
+hide the problem, and existing sensitivity methods adjust the inference but keep the same target. We propose
+trading scope for credibility by targeting a local ATT, the average effect for the cohorts with nearly flat
+pre-trends. Because
 the data choose these cohorts, the usual confidence intervals need no longer be valid. We provide an interval
 that accounts for this choice and allows for bounded violations of parallel trends after treatment. It is
 uniformly valid when the covariance matrix of the estimates is known. We also show when it pays to narrow the
