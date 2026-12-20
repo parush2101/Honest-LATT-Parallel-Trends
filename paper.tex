@@ -23,7 +23,6 @@
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
 \usepackage{booktabs}
-\usepackage{algorithm}
 
 \title{\textbf{Trading Scope for Credibility in Difference-in-Differences}}
 \author{Parush Arora\thanks{Department of Economics, Ashoka University.} and Abhishek Chand\thanks{Independent researcher.}}
@@ -452,7 +451,8 @@ This is the interval we recommend when the data choose the cohorts. Both steps a
 selection does nothing about the remaining violation, and bounding the violation does nothing about the selection. The
 interval is conservative, since it adds the worst possible bias to an interval that already accounts for the
 selection. If the bound holds only for some of the sets that could be selected, and the selected set violates it with
-probability $\pi_M$, the probability of missing the LATT is at most $\alpha+\pi_M$.
+probability $\pi_M$, the probability of missing the LATT is at most $\alpha+\pi_M$. We also recommend reporting the
+interval for the ATT alongside it, so that the reader can see what is gained and lost by narrowing the target.
 
 \begin{remark}[Estimated covariance]\label{rem:sigmahat}
 In practice $\Sigma$ is replaced by an estimate, which affects the standard error, the truncation set, and $q_\gamma$.
@@ -462,21 +462,6 @@ to the threshold, the selection remains uncertain even in large samples \citep{l
 guarantee of uniform coverage. In the simulated panels of Section~\ref{sec:calib}, which have cohorts near the
 threshold and few units per cohort, coverage stays close to $95\%$.
 \end{remark}
-
-Algorithm~\ref{alg:procedure} summarizes the procedure.
-
-\begin{algorithm}[H]
-\caption{The credible-subpopulation procedure}
-\label{alg:procedure}
-\begin{enumerate}\setlength\itemsep{2pt}\setlength\parskip{0pt}
-\item Estimate an event study for each cohort relative to never-treated units, from one fixed base period.
-\item Choose the credible cohorts, either in advance or with rule~\eqref{eq:rule}.
-\item Estimate the LATT by averaging the estimated effects of these cohorts.
-\item Report the interval for the LATT over a range of $M$, with the breakdown value $M^\ast$. Use
-\eqref{eq:flci-hw} when the cohorts are chosen in advance and Corollary~\ref{cor:causal} when the data choose them.
-\item Report the interval for the ATT alongside it, and describe the cohorts that were kept.
-\end{enumerate}
-\end{algorithm}
 
 \section{When dropping cohorts shortens the interval}\label{sec:dominance}
 
