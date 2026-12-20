@@ -1,0 +1,6 @@
+cohorts past the 3-point cutoff: observed 6.0 | placebo median 5.0, 95th 8.0 | share at least as large 0.471
+spread of cohort pre-trends around the pooled one (log pts): observed 6.1 | placebo median 5.0, 95th 8.9 | share at least as large 0.268
+cohorts-differ t statistic: observed 4.3 | placebo median 2.4, 95th 4.6 | share at least as large 0.063
+all-flat t statistic: observed 4.4 | placebo median 2.8, 95th 5.6 | share at least as large 0.130
+pooled max: observed 0.9, placebo median 1.7 | share with pooled max <= 1 and >= 6 cohorts dropped: 0.093 | among placebos with pooled max <= 1, share with >= 6 dropped: 0.37 (n=743)
+placebo p by cohort from t statistic: {2003: 0.382, 2004: 0.583, 2005: 0.968, 2006: 0.265, 2007: 0.4, 2008: 0.021, 2009: 0.644, 2010: 0.06, 2011: 0.044}
