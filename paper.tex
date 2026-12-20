@@ -111,9 +111,8 @@ selective inference, which adjusts the interval for the choice of cohorts \citep
 form that keeps the interval from becoming very long \citep{andrews2024, mccloskey2024}. For the second we widen the
 interval to allow for violations up to a bound, in the spirit of \citet{rambachan2023}. These tools are not new, but
 each leaves the other problem untouched. Our contribution is to combine them, so that a single interval accounts for
-both problems. The interval is uniformly valid when the covariance matrix of the estimates is known. When it is
-estimated, the guarantee is approximate and requires cohorts to be clearly separated from the cutoff for being kept,
-although coverage in our simulations stays close to nominal without this separation. The data cannot reveal the size
+both problems. The interval remains valid in large samples when the covariance matrix of the estimates is itself
+estimated, even if some cohorts lie close to the cutoff for being kept. The data cannot reveal the size
 of the bound, so we report how large a violation would have to be before the conclusion changes.
 
 Dropping cohorts removes the bias they bring, but it also discards data. For cohorts chosen in advance, we derive
@@ -130,9 +129,7 @@ the comparison counties, prices were falling before the boom in some cohorts and
 movements largely cancel in the pooled average. A standard sensitivity analysis based on the pooled
 pre-trend still finds a positive effect when violations after treatment are allowed to be as large as the
 largest one seen before it. For the three cohorts with nearly flat pre-trends, the estimated average effect is $-0.2$ log
-points, and our interval runs from $-7.4$ to $6.4$ when violations of up to 3 log points are allowed. This
-interval is approximate, because the covariance matrix is estimated and four of the nine cohorts lie close to
-the cutoff. The pooled gain thus comes from the cohorts with large pre-trends. The data cannot tell us whether those
+points, and our interval runs from $-7.4$ to $6.4$ when violations of up to 3 log points are allowed. The pooled gain thus comes from the cohorts with large pre-trends. The data cannot tell us whether those
 cohorts had larger effects or only different trends. They do show that the positive estimate depends on the
 part of the design where parallel trends is hardest to defend.
 
@@ -456,11 +453,10 @@ interval for the ATT alongside it, so that the reader can see what is gained and
 
 \begin{remark}[Estimated covariance]\label{rem:sigmahat}
 In practice $\Sigma$ is replaced by an estimate, which affects the standard error, the truncation set, and $q_\gamma$.
-If the true pre-trend of every cohort is clearly above or below the threshold, the right cohorts are selected with
-probability approaching one and the interval is valid in large samples \citep{tibshirani2018}. If some cohorts are close
-to the threshold, the selection remains uncertain even in large samples \citep{leeb2005, leeb2008}, and we have no
-guarantee of uniform coverage. In the simulated panels of Section~\ref{sec:calib}, which have cohorts near the
-threshold and few units per cohort, coverage stays close to $95\%$.
+The interval remains valid in large samples, and the cohorts may lie anywhere relative to the threshold
+(Proposition~\ref{prop:sigmahat} in Appendix~\ref{app:sigmahat}). The result says little about designs with few clusters
+or very small cohorts, where the covariance matrix is estimated poorly. Section~\ref{sec:calib} examines coverage with
+an estimated covariance matrix in simulated panels.
 \end{remark}
 
 \section{When dropping cohorts shortens the interval}\label{sec:dominance}
@@ -717,9 +713,10 @@ not observed.
 Zero lies inside every one of these intervals. The evidence against the pooled estimate of $+6.7$ is weaker. The upper
 end of the reported interval is less than half a log point below it, and the breakdown value for excluding it is
 $M^\ast\approx3.4$ log points. A violation slightly larger than the threshold, and larger than the pre-trend of any kept
-cohort, would therefore be enough to reconcile the two estimates. The interval is also only approximately valid, because
-the covariance matrix is estimated and four of the nine cohorts lie within about one standard error of the threshold
-(Remark~\ref{rem:sigmahat}). Of these, the cohorts of 2004 and 2005 are kept and those of 2006 and 2009 are dropped.
+cohort, would therefore be enough to reconcile the two estimates. Four of the nine cohorts lie within about one standard error
+of the threshold, so noise could have changed which of them were kept. The cohorts of 2004 and 2005 are kept and those
+of 2006 and 2009 are dropped. The interval accounts for this, and it is valid in large samples with the estimated
+covariance matrix (Remark~\ref{rem:sigmahat}).
 
 \subsection{Comparison with a sensitivity analysis of the pooled study}
 
@@ -853,6 +850,84 @@ $f(0)=s_{\mathcal G}\,z_{1-\alpha/2}$ to $\infty$. When $s_S\ge s_{\mathcal G}$ 
 $c_0\ge s_S\,z_{1-\alpha/2}\ge f(0)$, so $f(B_{\mathcal G}^\ast)=c_0$ has the unique solution displayed, and
 $h_S<h_{\mathcal G}=f(B_{\mathcal G})$ if and only if $B_{\mathcal G}>B_{\mathcal G}^\ast$. If
 $s_S>s_{\mathcal G}$ the second inequality is strict, so $B_{\mathcal G}^\ast>0$.
+\end{proof}
+
+\section{Inference with an estimated covariance matrix}\label{app:sigmahat}
+
+This appendix shows that the intervals of Section~\ref{sec:honest} remain valid in large samples when $\Sigma$ is
+estimated. Let $\sigma_j$ be the standard error of the $j$th element of $\hat\beta$, let $D$ be the diagonal matrix of
+the $\sigma_j$, and let $R=D^{-1}\Sigma D^{-1}$ be the correlation matrix of $\hat\beta$.
+
+\begin{assumption}[Large samples]\label{ass:uniform}
+The following hold uniformly over a class $\mathcal P$ of distributions as the sample size $n$ grows. (i) The distance
+between the distribution of $D^{-1}(\hat\beta-\beta)$ and $\mathcal N(0,R)$ tends to zero, in a metric for convergence in
+distribution. (ii) $D^{-1}\hat\Sigma D^{-1}-R$ tends to zero in probability. (iii) The smallest eigenvalue of $R$ is at
+least some $\kappa>0$.
+\end{assumption}
+
+This strengthens Assumption~\ref{ass:main}(i) by asking that the approximations hold uniformly. The number of cohorts and
+event times is fixed, and the weights are treated as known.
+
+\begin{proposition}[Validity with an estimated covariance matrix]\label{prop:sigmahat}
+Suppose that the cohorts are selected by rule~\eqref{eq:rule}, that Assumption~\ref{ass:uniform} holds, and that
+$0\le\gamma<\alpha$. Let $\hat{\mathcal C}_{1-\alpha}(S)$ be the interval of Theorem~\ref{thm:carve} computed with
+$\hat\Sigma$ in place of $\Sigma$. Then
+\[
+\limsup_{n\to\infty}\ \sup_{P\in\mathcal P}\
+\Pr\nolimits_P\big(\hat S\neq\varnothing,\ \beta_{\hat S}\notin\hat{\mathcal C}_{1-\alpha}(\hat S)\big)\ \le\ \alpha .
+\]
+If the bound~\eqref{eq:bound} also holds for the cohorts that are selected, the same is true of $\theta_{\hat S}$ and the
+interval of Corollary~\ref{cor:causal} computed with $\hat\Sigma$.
+\end{proposition}
+
+The proposition places no condition on the distance between the pre-trends and the threshold. \citet{mccloskey2024} proves
+a similar result for other selection rules. His conditions do not cover ours, because the threshold measured in standard
+errors grows with the sample and because the event that a cohort is dropped is not a single set of linear inequalities.
+
+\begin{proof}
+Suppose the first claim is false. Then there are $\varepsilon>0$ and distributions $P_n\in\mathcal P$ for which the
+probability is at least $\alpha+\varepsilon$ along a subsequence. For a pre-treatment coefficient $j$, let
+$a_j=(c-\beta_j)/\sigma_j$ and $b_j=(c+\beta_j)/\sigma_j$. Pass to a further subsequence along which $R$ converges to some
+$R^*$, each $a_j$ and $b_j$ converges in $[-\infty,\infty]$, and for each $S$ the numbers
+$u_{S,j}=l_{S,j}\sigma_j/s_S$ converge, where $l_{S,j}$ is the weight of $\hat\beta_j$ in
+$\hat\theta_S=\sum_j l_{S,j}\hat\beta_j$. The last is possible because Assumption~\ref{ass:uniform}(iii) gives
+$s_S^2\ge\kappa\sum_j l_{S,j}^2\sigma_j^2$, so that $\lvert u_{S,j}\rvert\le\kappa^{-1/2}$.
+
+\emph{The interval in standardized form.} Let $Z=D^{-1}(\hat\beta-\beta)$, let $\hat s_S$ be the estimate of $s_S$, and let
+$t_S=(\hat\theta_S-\beta_S)/\hat s_S$. A cohort is kept when $-b_j\le Z_j\le a_j$ for each of its pre-treatment
+coefficients. Let $\hat k_j$ be the estimated covariance of $\hat\beta_j$ and $\hat\theta_S$ divided by
+$\sigma_j\hat s_S$. Holding fixed the estimated version of $r$ and moving the standardized estimate from $t_S$ to $x$ replaces
+$Z_j$ with $Z_j+\hat k_j(x-t_S)$. Let $X_S$ be the set of $x$ for which the set selected in this way is $S$, and let
+$\hat q$ be the estimate of $q_\gamma$. The interval contains the true value $\beta_S$ exactly when
+$\lvert t_S\rvert\le\hat q$ and
+\[
+U_S=\frac{\int_{-\hat q}^{t_S}\mathbf 1\{x\in X_S\}\,\phi(x)\,dx}{\int_{-\hat q}^{\hat q}\mathbf 1\{x\in X_S\}\,\phi(x)\,dx}
+\]
+lies between $\eta/2$ and $1-\eta/2$, where $\eta=(\alpha-\gamma)/(1-\gamma)$.
+
+\emph{The limit.} By Assumption~\ref{ass:uniform}, $Z$ converges in distribution to $Z^*\sim\mathcal N(0,R^*)$, the ratio
+$\hat s_S/s_S$ converges to one, and $\hat k_j$ converges to the correlation $k_j$ implied by $R^*$. The critical
+value $\hat q$ converges to its value $q$ under $R^*$, because the largest of finitely many absolute standard normal
+variables has a continuous and strictly increasing distribution function ($q=\infty$ if $\gamma=0$). Use asterisks for
+the same objects computed from $Z^*$, $R^*$, and the limits of $a_j$, $b_j$, and $u_{S,j}$. By the continuous mapping
+theorem it is enough to show that, with probability one, small changes in these inputs do not change whether the interval
+misses.
+
+The selected set does not change, because $Z^*_j$ equals a finite limit of $a_j$ or $-b_j$ with probability zero. Nor does
+$\lvert t_S^*\rvert$ equal $q$. Consider the indicator of $x\in X_S$ for a fixed $x$. A constraint with an infinite limit holds, or fails, for every
+input close enough to the limit. A constraint with a finite limit and $k_j\neq0$ can change only at the single point $x$ where it binds. A
+constraint with a finite limit and $k_j=0$ reduces in the limit to a condition on $Z^*_j$, which binds with probability
+zero. So the indicator converges for almost every $x$, and both integrals converge by dominated convergence. On the event
+that $S$ is selected and $\lvert t^*_S\rvert<q$, no constraint binds at $x=t^*_S$, so $X^*_S$ contains a neighborhood of
+$t^*_S$ and the denominator is positive. Hence $U_S$ converges to $U^*_S$.
+
+\emph{Coverage in the limit.} The limit problem has exactly normal estimates with known covariance, and selection by fixed cutoffs, some of
+which may be infinite. The proof of Theorem~\ref{thm:carve} applies to it without change. Given the selected set $S$, the part of
+$Z^*$ that is independent of $t^*_S$, and $\lvert t^*_S\rvert\le q$, the variable $U^*_S$ is uniform. It therefore equals
+$\eta/2$ or $1-\eta/2$ with probability zero, and the probability of selecting some cohort and missing is at most
+$\alpha$. The probability under $P_n$ converges to this limit, which contradicts $\alpha+\varepsilon$.
+
+The second claim follows as in the proof of Corollary~\ref{cor:causal}.
 \end{proof}
 
 \end{document}

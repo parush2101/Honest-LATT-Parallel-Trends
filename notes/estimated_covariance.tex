@@ -32,13 +32,13 @@ No condition is placed on the distance between the pre-trends and the threshold.
 \textbf{Candidate text for the appendix}
 
 \begin{proof}
-The distance in Assumption~\ref{a}(i) is one that metrizes convergence in distribution. Suppose the first claim is false. Then there are $\varepsilon>0$ and distributions $P_n\in\mathcal P$ for which the
+Suppose the first claim is false. Then there are $\varepsilon>0$ and distributions $P_n\in\mathcal P$ for which the
 probability is at least $\alpha+\varepsilon$ along a subsequence. For a pre-treatment coefficient $j$, let
 $a_j=(c-\beta_j)/\sigma_j$ and $b_j=(c+\beta_j)/\sigma_j$. Pass to a further subsequence along which $R$ converges to some
 $R^*$, each $a_j$ and $b_j$ converges in $[-\infty,\infty]$, and for each $S$ the numbers
-$u_{S,g}=\lambda_g(S)\sigma_g/s_S$ converge, where $\sigma_g$ is the standard error of $\hat\theta_g$. The last is possible
-because Assumption~\ref{a}(iii) gives $s_S^2\ge\kappa\sum_{g\in S}\lambda_g(S)^2\sigma_g^2$, so that
-$\lvert u_{S,g}\rvert\le\kappa^{-1/2}$.
+$u_{S,j}=l_{S,j}\sigma_j/s_S$ converge, where $l_{S,j}$ is the weight of $\hat\beta_j$ in
+$\hat\theta_S=\sum_j l_{S,j}\hat\beta_j$. The last is possible because Assumption~\ref{a}(iii) gives
+$s_S^2\ge\kappa\sum_j l_{S,j}^2\sigma_j^2$, so that $\lvert u_{S,j}\rvert\le\kappa^{-1/2}$.
 
 \emph{The interval in standardized form.} Let $Z=D^{-1}(\hat\beta-\beta)$, let $\hat s_S$ be the estimate of $s_S$, and let
 $t_S=(\hat\theta_S-\beta_S)/\hat s_S$. A cohort is kept when $-b_j\le Z_j\le a_j$ for each of its pre-treatment
@@ -56,7 +56,7 @@ lies between $\eta/2$ and $1-\eta/2$, where $\eta=(\alpha-\gamma)/(1-\gamma)$.
 $\hat s_S/s_S$ converges to one, and $\hat k_j$ converges to the correlation $k_j$ implied by $R^*$. The critical
 value $\hat q$ converges to its value $q$ under $R^*$, because the largest of finitely many absolute standard normal
 variables has a continuous and strictly increasing distribution function ($q=\infty$ if $\gamma=0$). Use asterisks for
-the same objects computed from $Z^*$, $R^*$, and the limits of $a_j$, $b_j$, and $u_{S,g}$. By the continuous mapping
+the same objects computed from $Z^*$, $R^*$, and the limits of $a_j$, $b_j$, and $u_{S,j}$. By the continuous mapping
 theorem it is enough to show that, with probability one, small changes in these inputs do not change whether the interval
 misses.
 
@@ -65,7 +65,7 @@ $\lvert t_S^*\rvert$ equal $q$. Consider the indicator of $x\in X_S$ for a fixed
 input close enough to the limit. A constraint with a finite limit and $k_j\neq0$ can change only at the single point $x$ where it binds. A
 constraint with a finite limit and $k_j=0$ reduces in the limit to a condition on $Z^*_j$, which binds with probability
 zero. So the indicator converges for almost every $x$, and both integrals converge by dominated convergence. On the event
-that $S$ is selected and $\lvert t^*_S\rvert<q$, every constraint that defines $S$ is strict at $x=t^*_S$, so $X^*_S$ contains a neighborhood of
+that $S$ is selected and $\lvert t^*_S\rvert<q$, no constraint binds at $x=t^*_S$, so $X^*_S$ contains a neighborhood of
 $t^*_S$ and the denominator is positive. Hence $U_S$ converges to $U^*_S$.
 
 \emph{Coverage in the limit.} The limit problem has exactly normal estimates with known covariance, and selection by fixed cutoffs, some of
