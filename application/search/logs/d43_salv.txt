@@ -1,0 +1,36 @@
+
+## El Salvador health teams: egres
+clusters 186 treated 183 cohorts 3 | ATT +0.58 (0.96) t=0.6 | pooled pre [-0.66, -2.09, -0.34] flat p=0.221 | cohorts differ p=0.036 | effects differ p=0.027
+  2010 n=  78 pre +1.4(2.0) -0.2(2.1) +1.8(1.6) | effect +2.7 (1.6)
+  2011 n=  97 pre -3.9(1.8) -4.2(1.7) -2.6(1.4) | effect -1.6 (1.1)
+  2012 n=   8 pre +19.4(8.2) +5.0(5.8) +6.3(5.2) | effect +6.3 (6.4)
+  c=3: keeps [2010] n=78 LATT +2.71 (1.63) t=1.7 | ATT-LATT -2.13 (1.15) t=-1.9
+  c=5: keeps [2010, 2011] n=175 LATT +0.32 (0.96) t=0.3 | ATT-LATT +0.26 (0.28) t=0.9
+  c=10: keeps [2010, 2011] n=175 LATT +0.32 (0.96) t=0.3 | ATT-LATT +0.26 (0.28) t=0.9
+
+## El Salvador health teams: acsc
+clusters 186 treated 183 cohorts 3 | ATT -5.78 (1.72) t=-3.4 | pooled pre [-1.4, -3.69, -1.24] flat p=0.303 | cohorts differ p=0.063 | effects differ p=0.302
+  2010 n=  78 pre +1.9(4.3) +1.6(4.5) +1.2(3.3) | effect -5.4 (3.2)
+  2011 n=  97 pre -6.2(2.8) -9.0(2.8) -3.8(2.1) | effect -6.8 (2.0)
+  2012 n=   8 pre +24.4(10.7) +8.5(11.8) +6.4(6.1) | effect +2.1 (5.4)
+  c=3: keeps [2010] n=78 LATT -5.37 (3.15) t=-1.7 | ATT-LATT -0.40 (2.10) t=-0.2
+  c=5: keeps [2010] n=78 LATT -5.37 (3.15) t=-1.7 | ATT-LATT -0.40 (2.10) t=-0.2
+  c=10: keeps [2010, 2011] n=175 LATT -6.14 (1.78) t=-3.4 | ATT-LATT +0.36 (0.25) t=1.4
+
+## El Salvador health teams: egresCDs
+clusters 186 treated 182 cohorts 3 | ATT -4.65 (2.03) t=-2.3 | pooled pre [1.6, -2.68, 2.26] flat p=0.573 | cohorts differ p=0.000 | effects differ p=0.214
+  2010 n=  77 pre +12.9(5.0) +5.7(4.2) +8.1(3.8) | effect -1.8 (3.7)
+  2011 n=  97 pre -9.2(3.4) -9.7(3.0) -2.5(2.6) | effect -7.7 (2.4)
+  2012 n=   8 pre +24.0(10.3) +2.2(12.5) +3.7(10.1) | effect +5.5 (6.2)
+  c=3: keeps 0/3
+  c=5: keeps 0/3
+  c=10: keeps [2011] n=97 LATT -7.72 (2.38) t=-3.2 | ATT-LATT +3.08 (1.93) t=1.6
+
+## El Salvador health teams: egresNCDs
+clusters 186 treated 183 cohorts 3 | ATT -1.87 (1.59) t=-1.2 | pooled pre [-7.85, -4.79, -6.31] flat p=0.001 | cohorts differ p=0.139 | effects differ p=0.001
+  2010 n=  78 pre -5.2(4.1) -2.4(4.4) -2.5(3.9) | effect +4.5 (2.9)
+  2011 n=  97 pre -12.0(2.6) -7.0(2.6) -9.9(2.3) | effect -7.3 (1.8)
+  2012 n=   8 pre +16.6(11.4) -1.8(10.4) +0.2(6.9) | effect +1.6 (6.5)
+  c=3: keeps 0/3
+  c=5: keeps 0/3
+  c=10: keeps [2010] n=78 LATT +4.51 (2.89) t=1.6 | ATT-LATT -6.38 (1.94) t=-3.3

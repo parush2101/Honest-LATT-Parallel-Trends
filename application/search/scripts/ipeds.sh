@@ -1,0 +1,1 @@
+for y in $(seq 2000 2023); do z=$(printf %02d%02d $((y%100)) $(((y+1)%100))); for f in IC$y HD$y EFFY$y ADM$y SFA$z; do [ -s ipeds/$f.zip ] || curl -s -m 60 -o ipeds/$f.zip https://nces.ed.gov/ipeds/datacenter/data/$f.zip; done; done
