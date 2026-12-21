@@ -45,3 +45,4 @@ this test rejects in 20 to 100 percent of placebos. Read the placebo numbers ins
 
 Before this round: shale by state, GP practice closures (fails), Spanish irrigation (fails), and the published designs listed elsewhere.
 Not run: Peru school internet (openICPSR 166421, on disk, the school panel has to be rebuilt from raw files), Brazil CAPS, Italian railways.
+| 35 | Within-play fracking, county house prices (FHFA) | ATT +2.83 (0.50), LATT +2.45 (0.61), same story. Tract version: pooled pre-trend rejected |

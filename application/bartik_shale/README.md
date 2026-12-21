@@ -21,3 +21,20 @@ Weak points: the gap falls to 0.36 (0.32) without the 2010 cohort and to 0.35 (0
 0.2 to 1.2 when one cohort is left out. With 16 play clusters the pooled pre-trend is rejected. With the package's own population series the
 placebo p of the pooled pre-trend is .048. Jobs and wages do not change story after the screen, income per head fails the pooled test.
 Population was picked after seeing four outcomes here and 33 other designs.
+
+## House prices with the same design (2026-12-21)
+
+FHFA county index (as in the paper), 70 treated counties in 6 cohorts with data, county clusters.
+
+| | Estimate |
+|---|---|
+| ATT | +2.83 (0.50), pooled pre-trend p .15 (placebo p .03) |
+| Cohort pre-trends | spread placebo p .006, driven by Niobrara 2010 (+14 at -5) and two small falling cohorts |
+| LATT, c = 2, 3 | +2.32 (0.59), +2.45 (0.61) |
+| ATT minus LATT, c = 3 | +0.38 (0.34) |
+| Adjusted interval, c = 3, M = 0 and M = c | [+1.17,+3.66] and [-1.83,+6.66] |
+
+The screen does not change the answer here. With state clusters the M = 0 interval includes zero. Play-by-state comparisons give 3.1 and 3.0.
+Tract house prices cover only 4 cohorts and the pooled pre-trend is rejected (d46).
+Within plays, fracking raises house prices by about 2.5 percent. This conflicts with the paper's current reading of the state-level shale result
+(effect near zero among kept cohorts).
