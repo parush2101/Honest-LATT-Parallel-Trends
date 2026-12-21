@@ -44,7 +44,8 @@ the data choose these cohorts, the usual confidence intervals need no longer be 
 that accounts for this choice and allows for bounded violations of parallel trends after treatment. In an application to the shale boom, the pooled estimate
 implies that fracking raised county population by 1.7 percent, and no pooled pre-treatment coefficient exceeds one
 percent. Behind it, two cohorts were already growing before the boom. The estimate for the cohorts with nearly flat
-pre-trends is 0.7 percent, less than half as large. For house prices the two estimates agree.
+pre-trends is 0.7 percent, and it is more stable across specifications than the pooled one. For house prices the two
+estimates agree.
 \end{abstract}
 
 \bigskip
@@ -128,10 +129,12 @@ counties with the most productive shale with the rest of their shale play. The p
 raised county population by 1.7 log points, and no pooled pre-treatment coefficient exceeds one log point. Behind it,
 cohort pre-trends reach 8 log points. In two cohorts the treated counties were already growing faster than the rest of
 their plays, while in others they were growing more slowly, and these movements offset each other in the pooled
-average. For the five cohorts with nearly flat pre-trends, the estimated effect is 0.7 log points, less than half the
-pooled one. Our interval for these cohorts excludes the pooled estimate as long as violations after treatment stay
-below 0.38 log points, and it includes zero once violations of 3 log points are allowed. For house prices the two
-estimates agree, so dropping cohorts with large pre-trends does not always change the answer.
+average. For the five cohorts with nearly flat pre-trends, the estimated effect is 0.7 log points. Across four
+specifications the pooled estimate ranges from 1.0 to 1.7 log points, while the estimate for the credible cohorts stays
+between 0.7 and 1.0. If parallel trends holds after treatment for these cohorts, our interval excludes both zero and
+the pooled estimate. Violations of 0.16 log points are enough to bring zero into the interval, and violations of 0.38
+log points bring in the pooled estimate. For house prices the two estimates agree, so the screen can confirm a pooled
+estimate as well as change it.
 
 Our work is also related to papers that choose what to compare in order to make a design more credible.
 Synthetic control methods select and weight comparison units to match the treated unit before treatment
@@ -725,29 +728,54 @@ The pooled estimate varies less across placebo designs than its standard error s
 errors as they are. None of $2{,}000$ placebo designs gives a gap as large as $0.96$, and fewer than $0.2\%$ give a
 LATT as far from zero as $0.74$.
 
-The data chose these cohorts, so we use the interval of Corollary~\ref{cor:causal}. Adjusting for the selection gives
-$[+0.16,+1.31]$ log points. Allowing for violations of up to $M=3$ log points widens this to $[-2.84,+4.31]$, the
-interval we report at the benchmark $M=c$. With the same $M$, the interval that ignores the selection is
-$[-2.82,+4.30]$, so the adjustment for selection matters little here and the bound on the violation matters a lot.
+The data chose these cohorts, so we use the interval of Corollary~\ref{cor:causal}. If parallel trends holds after
+treatment for the kept cohorts, the interval is $[+0.16,+1.31]$ log points. It excludes zero, and it also excludes the
+pooled estimate of $1.70$. The breakdown values show how much each conclusion can bear. The interval excludes the pooled
+estimate as long as the violation in the kept cohorts stays below $0.38$ log points, and it excludes zero as long as the
+violation stays below $0.16$ log points. At the benchmark $M=c=3$ the interval is $[-2.84,+4.31]$ and contains both.
 
-Zero lies inside the reported interval, and so does the pooled estimate. The interval excludes zero only if the
-violation in the kept cohorts is below $0.16$ log points, and it excludes the pooled estimate only if the violation is
-below $0.38$ log points. The data therefore say that the effect for the credible cohorts is smaller than the pooled
-one, unless parallel trends fails in the kept cohorts by more than a third of a log point. They say little about
-whether it is positive.
+How much the adjustment for selection matters depends on the threshold. At $c=3$ the usual interval is $[+0.18,+1.30]$,
+almost the same as ours. At $c=2$ the usual interval is $[+0.10,+1.26]$ and excludes zero, while the adjusted interval is
+$[-0.28,+1.27]$ and does not. At $c=4$ the usual interval ends at $1.73$ and the adjusted one at $2.49$. A researcher
+who ignored the selection would be too confident at both of these thresholds. The simulations in
+Section~\ref{sec:calib} show how much coverage can be lost.
 
-The result rests on a few cohorts, and we checked how much. When we leave out one cohort at a time, the LATT at $c=3$
-ranges from $0.3$ to $1.3$ log points. Without the Niobrara cohort, the pooled estimate falls to $1.1$ and the gap
-falls to $0.36$ (standard error $0.32$). Comparing each treated county only with counties of the same play and state
-gives a pooled estimate of $1.0$ and a LATT of $0.7$. With standard errors clustered by play the inference is not
-reliable, because there are only 16 plays.\footnote{We chose this design after examining many staggered designs built
-from public data, most of which failed basic checks. The list and the results are in the replication files. For the
-same design, the estimates for employment and wages at $c=3$ are close to the pooled ones, and income per head fails
-the pooled pre-trend test.}
+\begin{table}[H]
+\centering
+\caption{Population estimates across specifications, in log points, with standard errors in parentheses. The threshold is
+$c=3$. The first column counts treated counties. The last column is the selection-adjusted interval for the LATT with $M=0$. The third row compares treated
+counties only with counties of the same play and state. The fourth uses the population series of \citet{bartik2019}.}
+\label{tab:robust}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+& Counties & Pooled & LATT & Difference & Interval \\
+\midrule
+Main & $112$ & $1.70$ $(0.36)$ & $0.74$ $(0.29)$ & $0.96$ $(0.30)$ & $[0.16,\,1.31]$ \\
+Without Niobrara & $98$ & $1.10$ $(0.40)$ & $0.74$ $(0.29)$ & $0.36$ $(0.32)$ & $[0.16,\,1.31]$ \\
+Same play and state & $94$ & $1.00$ $(0.42)$ & $0.65$ $(0.29)$ & $0.35$ $(0.34)$ & $[0.07,\,1.24]$ \\
+Alternative series & $103$ & $1.51$ $(0.38)$ & $1.00$ $(0.30)$ & $0.51$ $(0.33)$ & $[0.39,\,1.61]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:robust} shows that the pooled estimate is the more fragile of the two. It ranges from $1.0$ to $1.7$ log
+points across the four specifications, while the LATT stays between $0.65$ and $1.0$. The Niobrara cohort alone raises the
+pooled estimate from $1.1$ to $1.7$. The screen had already dropped this cohort because of its pre-trend, so the LATT is
+the same with or without it. The difference between the two estimates is positive in every row, but it is less than two
+standard errors outside the main specification, mainly because the pooled estimate is lower there.
+
+We also left out each cohort in turn. The pooled estimate then ranges from $1.1$ to $2.5$ log points and the LATT from
+$0.3$ to $1.3$, and the LATT is always the smaller of the two. We do not cluster by play, because there are only 16
+plays.\footnote{We chose this design after examining more than 30 other staggered designs built from public data, most of
+which failed basic checks. The list and the results are in the replication files. We also examined employment, wages and
+income per head in this design. For employment and wages the LATT at $c=3$ is close to the pooled estimate, and income per
+head fails the pooled pre-trend test. When we do cluster by play, the pooled pre-trend for population is rejected.}
 
 \subsection{House prices}
 
-House prices give a different answer. Price data cover $70$ treated counties in six cohorts. Here the placebo
+The screen lowers the population estimate, but it does not lower every estimate. Price data cover $70$ treated counties in six cohorts. Here the placebo
 estimates vary $14\%$ more than the standard errors suggest, so we scale the covariance matrix up by that factor. The
 pooled estimate is $+2.8$ log points (standard error $0.57$). Its pre-trend is less flat than for population, and the
 first pooled pre-treatment coefficient is $1.8$ log points. The Niobrara cohort again has a large pre-trend, of $14$
@@ -755,7 +783,7 @@ log points, and at $c=3$ the kept cohorts of 2008, 2009 and 2012 contain $48$ co
 (standard error $0.69$), and the difference from the pooled estimate is $0.38$ (standard error $0.38$). The
 selection-adjusted interval is $[+0.93,+3.83]$, and with $M=3$ it is $[-2.07,+6.83]$.
 
-Here dropping cohorts confirms the pooled estimate. Cohort pre-trends differ, but the effect is about the same in the
+For house prices, dropping cohorts confirms the pooled estimate. Cohort pre-trends differ, but the effect is about the same in the
 cohorts with flat pre-trends and in the others. Within plays, the most productive counties saw house prices rise by
 about $2.5$ log points relative to the rest of the play. The interval excludes zero for violations below $0.93$ log
 points.
@@ -775,7 +803,7 @@ the pooled event study cannot see this.
 Working cohort by cohort shows where the pooled population estimate comes from. About half of it comes from cohorts
 whose treated counties were already growing faster than the rest of their plays, and their estimated effects are close
 to what that growth predicts. For the cohorts where parallel trends is most credible, the effect is about $0.7$ log
-points. This does not prove that the boom had no larger effect in the dropped cohorts, since the design cannot tell a
+points, and this estimate changes less across specifications than the pooled one. This does not prove that the boom had no larger effect in the dropped cohorts, since the design cannot tell a
 continuing trend from an effect that happens to match it. For house prices the two estimates agree, and the evidence
 for a rise of about $2.5$ log points does not depend on the cohorts with large pre-trends.
 

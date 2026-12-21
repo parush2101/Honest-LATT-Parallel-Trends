@@ -18,7 +18,7 @@ Why they differ: Niobrara (2010) and Barnett (2001) counties were already growin
 and the estimated effects are +5.8 and +4.0.
 
 Weak points: the gap falls to 0.36 (0.32) without the 2010 cohort and to 0.35 (0.34) with play-by-state comparisons. The LATT ranges from
-0.2 to 1.2 when one cohort is left out. With 16 play clusters the pooled pre-trend is rejected. With the package's own population series the
+0.3 to 1.3 when one cohort is left out. With 16 play clusters the pooled pre-trend is rejected. With the package's own population series the
 placebo p of the pooled pre-trend is .048. Jobs and wages do not change story after the screen, income per head fails the pooled test.
 Population was picked after seeing four outcomes here and 33 other designs.
 
