@@ -1,5 +1,21 @@
 # Fracking and county population within shale plays
 
+> **Correction, 2026-12-22.** The standard errors below this box used variation across treated counties only and left out sampling noise
+> in the comparison-county means. `bk_ctrl.py` adds it. Point estimates do not change. The paper uses the corrected numbers.
+> The placebo results below are replaced by a randomization check that reshuffles treated status within plays (`bk_perm.py`, 5,000 draws).
+>
+> | | Population | House prices |
+> |---|---|---|
+> | ATT | 1.70 (0.40, was 0.36) | 2.83 (0.90, was 0.50) |
+> | LATT, c = 3 | 0.74 (0.32, was 0.29) | 2.45 (0.68, was 0.61) |
+> | ATT minus LATT | 0.96 (0.34) | 0.38 (0.80) |
+> | Adjusted interval, M = 0 | [0.11, 1.37] | [0.80, 3.80] |
+> | Adjusted interval, M = 3 | [-2.89, 4.37] | [-2.20, 6.80] |
+> | Pooled pre-trend, Wald p (randomization p) | .047 (.058) | .030 (.054) |
+> | Spread of cohort pre-trends, randomization p | .0008 | .070 |
+>
+> Files: `bk_paper.py` (numbers, figure), `bk_table.py` (robustness table), `bk_other.py` (other outcomes), `run_honestdid.R`.
+
 Data: Bartik, Currie, Greenstone and Knittel replication package (openICPSR 231454) for treatment, BEA CAINC4 for population.
 Treated: the top-quartile counties of each play (112 counties in 8 usable cohorts). Comparison: the other counties of the same play.
 Event year: the play's first fracking year. Base -1, pre -5 to -2, post 0 to 4, county clusters, 100 x log population.

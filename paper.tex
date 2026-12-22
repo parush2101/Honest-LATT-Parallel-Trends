@@ -132,8 +132,8 @@ raised county population by 1.7 log points, and no pooled pre-treatment coeffici
 cohort pre-trends reach 8 log points. In two cohorts the treated counties were already growing faster than the rest of
 their plays, while in others they were growing more slowly, and these movements partly offset each other in the pooled
 average. For the five cohorts with nearly flat pre-trends, the estimated effect is 0.7 log points. If parallel trends
-holds after treatment for these cohorts, our interval excludes both zero and the pooled estimate. Violations of 0.16
-log points are enough to bring zero into the interval, and violations of 0.38 log points bring in the pooled estimate.
+holds after treatment for these cohorts, our interval excludes both zero and the pooled estimate. Violations of 0.11
+log points are enough to bring zero into the interval, and violations of 0.33 log points bring in the pooled estimate.
 For house prices the two estimates agree, so the screen can confirm a pooled estimate as well as change it.
 
 Our work is also related to papers that choose what to compare in order to make a design more credible.
@@ -711,7 +711,8 @@ only with counties in its own plays. We estimate the effect of each cohort at ea
 before treatment, using four years before treatment and five years from the start of treatment. The effect of a
 cohort is the average over the five post-treatment years. The comparison group differs across plays, while
 Section~\ref{sec:setup} uses one group for every cohort. The results still apply, because each cohort is compared with a
-fixed group of never-treated counties and none of these counties leaves the sample when a cohort is dropped. Standard errors are clustered by county.
+fixed group of never-treated counties and none of these counties leaves the sample when a cohort is dropped. Standard errors are clustered by county and
+account for sampling noise in both the treated and the comparison counties.
 
 Plays opened when prices and drilling methods made them profitable, and the most productive counties of a play may
 already have been on a different path when that happened. There is little reason to expect parallel trends to hold
@@ -721,22 +722,21 @@ in every cohort.
 
 The pooled event study looks reassuring (Figure~\ref{fig:frack}b). The four pooled pre-treatment coefficients are
 $-0.9$, $-0.5$, $-0.1$ and $+0.3$ log points. After treatment the pooled path rises, and the average effect on population
-is $+1.7$ log points (standard error $0.36$).
+is $+1.7$ log points (standard error $0.40$).
 
-A formal test needs more care. A joint Wald test rejects that the four pre-treatment coefficients are all zero
-($p=0.003$). But some cohorts have as few as four treated counties, and with so few counties this test rejects far too
-often. To see how often, we built placebo designs that give every treated county's start date to a randomly chosen
-comparison county of the same play. The test rejects at the $5\%$ level in more than half of these designs, and about
-$18\%$ of them have a statistic at least as large as the actual one. Judged against the placebos, the pooled pre-trend is
-not unusual, so it gives no clear warning.
+Formal tests give at most a weak warning. A joint Wald test of the four pre-treatment coefficients has $p=0.047$. Since
+some cohorts have as few as four treated counties, we also use a randomization check that does not rely on large samples.
+It reshuffles treated status among the counties of each play $5{,}000$ times, keeping the number of treated counties
+fixed, and recomputes the statistic each time. The Wald test then has $p=0.058$, and the largest $t$ statistic among the
+four coefficients has $p=0.28$.
 
 The cohorts tell a different story (Figure~\ref{fig:frack}a). In the Barnett cohort of 2001 and the Niobrara cohort of
 2010, population in the treated counties was already growing faster than in the rest of the play. Their largest
 pre-treatment coefficients are $6.9$ and $8.4$ log points. In the cohorts of 2003 and 2005 the treated counties were
 growing more slowly than the rest of their plays. These movements partly offset each other in the pooled event study,
 which is the problem described in Section~\ref{sec:hide}, and the large cohorts with flat pre-trends pull the average
-further toward zero. The differences between cohorts are not just noise. None of $500$ placebo designs has cohort
-pre-trends as spread out as the actual ones.
+further toward zero. The differences between cohorts are not just noise. Fewer than
+one in $1{,}000$ of the reshuffled samples has cohort pre-trends as spread out as the actual ones.
 
 \begin{figure}[H]
 \centering
@@ -752,7 +752,7 @@ with $M=0$ as the threshold $c$ is raised and more cohorts are kept. The dashed 
 
 We use a threshold of $c=3$ log points as the main case. No single value is clearly right here. A threshold of $3$ is
 large relative to the effects we estimate, and a much smaller one would drop cohorts whose pre-trends may only reflect
-noise, since the standard errors of the cohort coefficients in Table~\ref{tab:cohorts} reach $3.3$ log points. The value
+noise, since the standard errors of the cohort coefficients in Table~\ref{tab:cohorts} reach $3.5$ log points. The value
 is therefore an illustration, and we report the results for thresholds from $1$ to $7$ below.
 
 \begin{table}[H]
@@ -766,24 +766,24 @@ pre-trend is the pre-treatment coefficient that is largest in absolute value. Ke
 \toprule
 Cohort & Plays & Counties & Pre-trend & Effect & Kept \\
 \midrule
-2001 & Barnett & $5$ & $-6.9$ $(3.3)$ & $4.0$ $(2.5)$ & No \\
-2003 & Granite Wash & $4$ & $2.5$ $(1.2)$ & $1.8$ $(1.0)$ & Yes \\
-2005 & Fayetteville, Permian & $12$ & $3.4$ $(2.5)$ & $2.4$ $(2.4)$ & No \\
-2007 & Bakken, Woodford-Ardmore & $12$ & $-0.6$ $(1.5)$ & $3.2$ $(1.2)$ & Yes \\
+2001 & Barnett & $5$ & $-6.9$ $(3.5)$ & $4.0$ $(2.6)$ & No \\
+2003 & Granite Wash & $4$ & $2.5$ $(1.4)$ & $1.8$ $(1.2)$ & Yes \\
+2005 & Fayetteville, Permian & $12$ & $3.4$ $(2.6)$ & $2.4$ $(2.5)$ & No \\
+2007 & Bakken, Woodford-Ardmore & $12$ & $-0.6$ $(1.6)$ & $3.2$ $(1.3)$ & Yes \\
 2008 & Haynesville, Marcellus, Woodford-Anadarko & $35$ & $-0.4$ $(0.7)$ & $0.0$ $(0.3)$ & Yes \\
-2009 & Eagle Ford, Mississippian Lime & $21$ & $1.2$ $(1.4)$ & $0.8$ $(0.7)$ & Yes \\
-2010 & Niobrara (Denver, Powder River) & $14$ & $-8.4$ $(1.3)$ & $5.8$ $(0.6)$ & No \\
-2012 & Niobrara (Greater Green River), Utica & $9$ & $1.8$ $(0.9)$ & $-0.6$ $(0.6)$ & Yes \\
+2009 & Eagle Ford, Mississippian Lime & $21$ & $1.2$ $(1.5)$ & $0.8$ $(0.7)$ & Yes \\
+2010 & Niobrara (Denver, Powder River) & $14$ & $-8.4$ $(2.4)$ & $5.8$ $(1.3)$ & No \\
+2012 & Niobrara (Greater Green River), Utica & $9$ & $1.8$ $(1.1)$ & $-0.6$ $(0.7)$ & Yes \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 At $c=3$ the screen keeps five cohorts with $81$ of the $112$ treated counties and drops the cohorts of 2001, 2005 and
-2010. The three are not dropped for equally strong reasons. The pre-trend of the Niobrara cohort is more than six
+2010. The three are not dropped for equally strong reasons. The pre-trend of the Niobrara cohort is about $3.5$
 standard errors from zero and that of the Barnett cohort about two. The largest coefficient of the 2005 cohort is $3.4$
-with a standard error of $2.5$, so noise may explain why it is dropped. The estimate of the LATT is $+0.74$ log points
-(standard error $0.29$), less than half the pooled estimate. The difference of $0.96$ log points has a standard error of
-$0.30$. Keeping the 2005 cohort would raise the LATT to $0.95$.
+with a standard error of $2.6$, so noise may explain why it is dropped. The estimate of the LATT is $+0.74$ log points
+(standard error $0.32$), less than half the pooled estimate. The difference of $0.96$ log points has a standard error of
+$0.34$. Keeping the 2005 cohort would raise the LATT to $0.95$.
 
 The dropped cohorts explain the gap. If the growth seen before treatment in the Barnett and Niobrara counties had
 simply continued, it would predict gains of $5.3$ and $6.8$ log points over the post-treatment years. The estimated
@@ -796,21 +796,20 @@ pooled estimate only when the Niobrara cohort, with a pre-trend of $8.4$ log poi
 settled. With $M=0$ they exclude zero at every threshold we tried except $1.5$ and $2$, and they exclude the pooled
 estimate only at $1.5$, $2$ and $3$. Each interval is valid for its own threshold, set without looking at the data.
 
-Some cohorts contain only a few treated counties, so we checked the standard errors against the placebo designs.
-The pooled estimate varies less across placebo designs than its standard error suggests, so we keep the standard
-errors as they are. None of $2{,}000$ placebo designs gives a gap as large as $0.96$, and fewer than $0.2\%$ give a
-LATT as far from zero as $0.74$.
+The randomization check supports these estimates. The spread of the pooled estimate across the reshuffled samples is
+$0.40$, the same as its standard error. A gap as large as $0.96$ appears in fewer than one in $1{,}000$ of these samples,
+and a LATT as far from zero as $0.74$ appears in about $3\%$ of them.
 
 The data chose these cohorts, so we use the interval of Corollary~\ref{cor:causal}. If parallel trends holds after
-treatment for the kept cohorts, the interval is $[+0.16,+1.31]$ log points. It excludes zero, and it also excludes the
+treatment for the kept cohorts, the interval is $[+0.11,+1.37]$ log points. It excludes zero, and it also excludes the
 pooled estimate of $1.70$. The breakdown values show how much each conclusion can bear. The interval excludes the pooled
-estimate as long as the violation in the kept cohorts stays below $0.38$ log points, and it excludes zero as long as the
-violation stays below $0.16$ log points. These are small violations. The largest estimated pre-treatment coefficients of the
-kept cohorts range from $0.4$ to $2.5$ log points. At the benchmark $M=c=3$ the interval is $[-2.84,+4.31]$ and contains both.
+estimate as long as the violation in the kept cohorts stays below $0.33$ log points, and it excludes zero as long as the
+violation stays below $0.11$ log points. These are small violations. The largest estimated pre-treatment coefficients of the
+kept cohorts range from $0.4$ to $2.5$ log points. At the benchmark $M=c=3$ the interval is $[-2.89,+4.37]$ and contains both.
 
-How much the adjustment for selection matters depends on the threshold. At $c=3$ the usual interval is $[+0.18,+1.30]$,
-almost the same as ours. At $c=2$ the usual interval is $[+0.10,+1.26]$ and excludes zero, while the adjusted interval is
-$[-0.28,+1.27]$ and does not. At $c=4$ the usual interval ends at $1.73$ and the adjusted one at $2.49$. A researcher
+How much the adjustment for selection matters depends on the threshold. At $c=3$ the usual interval is $[+0.12,+1.36]$,
+almost the same as ours. At $c=2$ the usual interval is $[+0.04,+1.32]$ and excludes zero, while the adjusted interval is
+$[-0.37,+1.34]$ and does not. At $c=4$ the usual interval ends at $1.78$ and the adjusted one at $2.60$. A researcher
 who ignored the selection would be too confident at both of these thresholds. The simulations in
 Section~\ref{sec:calib} show how much coverage can be lost.
 
@@ -826,11 +825,11 @@ counties only with counties of the same play and state. The fifth uses the popul
 \toprule
 & Counties & Pooled & LATT & Difference & Interval \\
 \midrule
-Main & $112$ & $1.70$ $(0.36)$ & $0.74$ $(0.29)$ & $0.96$ $(0.30)$ & $[0.16,\,1.31]$ \\
-Without Niobrara (2010) & $98$ & $1.10$ $(0.40)$ & $0.74$ $(0.29)$ & $0.36$ $(0.32)$ & $[0.16,\,1.31]$ \\
-Without the 2007 cohort & $100$ & $1.51$ $(0.37)$ & $0.30$ $(0.26)$ & $1.21$ $(0.34)$ & $[-0.22,\,0.83]$ \\
-Same play and state & $94$ & $1.00$ $(0.42)$ & $0.65$ $(0.29)$ & $0.35$ $(0.34)$ & $[0.07,\,1.24]$ \\
-Alternative series & $103$ & $1.51$ $(0.38)$ & $1.00$ $(0.30)$ & $0.51$ $(0.33)$ & $[0.39,\,1.61]$ \\
+Main & $112$ & $1.70$ $(0.40)$ & $0.74$ $(0.32)$ & $0.96$ $(0.34)$ & $[0.11,\,1.37]$ \\
+Without Niobrara (2010) & $98$ & $1.10$ $(0.43)$ & $0.74$ $(0.32)$ & $0.36$ $(0.34)$ & $[0.11,\,1.37]$ \\
+Without the 2007 cohort & $100$ & $1.51$ $(0.42)$ & $0.30$ $(0.29)$ & $1.21$ $(0.38)$ & $[-0.28,\,0.89]$ \\
+Same play and state & $94$ & $1.00$ $(0.45)$ & $0.65$ $(0.34)$ & $0.35$ $(0.35)$ & $[-0.03,\,1.34]$ \\
+Alternative series & $103$ & $1.51$ $(0.49)$ & $1.00$ $(0.33)$ & $0.51$ $(0.44)$ & $[0.34,\,1.67]$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -838,7 +837,8 @@ Alternative series & $103$ & $1.51$ $(0.38)$ & $1.00$ $(0.30)$ & $0.51$ $(0.33)$
 Table~\ref{tab:robust} shows which cohorts matter for each estimate. The Niobrara cohort raises the pooled estimate from
 $1.1$ to $1.7$. The screen had already dropped this cohort because of its pre-trend, so the LATT is the same with or
 without it. Without Niobrara the difference between the two estimates falls to $0.36$ and is no longer significant, so
-most of the gap in the main specification comes from this one cohort.
+most of the gap in the main specification comes from this one cohort. The comparison for this cohort is also thin, because
+its largest play has $13$ treated counties and only four comparison counties.
 
 The LATT depends most on the 2007 cohort, which contains the Bakken and Woodford-Ardmore plays. It has $12$ of the $81$ kept
 counties, but its estimated effect of $3.2$ log points supplies about two thirds of the LATT. Its pre-trend is
@@ -847,7 +847,8 @@ the interval still excludes the pooled estimate. Each conclusion therefore depen
 cohort. The gap depends on Niobrara, and the difference from zero depends on the 2007 cohort.
 
 The last two rows change the comparison group and the data. The LATT is then $0.65$ and $1.0$, and it stays below the
-pooled estimate, although the difference is less than two standard errors in both rows. When we leave out each cohort in
+pooled estimate, although the difference is less than two standard errors in both rows. With comparisons
+within play and state the interval just includes zero. When we leave out each cohort in
 turn, the pooled estimate ranges from $1.1$ to $2.5$ log points and the LATT from $0.3$ to $1.3$, and the LATT is
 always the smaller of the two. We do not cluster by play, because there are only 16
 plays.\footnote{We chose this design after examining more than 30 other staggered designs built from public data, most of
@@ -857,26 +858,24 @@ head fails the pooled pre-trend test. When we do cluster by play, the pooled pre
 
 \subsection{House prices}
 
-The screen lowers the population estimate, but it does not lower every estimate. Price data cover $70$ treated counties in six cohorts. Here the placebo
-estimates vary $14\%$ more than the standard errors suggest, so we scale the covariance matrix up by that factor. The
-pooled estimate is $+2.8$ log points (standard error $0.57$). Its pre-trend is less flat than for population. The
-first pooled pre-treatment coefficient is $1.8$ log points, and the pooled pre-trend is unusual even when judged against
-the placebo designs ($p=0.03$ for the largest $t$ statistic). The pooled estimate for house prices therefore needs the
-check by cohort more than the one for population does. The Niobrara cohort again has a large pre-trend, of $14$
-log points, and at $c=3$ the kept cohorts of 2008, 2009 and 2012 contain $48$ counties. The LATT is $+2.5$ log points
-(standard error $0.69$), and the difference from the pooled estimate is $0.38$ (standard error $0.38$). The
-selection-adjusted interval is $[+0.93,+3.83]$, and with $M=3$ it is $[-2.07,+6.83]$.
+The screen lowers the population estimate, but it does not lower every estimate. Price data cover $70$ treated counties in six cohorts. The pooled
+estimate is $+2.8$ log points (standard error $0.90$). Its pre-trend is less flat than for population. The first pooled
+pre-treatment coefficient is $1.8$ log points, and the joint Wald test has $p=0.03$, or $0.054$ in the randomization
+check. The Niobrara cohort again has a large pre-trend, of $14$ log points, but here its standard error is $13$, so it may
+be noise. At $c=3$ the kept cohorts of 2008, 2009 and 2012 contain $48$ counties. The LATT is $+2.5$ log points (standard
+error $0.68$), and the difference from the pooled estimate is $0.38$ (standard error $0.80$). The selection-adjusted
+interval is $[+0.80,+3.80]$, and with $M=3$ it is $[-2.20,+6.80]$.
 
-For house prices, dropping cohorts confirms the pooled estimate. Cohort pre-trends differ, but the effect is about the same in the
-cohorts with flat pre-trends and in the others. Within plays, the most productive counties saw house prices rise by
-about $2.5$ log points relative to the rest of the play. The interval excludes zero for violations below $0.93$ log
-points.
+For house prices, dropping cohorts supports the pooled estimate. The effect is about the same in the cohorts with flat
+pre-trends as in all cohorts, and the LATT is estimated more precisely because the noisiest cohorts are dropped. Within
+plays, the most productive counties saw house prices rise by about $2.5$ log points relative to the rest of the play. The
+interval excludes zero for violations below $0.80$ log points.
 
 \subsection{Comparison with a sensitivity analysis of the pooled study}
 
 A standard alternative keeps the ATT as the target and asks how large a violation it can survive. We apply the
 relative-magnitudes bound of \citet{rambachan2023} to the pooled event study for population. With $\bar M=0.5$ the
-confidence set for the ATT is $[+0.4,+3.3]$ log points, and it first includes zero at $\bar M^\ast=0.7$. The analysis
+confidence set for the ATT is $[+0.3,+3.5]$ log points, and it first includes zero at $\bar M^\ast=0.7$. The analysis
 therefore treats the pooled estimate of $1.7$ as the quantity of interest and allows violations scaled to the pooled
 pre-trend, whose largest coefficient is $0.9$ log points. The pre-trends of individual cohorts reach $8.4$ log points,
 and the cohorts with the largest pre-trends are the ones that raise the pooled estimate. An analysis that starts from
