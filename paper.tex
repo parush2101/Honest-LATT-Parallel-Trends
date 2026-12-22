@@ -56,15 +56,10 @@ while the estimate for the cohorts with nearly flat pre-trends is 0.7 percent.
 
 \section{Introduction}
 
-Staggered difference-in-differences designs are built from effects estimated cohort by cohort, where a cohort
-is the group of units first treated at the same date. These cohort effects, the conditional average treatment
-effects on the treated (CATTs), are then averaged into a summary such as the average treatment effect on the
-treated (ATT). Each cohort effect is credible only if parallel trends holds for that cohort, so that its
-outcomes would have moved in parallel with those of the comparison group without treatment. There is little
-reason to expect this to hold for every cohort or to fail for every cohort. Cohorts adopt at different times
-and for different reasons \citep{ghanem2022selection}. One cohort may adopt at a date that has nothing to do
-with its outcomes, while another adopts just as a separate shock arrives. Parallel trends is therefore
-naturally a property of each cohort, and a design can be credible for some cohorts and not for others.
+Staggered difference-in-differences designs estimate an effect for each cohort, the group of units first treated at the
+same date, and average these effects into a summary such as the average treatment effect on the treated (ATT). Each
+cohort effect is credible only if parallel trends holds for that cohort. Cohorts adopt at different times and for
+different reasons \citep{ghanem2022selection}, so parallel trends may hold for some cohorts and fail for others.
 
 Existing methods respond to doubts about parallel trends by keeping the target fixed and adjusting the
 inference. \citet{rambachan2023}, building on \citet{manski2018}, bound how far trends can diverge after
