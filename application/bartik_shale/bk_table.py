@@ -6,7 +6,7 @@ def fit(k,out=play,gg=g):
     i=gg.index[gg!=-1].intersection(O[k].index); return es_cell(O[k].loc[i],gg[i],cell[i],G0,PRE,POST,outer=out[i],minc=4)
 ps=play+'_'+pd.Series(play.index.str[:2],play.index); R={}
 main=fit('population')
-for lab,r,dr in (('Main',main,()),('Without Niobrara',main,(2010,)),('Play x state',fit('population',ps),()),('Authors population',fit('authors population'),())):
+for lab,r,dr in (('Main',main,()),('Without Niobrara',main,(2010,)),('Without 2007 cohort',main,(2007,)),('Play x state',fit('population',ps),()),('Authors population',fit('authors population'),())):
     for c in (2.,3.,4.):
         x=hybrid(r,c,drop=dr); nn=[int(n) for q,n in zip(r['G'],r['nn']) if q not in dr]
         if c==3: R[lab]={a:x[a] for a in ('ATT','sA','LATT','se','gap','sgap','lo','hi','keep','n')}; R[lab]['treated']=sum(nn)
