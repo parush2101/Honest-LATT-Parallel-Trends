@@ -163,13 +163,15 @@ period,
 It is easier to count time from the date of treatment. Let $e=t-g$ be event time, which is negative before treatment,
 and let $\tau_g(e)=\mathrm{ATT}(g,g+e)$.
 
-For each cohort we estimate an event study. The coefficient $\hat\beta_g(e)$ is the change in the average outcome of
-cohort $g$ between a fixed period before treatment and event time $e$, minus the same change for the never-treated
-units. These are the estimates of \citet{callaway2021} with a fixed base period, or those of \citet{sun2021}. The
-comparison group is the same for every cohort and is never itself dropped. Dropping a cohort then leaves the estimates
-for the others unchanged. If dropped cohorts also served as comparisons, as they do when all
-not-yet-treated units are used, their trends would enter the estimates for the cohorts we keep. A cohort could then show
-a pre-trend only because a later cohort has one.
+We estimate an event study for each cohort. The coefficient $\hat\beta_g(e)$ compares cohort $g$ with the never-treated
+units. It is the change in the cohort's average outcome from a fixed period before treatment to event time $e$, minus
+the change for the never-treated units over the same periods. These are the estimates of \citet{callaway2021} with a
+fixed base period, or those of \citet{sun2021}.
+
+We use only never-treated units as the comparison group, so that each cohort is judged on its own trend and dropping one
+cohort leaves the estimates for the others unchanged. This would fail if cohorts not yet treated also served as
+comparisons. A later cohort with its own trend could then create a pre-trend in an earlier cohort that has none, and
+dropping the later cohort would change the earlier cohort's estimates.
 
 Each coefficient measures the effect of treatment plus any difference in trends. Following \citet{rambachan2023}, we
 write its population value as
