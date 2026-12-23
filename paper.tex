@@ -761,6 +761,15 @@ with $M=0$ as the threshold $c$ is raised and more cohorts are kept. The dashed 
 \label{fig:frack}
 \end{figure}
 
+A standard response is to keep the ATT as the target and ask how large a violation it can survive. We apply the
+relative-magnitudes bound of \citet{rambachan2023} to the pooled event study for population. With $\bar M=0.5$ the
+confidence set for the ATT is $[+0.3,+3.5]$ log points, and it first includes zero at $\bar M^\ast=0.7$. The analysis
+therefore treats the pooled estimate of $1.7$ as the quantity of interest and allows violations scaled to the pooled
+pre-trend, whose largest coefficient is $0.9$ log points. The pre-trends of individual cohorts reach $8.4$ log points,
+and the next subsection shows that the cohorts with the largest pre-trends are the ones that raise the pooled
+estimate. An analysis that starts from
+the pooled event study cannot see this.
+
 \subsection{The effect for the credible cohorts}
 
 We use a threshold of $c=3$ log points as the main case. No single value is clearly right here. A threshold of $3$ is
@@ -826,6 +835,15 @@ $[-0.37,+1.34]$ and does not. At $c=4$ the usual interval ends at $1.78$ and the
 who ignored the selection would be too confident at both of these thresholds. The simulations in
 Section~\ref{sec:calib} show how much coverage can be lost.
 
+\subsection{Robustness and house prices}
+
+Table~\ref{tab:robust} shows which cohorts matter for each estimate. The Niobrara cohort raises the pooled estimate from
+$1.1$ to $1.7$. The screen had already dropped this cohort because of its pre-trend, so the LATT is the same with or
+without it. Without Niobrara the difference between the two estimates falls to $0.36$ and is no longer significant, so
+most of the gap in the main specification comes from this one cohort. This is what the screen is meant to find, since the
+cohort that raises the pooled estimate the most is also the one with the clearest pre-trend. At the same time, the comparison for this cohort is thin, because
+its largest play has $13$ treated counties and only four comparison counties.
+
 \begin{table}[H]
 \centering
 \caption{Population estimates across specifications, in log points, with standard errors in parentheses. The threshold is
@@ -847,17 +865,11 @@ Alternative series & $103$ & $1.51$ $(0.49)$ & $1.00$ $(0.33)$ & $0.51$ $(0.44)$
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:robust} shows which cohorts matter for each estimate. The Niobrara cohort raises the pooled estimate from
-$1.1$ to $1.7$. The screen had already dropped this cohort because of its pre-trend, so the LATT is the same with or
-without it. Without Niobrara the difference between the two estimates falls to $0.36$ and is no longer significant, so
-most of the gap in the main specification comes from this one cohort. The comparison for this cohort is also thin, because
-its largest play has $13$ treated counties and only four comparison counties.
-
-The LATT depends most on the 2007 cohort, which contains the Bakken and Woodford-Ardmore plays. It has $12$ of the $81$ kept
-counties, but its estimated effect of $3.2$ log points supplies about two thirds of the LATT. Its pre-trend is
-flat, so the screen gives no reason to drop it. Without it the LATT falls to $0.30$ and the interval includes zero, while
-the interval still excludes the pooled estimate. Each conclusion therefore depends on one
-cohort. The gap depends on Niobrara, and the difference from zero depends on the 2007 cohort.
+The LATT is positive mainly because of the 2007 cohort, which contains the Bakken and Woodford-Ardmore plays. It has
+$12$ of the $81$ kept counties and an estimated effect of $3.2$ log points, and it supplies about two thirds of the LATT.
+Its pre-trend is flat, so the screen gives no reason to drop it. Without it the LATT falls to $0.30$ and the interval
+includes zero, but the interval still excludes the pooled estimate. The evidence that the effect for the credible cohorts
+is below the pooled estimate therefore does not rest on this cohort, while the evidence that it is above zero does.
 
 The last two rows change the comparison group and the data. The LATT is then $0.65$ and $1.0$, and it stays below the
 pooled estimate, although the difference is less than two standard errors in both rows. With comparisons
@@ -868,8 +880,6 @@ plays.\footnote{We chose this design after examining more than 30 other staggere
 which failed basic checks. The list and the results are in the replication files. We also examined employment, wages and
 income per head in this design. For employment and wages the LATT at $c=3$ is close to the pooled estimate, and income per
 head fails the pooled pre-trend test. When we do cluster by play, the pooled pre-trend for population is rejected.}
-
-\subsection{House prices}
 
 The screen lowers the population estimate, but it does not lower every estimate. Price data cover $70$ treated counties in six cohorts. The pooled
 estimate is $+2.8$ log points (standard error $0.90$). Its pre-trend is less flat than for population. The first pooled
@@ -884,19 +894,7 @@ pre-trends as in all cohorts, and the LATT is estimated more precisely because t
 plays, the most productive counties saw house prices rise by about $2.5$ log points relative to the rest of the play. The
 interval excludes zero for violations below $0.80$ log points.
 
-\subsection{Comparison with a sensitivity analysis of the pooled study}
-
-A standard alternative keeps the ATT as the target and asks how large a violation it can survive. We apply the
-relative-magnitudes bound of \citet{rambachan2023} to the pooled event study for population. With $\bar M=0.5$ the
-confidence set for the ATT is $[+0.3,+3.5]$ log points, and it first includes zero at $\bar M^\ast=0.7$. The analysis
-therefore treats the pooled estimate of $1.7$ as the quantity of interest and allows violations scaled to the pooled
-pre-trend, whose largest coefficient is $0.9$ log points. The pre-trends of individual cohorts reach $8.4$ log points,
-and the cohorts with the largest pre-trends are the ones that raise the pooled estimate. An analysis that starts from
-the pooled event study cannot see this.
-
-\subsection{What we can conclude}
-
-Working cohort by cohort shows where the pooled population estimate comes from. About half of it comes from cohorts
+Overall, working cohort by cohort shows where the pooled population estimate comes from. About half of it comes from cohorts
 whose treated counties were already growing faster than the rest of their plays, and their estimated effects are close
 to what that growth predicts. For the cohorts where parallel trends is most credible, the estimate is about $0.7$ log
 points. This does not prove that the boom had no larger effect in the dropped cohorts, since the design cannot tell a
