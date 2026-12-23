@@ -36,8 +36,7 @@
 \noindent Staggered difference-in-differences designs average effects that are estimated cohort by cohort, and
 each of these effects is credible only if parallel trends holds for that cohort. When parallel trends fails
 for some cohorts, their estimated effects are biased, and so is any average that includes them unless the
-violations happen to cancel. A flat pooled pre-trend can
-hide the problem, and existing sensitivity methods adjust the inference but keep the same target. We propose
+violations happen to cancel. A flat pooled pre-trend can hide the problem. Existing sensitivity methods adjust the inference but keep the same target. We propose
 targeting a local ATT, the average effect for the cohorts with nearly flat pre-trends, and so trade scope for
 credibility. Because
 the data choose these cohorts, the usual confidence intervals are in general no longer valid. We provide an interval
@@ -61,16 +60,17 @@ same date. These effects are then averaged, usually to estimate the average trea
 cohort effect is credible only if parallel trends holds for that cohort. Cohorts adopt at different times and for
 different reasons \citep{ghanem2022selection}, so parallel trends may hold for some cohorts and fail for others.
 
-Existing methods respond to doubts about parallel trends by keeping the target fixed and adjusting the
-inference. \citet{rambachan2023}, building on \citet{manski2018}, bound how far trends can diverge after
-treatment and report a confidence set for the average effect that is valid under the bound.
-\citet{kwonroth2024} add prior information about the violation, and \citet{dechaisemartin2026} uses the size
-of the pre-treatment differences to judge the post-treatment ones. \citet{liu2026} places the bounds on each
-cohort, so that a restriction is imposed on a cohort's own trend and not on a mixture of cohorts.
-\citet{mikhaeil2026} provide intervals for the ATT that remain valid after a design has passed a pre-trend
-test. All of these methods take the treated cohorts as given. A different question remains open. If only some
-cohorts are credible, what effect can we report for them, and how do we conduct inference when the data decide
-which cohorts they are?
+The usual check can miss this. A pooled pre-trend averages over
+cohorts, so it can look flat when individual cohorts have large trends that move in opposite directions. If
+those trends continue after treatment, the estimated effects for these cohorts are biased, their confidence
+intervals are misleading, and differences in trends can be mistaken for differences in treatment effects. Any
+average that includes these cohorts is also biased unless the violations cancel, and a flat pooled pre-trend
+does not show that they still cancel after treatment. A common response is to report bounds that allow for
+violations of parallel trends \citep{rambachan2023}. When these bounds are scaled to the pooled pre-trend, they
+inherit this weakness if the estimates are precise. In one of our simulations the pooled pre-trend test passes $95\%$
+of the time, yet the confidence set based on these bounds contains the true effect in fewer than one percent of
+samples. When the estimates are noisy, the bounds do cover, but the confidence set is wide. This leaves a question open. If only some cohorts are credible, what effect can we report for them, and how do we
+conduct inference when the data decide which cohorts they are?
 
 This paper answers that question. We change the target from the average effect for all treated cohorts to the
 average effect for the credible ones, which in the leading case are the cohorts with nearly flat pre-trends.
@@ -87,16 +87,6 @@ estimators avoid the weighting problems of two-way fixed effects regressions \ci
 \citet{wooldridge2025}, and \citet{arora2026}. They still assume parallel trends and are biased when it fails, which
 is the problem we address.}
 
-The change of target matters because the usual check can miss the problem. A pooled pre-trend averages over
-cohorts, so it can look flat when individual cohorts have large trends that move in opposite directions. If
-those trends continue after treatment, the estimated effects for these cohorts are biased, their confidence
-intervals are misleading, and differences in trends can be mistaken for differences in treatment effects. Any
-average that includes these cohorts is also biased unless the violations cancel, and a flat pooled pre-trend
-does not show that they still cancel after treatment. Sensitivity bounds scaled to the pooled pre-trend inherit
-this weakness when the estimates are precise. In one of our simulations the pooled pre-trend test passes $95\%$
-of the time, yet the confidence set based on these bounds contains the true effect in fewer than one percent of
-samples. When the estimates are noisy, the bounds do cover, but the confidence set is wide.
-
 Inference is the harder part, because two problems have to be handled together. The first is that the same data
 choose the cohorts and estimate their effect. A cohort may be kept only because noise made its pre-trend look flat,
 and conventional intervals ignore this \citep{roth2022pretrends}. The second is that a flat pre-trend does not
@@ -104,7 +94,9 @@ guarantee parallel trends after treatment. A shock may arrive with the treatment
 pre-trend tests often have little power \citep{freyaldenhoven2019, bilinski2020}. For the first problem we use
 selective inference, which adjusts the interval for the choice of cohorts \citep{fithian2014, lee2016}, in a hybrid
 form that keeps the interval from becoming very long \citep{andrews2024, mccloskey2024}. For the second we widen the
-interval to allow for violations up to a bound, in the spirit of \citet{rambachan2023}. \citet{roth2018} uses
+interval to allow for violations up to a bound, in the spirit of \citet{rambachan2023}.
+
+\citet{roth2018} uses
 selective inference for event-study estimates after a pre-trend test, and \citet{sarfati2025} use it for estimates that
 are reported only because of what the data showed. These methods adjust for the
 choice but do not allow for violations after treatment, while sensitivity analysis allows for violations but takes the
@@ -117,7 +109,7 @@ Dropping cohorts removes the bias they bring, but it also discards data. For coh
 how large the violations in the dropped cohorts must be before the interval for the credible cohorts is shorter than
 the interval for all cohorts. We recommend reporting both intervals. Simulations show that the adjustment for selection restores coverage that the conventional interval loses, and
 that the adjusted interval is typically shorter than the one obtained by splitting the sample.
-Choosing cohorts by their pre-trends helps only to the extent that pre-trends are
+They also show that choosing cohorts by their pre-trends helps only to the extent that pre-trends are
 informative about what happens after treatment.
 
 Our application to the shale boom shows the problem in practice. Following \citet{bartik2019}, we compare the
@@ -128,7 +120,18 @@ their plays, while in others they were growing more slowly, and these movements 
 average. For the five cohorts with nearly flat pre-trends, the estimated effect is 0.7 log points. If parallel trends
 holds after treatment for these cohorts, our interval excludes both zero and the pooled estimate. Violations of 0.11
 log points are enough to bring zero into the interval, and violations of 0.33 log points bring in the pooled estimate.
-For house prices the two estimates agree, so the screen can confirm a pooled estimate as well as change it.
+For house prices the two estimates agree, so dropping cohorts can confirm a pooled estimate as
+well as change it.
+
+Existing methods respond to doubts about parallel trends by keeping the target fixed and adjusting the
+inference. \citet{rambachan2023}, building on \citet{manski2018}, bound how far trends can diverge after
+treatment and report a confidence set for the average effect that is valid under the bound.
+\citet{kwonroth2024} add prior information about the violation, and \citet{dechaisemartin2026} uses the size
+of the pre-treatment differences to judge the post-treatment ones. \citet{liu2026} places the bounds on each
+cohort, so that a restriction is imposed on a cohort's own trend and not on a mixture of cohorts.
+\citet{mikhaeil2026} provide intervals for the ATT that remain valid after a design has passed a pre-trend
+test. All of these methods take the set of treated cohorts as given, while we
+narrow it to the cohorts that are credible.
 
 Our work is also related to papers that choose what to compare in order to make a design more credible.
 Synthetic control methods select and weight comparison units to match the treated unit before treatment
