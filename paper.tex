@@ -40,7 +40,7 @@ violations happen to cancel. A flat pooled pre-trend can
 hide the problem, and existing sensitivity methods adjust the inference but keep the same target. We propose
 targeting a local ATT, the average effect for the cohorts with nearly flat pre-trends, and so trade scope for
 credibility. Because
-the data choose these cohorts, the usual confidence intervals need no longer be valid. We provide an interval
+the data choose these cohorts, the usual confidence intervals are in general no longer valid. We provide an interval
 that accounts for this choice and allows for bounded violations of parallel trends after treatment.
 In an application to the shale boom, the pooled estimate implies that fracking raised county population by 1.7 percent,
 while the estimate for the cohorts with nearly flat pre-trends is 0.7 percent.
@@ -74,7 +74,7 @@ which cohorts they are?
 
 This paper answers that question. We change the target from the average effect for all treated cohorts to the
 average effect for the credible ones, which in the leading case are the cohorts with nearly flat pre-trends.
-We call this the credible-subpopulation effect, or LATT, because it is local to a subpopulation in the same
+We call this the local ATT, or LATT, because it is local to a subpopulation in the same
 way as the local average treatment effect of \citet{imbens1994}. The change gives up scope to gain
 credibility. The LATT is identified if parallel trends holds for the cohorts we keep, whatever happens in the
 cohorts we drop. The price is that it answers a narrower question, so the cohorts it describes must be
@@ -110,12 +110,12 @@ are reported only because of what the data showed. These methods adjust for the
 choice but do not allow for violations after treatment, while sensitivity analysis allows for violations but takes the
 estimate as chosen in advance. Our contribution is to use the two together for a target that the data choose, so that a
 single interval accounts for both problems. The interval remains valid in large samples when the covariance matrix of the estimates is itself
-estimated, even if some cohorts lie close to the cutoff for being kept. The data cannot reveal the size
+estimated, even if some cohorts lie close to the threshold for being kept. The data cannot reveal the size
 of the bound, so we report how large a violation would have to be before the conclusion changes.
 
 Dropping cohorts removes the bias they bring, but it also discards data. For cohorts chosen in advance, we derive
 how large the violations in the dropped cohorts must be before the interval for the credible cohorts is shorter than
-the interval for all cohorts. We recommend reporting both intervals. Simulations show that the adjustment for selection restores coverage that the usual interval loses, and
+the interval for all cohorts. We recommend reporting both intervals. Simulations show that the adjustment for selection restores coverage that the conventional interval loses, and
 that the adjusted interval is typically shorter than the one obtained by splitting the sample.
 Choosing cohorts by their pre-trends helps only to the extent that pre-trends are
 informative about what happens after treatment.
@@ -145,7 +145,7 @@ the cohorts. Section~\ref{sec:dominance} shows when dropping cohorts shortens th
 simulations, Section~\ref{sec:app} presents the shale application, and Section~\ref{sec:conc} concludes.
 Proofs are in the appendix.
 
-\section{The credible-subpopulation effect}\label{sec:approach}
+\section{The local ATT}\label{sec:approach}
 
 This section defines the effect we target and shows when it is identified. It first explains why a flat pooled
 pre-trend is not enough, and ends with how the cohorts are chosen and what can go wrong when the data choose them.
@@ -315,7 +315,7 @@ threshold $c$ in absolute value,
 \hat S \;=\; \big\{\, g : \max_{e<0}\, \lvert \hat\beta_g(e)\rvert \le c \,\big\}.
 \label{eq:rule}
 \end{equation}
-We write $\hat S$ because this set is random. A different sample could have led to a different set.
+We call this rule the screen. We write $\hat S$ because the set is random. A different sample could have led to a different set.
 
 The threshold trades scope against credibility. A large $c$ keeps more cohorts but admits larger violations, and a
 small $c$ does the reverse. We recommend reporting the estimate and its interval over a range of $c$, so that the
@@ -384,7 +384,7 @@ period or an average over periods. Let $s_S$ be the standard error of $\hat\thet
 h(B,s)\;=\;s\,\mathrm{cv}_\alpha\!\big(B/s\big),\qquad
 \mathrm{cv}_\alpha(t)=\text{the }(1-\alpha)\text{ quantile of }\lvert\mathcal N(t,1)\rvert.
 \end{equation}
-With $B=0$ this is the usual interval, and it becomes longer as the allowed bias grows.
+With $B=0$ this is the conventional interval, and it becomes longer as the allowed bias grows.
 
 Since $M$ is an assumption, we report the interval for a range of values of $M$. We also report the breakdown value
 $M^\ast$, the smallest violation at which the conclusion of interest no longer holds. It is in the units of the
@@ -405,7 +405,7 @@ near the threshold is kept in some samples and dropped in others, depending on t
 shows an example. The true pre-trend is positive and above the threshold, so the cohort is kept only in samples where
 noise makes its pre-trend look smaller than it is. All coefficients of a cohort are measured from the same base period,
 so the noise before and after treatment tends to move together. In the samples where the cohort is kept, its estimated
-effect is therefore too low on average. The usual interval ignores this. In the example it covers the true effect in
+effect is therefore too low on average. The conventional interval ignores this. In the example it covers the true effect in
 $86\%$ of these samples and not in $95\%$.
 
 \begin{assumption}[Conditions for inference after selection]\label{ass:carve}
@@ -415,7 +415,7 @@ cohorts are selected by rule~\eqref{eq:rule} with a threshold $c>0$ that does no
 
 The solution is to take the selection as given and ask how $\hat\theta_S$ behaves in the samples in which $S$ is the
 selected set \citep{fithian2014, lee2016}. In these samples some values of $\hat\theta_S$ cannot occur, because they
-would have led to a different set. The estimator then follows a truncated normal distribution. The interval is computed from this distribution in place of the usual one.
+would have led to a different set. The estimator then follows a truncated normal distribution. The interval is computed from this distribution in place of the usual normal distribution.
 Figure~\ref{fig:trunc}(b) shows how the possible values are found. We hold fixed the part of the estimated pre-trend that
 is unrelated to the estimated effect and let the estimated effect vary. This moves the observed point along the line. The
 values of the estimated effect at which the line lies between $-c$ and $c$ are the ones that could have occurred.
@@ -546,7 +546,7 @@ exists, so the simulations below report the median length.
 \section{Simulation study}\label{sec:sim}
 
 The simulations answer three questions. When does choosing cohorts by their pre-trends remove bias? What happens when
-cohort trends cancel in the pooled study? Does the selection-adjusted interval have correct coverage when the usual
+cohort trends cancel in the pooled study? Does the selection-adjusted interval have correct coverage when the conventional
 interval does not?
 
 \subsection{When selection on pre-trends helps}\label{sec:scope}
@@ -561,10 +561,10 @@ use $8{,}000$ draws.
 
 Figure~\ref{fig:scope} shows the results. The bias of the ATT estimator is $0.30$ at every value of $\phi$, because it
 always uses every cohort. The bias of the LATT estimator starts at the same level and falls to zero as pre-trends
-become informative. The right panels show why. At $\phi=0$ the screen keeps $5.09$ of the six violating cohorts on
+become informative. Panels (b) and (d) show why. At $\phi=0$ the screen keeps $5.09$ of the six violating cohorts on
 average. As $\phi$ grows it keeps almost none, and the violation left among the selected cohorts falls with it.
 
-The lower-left panel shows coverage. Intervals without a bound on the violation fail when pre-trends are uninformative.
+Panel (c) shows coverage. Intervals without a bound on the violation fail when pre-trends are uninformative.
 Sample splitting does not solve this. It chooses the cohorts on one half of the data and estimates the effect on the other,
 which removes any distortion from the selection, but the kept cohorts still violate parallel trends. This is why the
 interval in Corollary~\ref{cor:causal} includes the bound $M$.
@@ -714,8 +714,9 @@ We apply the method to the local effects of the shale boom, using the design of 
 Counties in the top quarter of their play are treated, and the other counties of the same play form the comparison
 group. A county is first treated in the year fracking began in its play, so a cohort is a play, or a group of plays,
 that opened in the same year. We take the county ranking and the start dates from their replication package. For
-population this gives $112$ treated counties in eight cohorts, first treated between 2001 and 2012, and $406$
-comparison counties. Some comparison counties were also drilled, so the estimates compare the most productive counties
+population this gives $112$ treated counties in eight cohorts, first treated between 2001 and 2012, and $399$
+comparison counties. We require at least four treated counties in a cohort, which leaves out the Woodford-Arkoma play of
+2006 with two. Some comparison counties were also drilled, so the estimates compare the most productive counties
 with the rest of their play, and we treat the comparison counties as never-treated.
 
 The main outcome is the log of county population \citep{bea2025}, and the second is the log of the county house-price
@@ -788,7 +789,7 @@ pre-trend is the pre-treatment coefficient that is largest in absolute value. Ke
 \toprule
 Cohort & Plays & Counties & Pre-trend & Effect & Kept \\
 \midrule
-2001 & Barnett & $5$ & $-6.9$ $(3.5)$ & $4.0$ $(2.6)$ & No \\
+2001 & Barnett & $5$ & $-6.9$ $(3.5)$ & $4.0$ $(2.7)$ & No \\
 2003 & Granite Wash & $4$ & $2.5$ $(1.4)$ & $1.8$ $(1.2)$ & Yes \\
 2005 & Fayetteville, Permian & $12$ & $3.4$ $(2.6)$ & $2.4$ $(2.5)$ & No \\
 2007 & Bakken, Woodford-Ardmore & $12$ & $-0.6$ $(1.6)$ & $3.2$ $(1.3)$ & Yes \\
@@ -829,9 +830,9 @@ estimate as long as the violation in the kept cohorts stays below $0.33$ log poi
 violation stays below $0.11$ log points. These are small violations. The largest estimated pre-treatment coefficients of the
 kept cohorts range from $0.4$ to $2.5$ log points. At the benchmark $M=c=3$ the interval is $[-2.89,+4.37]$ and contains both.
 
-How much the adjustment for selection matters depends on the threshold. At $c=3$ the usual interval is $[+0.12,+1.36]$,
-almost the same as ours. At $c=2$ the usual interval is $[+0.04,+1.32]$ and excludes zero, while the adjusted interval is
-$[-0.37,+1.34]$ and does not. At $c=4$ the usual interval ends at $1.78$ and the adjusted one at $2.60$. A researcher
+How much the adjustment for selection matters depends on the threshold. At $c=3$ the conventional interval is $[+0.12,+1.36]$,
+almost the same as ours. At $c=2$ the conventional interval is $[+0.04,+1.32]$ and excludes zero, while the adjusted interval is
+$[-0.37,+1.34]$ and does not. At $c=4$ the conventional interval ends at $1.78$ and the adjusted one at $2.60$. A researcher
 who ignored the selection would be too confident at both of these thresholds. The simulations in
 Section~\ref{sec:calib} show how much coverage can be lost.
 
@@ -875,8 +876,7 @@ The last two rows change the comparison group and the data. The LATT is then $0.
 pooled estimate, although the difference is less than two standard errors in both rows. With comparisons
 within play and state the interval just includes zero. When we leave out each cohort in
 turn, the pooled estimate ranges from $1.1$ to $2.5$ log points and the LATT from $0.3$ to $1.3$, and the LATT is
-always the smaller of the two. We do not cluster by play, because there are only 16
-plays.\footnote{We chose this design after examining more than 30 other staggered designs built from public data, most of
+always the smaller of the two. We do not cluster by play, because there are only 15 plays.\footnote{We chose this design after examining more than 30 other staggered designs built from public data, most of
 which failed basic checks. The list and the results are in the replication files. We also examined employment, wages and
 income per head in this design. For employment and wages the LATT at $c=3$ is close to the pooled estimate, and income per
 head fails the pooled pre-trend test. When we do cluster by play, the pooled pre-trend for population is rejected.}
