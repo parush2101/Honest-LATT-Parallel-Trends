@@ -354,10 +354,11 @@ violation counts in proportion to how often its cohort is kept and how much weig
 is the remainder $R$. The noise that decides which cohorts are kept is correlated with the noise in their estimated
 effects, so the kept estimates are not centered on their population values.
 
-More data solve only part of this. As the estimates become precise, the remainder vanishes and cohorts with a true
+The two sources behave differently as the sample grows. As the estimates become precise, the remainder vanishes and cohorts with a true
 pre-trend above the threshold are no longer kept. A cohort with a pre-trend below the threshold is still kept, and if
-it violates parallel trends after treatment, its violation remains in the estimate however large the sample. The
-interval in the next section has to account for both sources.
+it violates parallel trends after treatment, its violation remains in the estimate however large the sample. The interval in the next section deals with both. It
+adjusts for the selection of cohorts, and it allows for remaining violations up to a bound $M$ chosen by the
+researcher.
 
 \section{Inference after selection}\label{sec:honest}
 
