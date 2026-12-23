@@ -152,25 +152,25 @@ pre-trend is not enough, and ends with how the cohorts are chosen and what can g
 
 \subsection{Setup}\label{sec:setup}
 
-There are periods $t=1,\dots,T$. Unit $i$ is first treated in period $G_i$ and stays treated afterwards. Units with the
+We observe units $i=1,\dots,N$ over periods $t=1,\dots,T$. Unit $i$ is first treated in period $G_i$ and stays treated afterwards. Units with the
 same first treatment date form a cohort, and units that are never treated have $G_i=\infty$. Let $Y_{it}(g)$ be the
 outcome of unit $i$ in period $t$ if it is first treated in period $g$, and let $Y_{it}(\infty)$ be its outcome
-without treatment. Following \citet{callaway2021}, the basic effects are the average effects for each cohort in each
-period,
+without treatment. Following \citet{callaway2021}, the building blocks are the average treatment effects for each
+cohort in each period,
 \begin{equation}
 \mathrm{ATT}(g,t) = \mathbb{E}\!\left[\,Y_{it}(g)-Y_{it}(\infty)\mid G_i=g\,\right].
 \end{equation}
-It is easier to count time from the date of treatment. Let $e=t-g$ be event time, which is negative before treatment,
+We measure time relative to treatment. Let $e=t-g$ be event time, which is negative before treatment,
 and let $\tau_g(e)=\mathrm{ATT}(g,g+e)$.
 
 We estimate an event study for each cohort. The coefficient $\hat\beta_g(e)$ compares cohort $g$ with the never-treated
 units. It is the change in the cohort's average outcome from a fixed period before treatment to event time $e$, minus
-the change for the never-treated units over the same periods. These are the estimates of \citet{callaway2021} with a
-fixed base period, or those of \citet{sun2021}.
+the change for the never-treated units over the same periods. This is the estimator of \citet{callaway2021} with a
+fixed base period. In a balanced panel without covariates, it gives the same estimates as \citet{sun2021}.
 
 We use only never-treated units as the comparison group, so that each cohort is judged on its own trend and dropping one
-cohort leaves the estimates for the others unchanged. This would fail if cohorts not yet treated also served as
-comparisons. A later cohort with its own trend could then create a pre-trend in an earlier cohort that has none, and
+cohort leaves the estimates for the others unchanged. Neither property would hold if not-yet-treated cohorts also served
+as comparisons. A later cohort with its own trend could then create a pre-trend in an earlier cohort that has none, and
 dropping the later cohort would change the earlier cohort's estimates.
 
 Each coefficient measures the effect of treatment plus any difference in trends. Following \citet{rambachan2023}, we
@@ -185,15 +185,15 @@ others. Before treatment there is no effect, so the pre-trend $\beta_g(e)$ at $e
 directly. After treatment only the sum of the effect and the gap is observed. This is why parallel trends cannot be
 tested where it matters.
 
-The never-treated units are the reference for every cohort, so the approach needs some treated cohorts to share their
-trend. Suppose that without treatment the outcomes of cohort $g$ grow by $\gamma_g$ per period and those of the
-never-treated units by $\gamma_\infty$. With the period before treatment as the base, the gap is
+The never-treated units are the reference for every cohort, so the approach works only if some treated cohorts
+share the trend of the never-treated units. Suppose that without treatment the outcomes of cohort $g$ grow by $\gamma_g$ per period and those of the
+never-treated units by $\gamma_\infty$. With the last period before treatment as the base, the gap is
 \begin{equation}
 \delta_g(e)=(\gamma_g-\gamma_\infty)(e+1).
 \label{eq:linear}
 \end{equation}
-A cohort has a flat pre-trend exactly when $\gamma_g=\gamma_\infty$. If the never-treated units are on a path of their
-own, every cohort has a pre-trend and none is credible.
+A cohort has a flat pre-trend exactly when $\gamma_g=\gamma_\infty$. If the never-treated units follow a trend that no
+cohort shares, every cohort has a pre-trend and none is credible.
 
 We collect the coefficients of all cohorts in the vector $\hat\beta$, with population value $\beta$. The subscripts
 $\mathrm{pre}$ and $\mathrm{post}$ denote the coefficients before and after treatment.
