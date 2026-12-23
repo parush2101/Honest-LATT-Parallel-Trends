@@ -164,8 +164,9 @@ We measure time relative to treatment. Let $e=t-g$ be event time, which is negat
 and let $\tau_g(e)=\mathrm{ATT}(g,g+e)$.
 
 We estimate an event study for each cohort. The coefficient $\hat\beta_g(e)$ compares cohort $g$ with the never-treated
-units. It is the change in the cohort's average outcome from a fixed period before treatment to event time $e$, minus
-the change for the never-treated units over the same periods. This is the estimator of \citet{callaway2021} with a
+units. We first take the change in the cohort's average outcome between a fixed
+period before treatment and event time $e$. We then subtract the change for the never-treated units over the same
+periods. This is the estimator of \citet{callaway2021} with a
 fixed base period. In a balanced panel without covariates, it gives the same estimates as \citet{sun2021}.
 
 We use only never-treated units as the comparison group, so that each cohort is judged on its own trend and dropping one
