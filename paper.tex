@@ -403,9 +403,12 @@ estimated pre-trend, but it too is valid only if $M$ is at least as large as the
 \subsection{Cohorts chosen by the data}\label{sec:seladj}
 
 Now suppose that the data choose the cohorts. The interval above is then too optimistic. A cohort with a true pre-trend
-near the threshold is kept in some samples and dropped in others, depending on the noise. If the noise before treatment
-is correlated with the noise after it, the samples in which the cohort is kept are also samples in which its estimated
-effect is off in a particular direction. The usual interval ignores this.
+near the threshold is kept in some samples and dropped in others, depending on the noise. Figure~\ref{fig:trunc}(a)
+shows an example. The true pre-trend is positive and above the threshold, so the cohort is kept only in samples where
+noise makes its pre-trend look smaller than it is. All coefficients of a cohort are measured from the same base period,
+so the noise before and after treatment tends to move together. In the samples where the cohort is kept, its estimated
+effect is therefore too low on average. The usual interval ignores this. In the example it covers the true effect in
+$86\%$ of these samples and not in $95\%$.
 
 \begin{assumption}[Conditions for inference after selection]\label{ass:carve}
 In addition to Assumption~\ref{ass:main}, (i) $\hat\beta\sim\mathcal N(\beta,\Sigma)$ with $\Sigma$ known, and (ii) the
@@ -416,6 +419,21 @@ The solution is to take the selection as given and ask how $\hat\theta_S$ behave
 selected set \citep{fithian2014, lee2016}. In these samples some values of $\hat\theta_S$ cannot occur, because they
 would have led to a different set. The estimator then follows a normal distribution with those values cut out, which is
 called a truncated normal. The interval is computed from this distribution in place of the usual one.
+Figure~\ref{fig:trunc}(b) shows how the possible values are found. We hold fixed the part of the estimated pre-trend that
+is unrelated to the estimated effect and let the estimated effect vary. This moves the observed point along the line. The
+values of the estimated effect at which the line lies between $-c$ and $c$ are the ones that could have occurred.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{selection_truncation.pdf}
+\caption{Selection of a cohort by its estimated pre-trend. Each point is one simulated sample for a cohort with one
+coefficient before treatment and one after it. The true pre-trend is $2$, the true effect is $0$, there is no violation
+after treatment, both standard errors are $1$, and the correlation between the two estimates is $0.8$. The cohort is
+kept when its estimated pre-trend lies between $-c$ and $c$ with $c=1$, which happens in $16\%$ of samples. (a) The
+average estimated effect is $-1.21$ when the cohort is kept. (b) For the observed sample, the cohort is kept only if the
+estimated effect lies between $-3.75$ and $-1.25$.}
+\label{fig:trunc}
+\end{figure}
 
 This step alone gives a valid interval, but the interval can be extremely long when the estimate falls near the edge of
 the values that can occur \citep{kivaranovicleeb2021}. We therefore use the hybrid form of \citet{andrews2024} and
