@@ -169,11 +169,6 @@ period before treatment and event time $e$. We then subtract the change for the 
 periods. This is the estimator of \citet{callaway2021} with a
 fixed base period. In a balanced panel without covariates, it gives the same estimates as \citet{sun2021}.
 
-We use only never-treated units as the comparison group, so that each cohort is judged on its own trend and dropping one
-cohort leaves the estimates for the others unchanged. Neither property would hold if not-yet-treated cohorts also served
-as comparisons. A later cohort with its own trend could then create a pre-trend in an earlier cohort that has none, and
-dropping the later cohort would change the earlier cohort's estimates.
-
 Each coefficient measures the effect of treatment plus any difference in trends. Following \citet{rambachan2023}, we
 write its population value as
 \begin{equation}
@@ -181,10 +176,15 @@ write its population value as
 \label{eq:decomp}
 \end{equation}
 where $\delta_g(e)$ is the gap that would have opened between cohort $g$ and the never-treated units without treatment.
-Parallel trends holds for cohort $g$ when $\delta_g(e)=0$ at every $e\ge0$. It may hold for some cohorts and fail for
-others. Before treatment there is no effect, so the pre-trend $\beta_g(e)$ at $e<0$ shows the gap $\delta_g(e)$
+Parallel trends holds for cohort $g$ when $\delta_g(e)=0$ at every $e\ge0$. Before treatment there is no effect, so the pre-trend $\beta_g(e)$ at $e<0$ shows the gap $\delta_g(e)$
 directly. After treatment only the sum of the effect and the gap is observed. This is why parallel trends cannot be
-tested where it matters.
+tested where it matters. Parallel trends is also a condition on each cohort separately, so it may hold for some
+cohorts and fail for others.
+
+We use only never-treated units as the comparison group, so that each cohort is judged on its own trend and dropping one
+cohort leaves the estimates for the others unchanged. Neither property would hold if not-yet-treated cohorts also served
+as comparisons. A later cohort with its own trend could then create a pre-trend in an earlier cohort that has none, and
+dropping the later cohort would change the earlier cohort's estimates.
 
 The never-treated units are the reference for every cohort, so the approach works only if some treated cohorts
 share the trend of the never-treated units. Suppose that without treatment the outcomes of cohort $g$ grow by $\gamma_g$ per period and those of the
