@@ -391,14 +391,12 @@ $M^\ast$, the smallest violation at which the conclusion of interest no longer h
 outcome, so it can be compared directly with the pre-trends of the kept cohorts and with the size of the effect.
 
 We set $M$ in the units of the outcome and do not scale it to the estimated pre-trend. The relative-magnitudes bound of
-\citet{rambachan2023}, which follows \citet{manski2018}, does scale it. It limits the violation after treatment to a
-multiple $\bar M$ of the largest one seen before treatment. If the estimated pre-trend is small but the true violation
-is not, this limit excludes the truth, and the confidence set is too narrow once the estimates are precise. The concern
-is greater here, because cohorts are kept only when their estimated pre-trends are small. A bound scaled to those
-estimates would be tight by construction. The threshold takes the place of the estimated pre-trend. Every kept cohort has
-estimated pre-treatment coefficients of at most $c$, so writing $M=\bar Mc$ allows violations up to $\bar M$ times the
-largest pre-trend that the rule accepts. The value $M=c$ is a natural benchmark. Our bound does not shrink with the
-estimated pre-trend, but it too is valid only if $M$ is at least as large as the true violation.
+\citet{rambachan2023}, which follows \citet{manski2018}, limits the violation after treatment to a multiple $\bar M$ of
+the largest one seen before treatment. That would be misleading here. Cohorts are kept only when their estimated
+pre-trends are small, so a bound scaled to those estimates would be tight by construction. We use the threshold in place
+of the estimated pre-trend. Writing $M=\bar Mc$ allows violations up to $\bar M$ times the largest pre-trend that the
+rule accepts, and $M=c$ is a natural benchmark. The bound is still an assumption, and the interval is valid only if $M$
+is at least as large as the true violation.
 
 \subsection{Cohorts chosen by the data}\label{sec:seladj}
 
