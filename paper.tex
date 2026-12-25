@@ -673,6 +673,9 @@ still cancel and the conventional interval for the ATT covers $95\%$ of the time
 then covers between $90.9\%$ and $95.4\%$, because noise lets some trending cohorts through the screen. A flat pooled
 pre-trend cannot tell the researcher which of these cases holds.
 
+Another option is to keep the ATT as the target and bound the violation of each cohort separately, as \citet{liu2026}
+proposes. Appendix~\ref{app:liu} compares the resulting intervals with ours in these designs and in the application.
+
 \subsection{Coverage after selection}\label{sec:calib}
 
 The last simulations isolate the effect of selection. Every cohort satisfies parallel trends after treatment and has an
@@ -1124,5 +1127,65 @@ $\alpha$. The probability under $P_n$ converges to this limit, which contradicts
 
 The second claim follows as in the proof of Corollary~\ref{cor:causal}.
 \end{proof}
+
+\section{Comparison with bounds on each cohort}\label{app:liu}
+
+The method of \citet{liu2026} also works cohort by cohort. It keeps every cohort and bounds the violation of each one using its own pre-trend, so its target is the ATT. We drop the cohorts with large pre-trends, so our target is the LATT. This appendix
+shows what the narrower target buys. The two targets are different in general, but in the designs of
+Section~\ref{sec:cancel} every cohort has the same effect, so both equal one.
+
+The paper proposes two bounds. Under relative magnitudes, the violation of a cohort changes in each period after treatment by at
+most $\bar M$ times its own largest change before treatment. Under smoothness, the slope of a cohort's last pre-treatment
+period continues after treatment, but may change by up to $M_s$ per period. We use $\bar M=1$ and $M_s=0.10$. The second
+value is the smallest that is correct in both designs, just as $M=0.10$ is for our interval. We also report our interval
+at the benchmark $M=c=0.25$, which does not use the true violation.
+
+\begin{table}[H]
+\centering
+\caption{Bounds on each cohort and the interval for the LATT, in designs A and B of Table~\ref{tab:cancel}. Coverage is in
+percent and length is the median. Results use $50{,}000$ draws.}
+\label{tab:liu}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccccccc}
+\toprule
+& \multicolumn{6}{c}{All cohorts (ATT), \citet{liu2026}} & \multicolumn{6}{c}{Credible cohorts (LATT)} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+& \multicolumn{3}{c}{Relative, $\bar M=1$} & \multicolumn{3}{c}{Smoothness, $M_s=0.10$} & \multicolumn{3}{c}{$M=0.10$} &
+\multicolumn{3}{c}{$M=c=0.25$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Noise & A & B & Length & A & B & Length & A & B & Length & A & B & Length \\
+\midrule
+$0.03$ & $100$ & $100$ & $0.466$ & $100$ & $100$ & $1.080$ & $100$ & $97.8$ & $0.235$ & $100$ & $100$ & $0.535$ \\
+$0.05$ & $100$ & $100$ & $0.610$ & $100$ & $100$ & $1.134$ & $100$ & $97.7$ & $0.259$ & $100$ & $100$ & $0.559$ \\
+$0.10$ & $100$ & $100$ & $0.971$ & $100$ & $100$ & $1.268$ & $100$ & $97.0$ & $0.317$ & $100$ & $100$ & $0.617$ \\
+$0.15$ & $100$ & $100$ & $1.334$ & $100$ & $100$ & $1.401$ & $99.6$ & $97.0$ & $0.435$ & $100$ & $99.9$ & $0.735$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:liu} shows two things. Working cohort by cohort solves the coverage problem of the pooled bounds. The
+relative-magnitudes set in Table~\ref{tab:cancel} covers as little as $0.5\%$ of the time, while the bounds on each cohort
+cover in every row. The price is length. Every cohort stays in the average, so the bound has to allow for the
+cohorts with clear trends and for the noise in every cohort's pre-trend. Our interval at $M=0.10$ is about half as
+long as the shorter of the two in the first row, and less than half as long in the others. At $M=c$ it is shorter in every row but the first, where relative magnitudes gives
+a shorter interval.
+
+The ranking depends on the bounds. With $\bar M=0.5$ the relative-magnitudes interval has median length between $0.245$ and
+$0.728$, close to ours at $M=0.10$ in the first row, where it covers $87.7\%$ of the time in design B. With $M_s=0$ the
+smoothness interval is much shorter, but it covers as little as $0.4\%$.
+
+In the application the cohort-level bounds give wide intervals for the ATT. For population, relative magnitudes gives $[-2.57,+5.97]$ log points
+at $\bar M=1$, and the interval includes zero once $\bar M$ reaches about $0.26$. Smoothness gives $[+0.44,+4.90]$ at $M_s=0$ and
+$[-0.22,+5.56]$ at $M_s=0.1$. Our intervals for the LATT are $[+0.11,+1.37]$ at $M=0$ and $[-2.89,+4.37]$ at $M=c=3$. The
+bounds are in different units, so these rows cannot be matched one to one. They show the trade. Keeping all $112$ treated
+counties leaves an interval that says little about the size of the effect unless the allowed violations are small. With
+$81$ counties the interval is shorter, but it speaks only for those cohorts, and it also becomes wide when large
+violations are allowed.
+
+\textit{Computation.} The smoothness interval has the form of \eqref{eq:flci-hw}, applied to the estimate that subtracts
+each cohort's continued slope. In six simulated samples it matched the package of \citet{liu2026} to within $0.005$. For this bound the application uses the package itself. The exact relative-magnitudes interval is a union over $8^{12}$ cases in the simulations and $8^{8}$ in the application, which is not feasible to compute. We replace the largest
+pre-treatment change of each cohort by its estimate and add $1.96$ standard errors on each side. This makes the interval too short. With two cohorts, where the package can be run, the exact interval was $30$ to $57\%$ longer than this approximation in six
+simulated samples.
 
 \end{document}
