@@ -104,6 +104,7 @@ estimate as chosen in advance. Our contribution is to use the two together for a
 single interval accounts for both problems. The interval remains valid in large samples when the covariance matrix of the estimates is itself
 estimated, even if some cohorts lie close to the threshold for being kept. The data cannot reveal the size
 of the bound, so we report how large a violation would have to be before the conclusion changes.
+We are developing packages in R and Stata that implement the method.
 
 Dropping cohorts removes the bias they bring, but it also discards data. For cohorts chosen in advance, we derive
 how large the violations in the dropped cohorts must be before the interval for the credible cohorts is shorter than
@@ -750,7 +751,10 @@ that opened in the same year. We take the county ranking and the start dates fro
 population this gives $112$ treated counties in eight cohorts, first treated between 2001 and 2012, and $399$
 comparison counties. We require at least four treated counties in a cohort, which leaves out the Woodford-Arkoma play of
 2006 with two. Some comparison counties were also drilled, so the estimates compare the most productive counties
-with the rest of their play, and we treat the comparison counties as never-treated.
+with the rest of their play, and we treat the comparison counties as never-treated. Spillovers within a play are also
+possible. If workers move from the comparison counties to the most productive ones, the estimates overstate the gain in
+population. If the comparison counties also gain from the boom nearby, the estimates understate it. Dropping cohorts
+removes neither problem.
 
 The main outcome is the log of county population \citep{bea2025}, and the second is the log of the county house-price
 index of \citet{bogin2019}. We report effects in log points, which are close to percent. Each cohort is compared
@@ -839,6 +843,34 @@ standard errors from zero and that of the Barnett cohort about two. The largest 
 with a standard error of $2.6$, so noise may explain why it is dropped. The estimate of the LATT is $+0.74$ log points
 (standard error $0.32$), less than half the pooled estimate. The difference of $0.96$ log points has a standard error of
 $0.34$. Keeping the 2005 cohort would raise the LATT to $0.95$.
+
+\begin{table}[H]
+\centering
+\caption{Treated counties in the kept and dropped cohorts before the boom. Entries other than counts are medians across
+counties. They refer to 2000, before any cohort is treated, and growth is from 1995 to 2000. One dropped county did not exist in 2000 and is left out of the
+medians. Population and income are from \citet{bea2025}, and the last three rows are from the replication data of
+\citet{bartik2019}.}
+\label{tab:who}
+\small
+\begin{tabular}{lcc}
+\toprule
+& Kept & Dropped \\
+\midrule
+Treated counties & $81$ & $31$ \\
+Population (thousands) & $19.7$ & $29.0$ \\
+Population growth (log points) & $-0.4$ & $6.5$ \\
+Income per head (thousand dollars) & $22.8$ & $24.5$ \\
+Urban population (\%) & $27$ & $73$ \\
+College graduates (\%) & $14$ & $15$ \\
+Employment in agriculture and mining (\%) & $7$ & $11$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:who} shows what is given up. The kept counties are smaller and more rural, and their population was not
+growing before the boom. The dropped counties are more urban and include Denver and its
+suburbs. In the Barnett and Niobrara cohorts most of them were already growing fast. The LATT therefore describes the effect of fracking in mostly rural places with a stable population. It may not
+carry over to growing urban areas, where the design cannot separate the boom from the growth that was already under way.
 
 The dropped cohorts explain the gap. If the growth seen before treatment in the Barnett and Niobrara counties had
 simply continued, it would predict gains of $5.3$ and $6.8$ log points over the post-treatment years. The estimated
