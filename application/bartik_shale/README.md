@@ -14,6 +14,9 @@
 > | Pooled pre-trend, Wald p (randomization p) | .047 (.058) | .030 (.054) |
 > | Spread of cohort pre-trends, randomization p | .0008 | .070 |
 >
+> The interval for ATT minus LATT adjusts for the selection (`bk_gap.py`, `gap_intervals.json`, added 2026-12-25). At c = 3 it is
+> [-0.36, 1.53] for population and [-1.25, 1.96] for house prices. Both include zero.
+>
 > Files: `bk_paper.py` (numbers, figure), `bk_table.py` (robustness table), `bk_other.py` (other outcomes), `run_honestdid.R`.
 
 Data: Bartik, Currie, Greenstone and Knittel replication package (openICPSR 231454) for treatment, BEA CAINC4 for population.
