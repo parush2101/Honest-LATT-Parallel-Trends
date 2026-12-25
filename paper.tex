@@ -147,7 +147,8 @@ The rest of the paper is organized as follows. Section~\ref{sec:approach} sets u
 and studies its identification and estimation. Section~\ref{sec:honest} develops inference when the data choose
 the cohorts. Section~\ref{sec:dominance} shows when dropping cohorts shortens the interval. Section~\ref{sec:sim} reports
 simulations, Section~\ref{sec:app} presents the shale application, and Section~\ref{sec:conc} concludes.
-Proofs are in the appendix.
+The appendix contains the proofs and a comparison with bounds on
+each cohort.
 
 \section{The local ATT}\label{sec:approach}
 
@@ -667,7 +668,8 @@ longer than the interval for the LATT. The interval for the LATT covers in every
 
 Two qualifications apply. The first is that the interval for the LATT depends on $M$. In design B with $M=0$, its
 coverage is zero in the first two rows, $12.5\%$ in the third, and $59.1\%$ in the last. With $M=0.25$ it covers in
-every row, but at a noise level of $0.10$ its median length is $0.617$, longer than the relative-magnitudes set.
+every row, but it is then longer than the relative-magnitudes set in every row as well. At a noise level of $0.10$ its
+median length is $0.617$.
 
 The second is that the pooled study is not always wrong. If every trend continues after treatment, the violations
 still cancel and the conventional interval for the ATT covers $95\%$ of the time. The interval for the LATT with $M=0$
@@ -759,7 +761,8 @@ removes neither problem.
 The main outcome is the log of county population \citep{bea2025}, and the second is the log of the county house-price
 index of \citet{bogin2019}. We report effects in log points, which are close to percent. Each cohort is compared
 only with counties in its own plays. We estimate the effect of each cohort at each event time relative to the year
-before treatment, using four years before treatment and five years from the start of treatment. The effect of a
+before treatment, using the four years before that one and the five years from
+the start of treatment. The effect of a
 cohort is the average over the five post-treatment years. The comparison group differs across plays, while
 Section~\ref{sec:setup} uses one group for every cohort. The results still apply, because each cohort is compared with a
 fixed group of never-treated counties and none of these counties leaves the sample when a cohort is dropped. Standard errors are clustered by county and
@@ -776,7 +779,7 @@ $-0.9$, $-0.5$, $-0.1$ and $+0.3$ log points. After treatment the pooled path ri
 is $+1.7$ log points (standard error $0.40$).
 
 Formal tests give at most a weak warning. A joint Wald test of the four pre-treatment coefficients has $p=0.047$. Since
-some cohorts have as few as four treated counties, we also use a randomization check that does not rely on large samples.
+the smallest cohorts have only four or five treated counties, we also use a randomization check that does not rely on large samples.
 It reshuffles treated status among the counties of each play $5{,}000$ times, keeping the number of treated counties
 fixed, and recomputes the statistic each time. The Wald test then has $p=0.058$, and the largest $t$ statistic among the
 four coefficients has $p=0.28$.
@@ -848,7 +851,7 @@ $0.34$. Keeping the 2005 cohort would raise the LATT to $0.95$.
 \centering
 \caption{Treated counties in the kept and dropped cohorts before the boom. Entries other than counts are medians across
 counties. They refer to 2000, before any cohort is treated, and growth is from 1995 to 2000. One dropped county did not exist in 2000 and is left out of the
-medians. Population and income are from \citet{bea2025}, and the last three rows are from the replication data of
+medians. Population and income are from the \citet{bea2025}, and the last three rows are from the replication data of
 \citet{bartik2019}.}
 \label{tab:who}
 \small
@@ -949,7 +952,7 @@ $1.21$ without it.
 The last two rows change the comparison group and the data. The LATT is then $0.65$ and $1.0$, and it stays below the
 pooled estimate, although the gap is less than two standard errors in both rows. The adjusted interval for the gap includes zero in every
 row of the table. With comparisons
-within play and state the interval just includes zero. When we leave out each cohort in
+within play and state the interval for the LATT just includes zero. When we leave out each cohort in
 turn, the pooled estimate ranges from $1.1$ to $2.5$ log points and the LATT from $0.3$ to $1.3$, and the LATT is
 always the smaller of the two. We do not cluster by play, because there are only 15 plays.\footnote{We chose this design after examining more than 30 other staggered designs built from public data, most of
 which failed basic checks. The list and the results are in the replication files. We also examined employment, wages and
@@ -1111,7 +1114,7 @@ $\pi_M(P)$ subtracted from the probability, where $\pi_M(P)$ is the value of $\p
 \end{proposition}
 
 The proposition places no condition on the distance between the pre-trends and the threshold. \citet{mccloskey2024} proves
-a similar result for other selection rules. His conditions do not cover ours, because the threshold measured in standard
+a similar result for other selection rules. The conditions there do not cover our rule, because the threshold measured in standard
 errors grows with the sample and because the event that a cohort is dropped is not a single set of linear inequalities.
 
 \begin{proof}
