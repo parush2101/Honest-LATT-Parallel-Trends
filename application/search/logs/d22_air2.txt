@@ -1,9 +1,0 @@
-
-## route becomes monopoly, log fare
-clusters 87 treated 35 cohorts 3 | ATT +0.18 (3.50) t=0.1 | pooled pre [3.62, -2.08, -0.94, -0.71] flat p=0.861 | cohorts differ p=0.449 | effects differ p=0.882
-  2002 n=  13 pre +10.0(13.5) +4.6(7.2) +4.2(7.2) +6.1(5.8) | effect -0.4 (7.0)
-  2005 n=  12 pre +1.7(12.8) -5.0(4.7) -2.5(3.1) -5.6(2.3) | effect +2.1 (4.2)
-  2015 n=  10 pre -2.3(6.5) -7.3(5.8) -5.7(6.2) -3.6(5.9) | effect -1.4 (5.6)
-  c=3: keeps 0/3
-  c=5: keeps 0/3
-  c=7: keeps [2005] n=12 LATT +2.12 (4.20) t=0.5 | ATT-LATT -1.94 (3.96) t=-0.5

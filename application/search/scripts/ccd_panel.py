@@ -1,4 +1,0 @@
-from common import *
-d=pd.read_csv(R6+'edu/ccd.csv.gz',dtype={'ncessch':str,'leaid':str,'lowest_grade_offered':str,'highest_grade_offered':str},low_memory=False); print(d.shape,d.columns.tolist())
-for c in ('enrollment','teachers_fte','free_or_reduced_price_lunch','charter','magnet','title_i_schoolwide','latitude','longitude','county_code','school_level','school_type','urban_centric_locale'): d[c]=pd.to_numeric(d[c],errors='coerce').astype('float32')
-d.to_pickle(R6+'edu/ccd.pkl'); print(d.groupby('year').agg(n=('ncessch','size'),lat=('latitude',lambda x:(x.abs()>1).sum()),enr=('enrollment',lambda x:(x>0).sum()),ch=('charter',lambda x:(x==1).sum()),sw=('title_i_schoolwide',lambda x:(x==1).sum()),mag=('magnet',lambda x:(x==1).sum()),frl=('free_or_reduced_price_lunch',lambda x:(x>=0).sum()),co=('county_code',lambda x:(x>0).sum()),tf=('teachers_fte',lambda x:(x>0).sum())).T.to_string())

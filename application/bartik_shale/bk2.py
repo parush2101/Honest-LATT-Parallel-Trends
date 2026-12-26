@@ -1,5 +1,5 @@
 from bea import *
-from d19_leads import show
+from show import show
 from pr import pr
 from quick import placebo,es_cell,hybrid
 p=R6+'icpsr_231454/data/Data/Output/Final/Stata/county_clean_long.dta'; c=['year','fips','shale_play1','playyear1','x4valSMq4_rystad1','emp_tot','pop_tot','playCount']
