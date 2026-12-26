@@ -99,16 +99,14 @@ selective inference, which adjusts the interval for the choice of cohorts \citep
 form that keeps the interval from becoming very long \citep{andrews2024, mccloskey2024}. For the second we widen the
 interval to allow for violations up to a bound, in the spirit of \citet{rambachan2023}.
 
-\citet{roth2018} uses
-selective inference for event-study estimates after a pre-trend test, and \citet{sarfati2025} use it for estimates that
-are reported only because of what the data showed. These methods adjust for the
-choice but do not allow for violations after treatment, while sensitivity analysis allows for violations but takes the
-estimate as chosen in advance. Our contribution is to use the two together for a target that the data choose, so that a
-single interval accounts for both problems. Unless the kept cohorts are a set that the data would rarely select, the
-interval also covers their effect whatever happens after treatment in the cohorts we drop. The interval remains valid in large samples when the covariance matrix of the estimates is itself
-estimated, even if some cohorts lie close to the threshold for being kept. The data cannot reveal the size
-of the bound, so we report how large a violation would have to be before the conclusion changes.
-We are developing packages in R and Stata that implement the method.
+Our main point is that credibility should shape what is estimated, and not only how uncertain we are about it. When
+parallel trends is more believable for some cohorts than for others, a wider interval around the average for all cohorts
+does not address the source of the problem. We let credibility determine the target, and the inference follows from that
+choice. Because the data choose the cohorts and a flat pre-trend proves nothing about later periods, a single interval has
+to account for both. Unless the kept cohorts are a set that the data would rarely select, ours covers their effect
+whatever happens after treatment in the cohorts we drop. The data cannot reveal how large the remaining violations are, so
+we report how large they would have to be before the conclusion changes. We are developing packages in R and Stata that
+implement the method.
 
 Dropping cohorts removes the bias they bring, but it also discards data. For cohorts chosen in advance, we derive
 how large the violations in the dropped cohorts must be before the interval for the credible cohorts is shorter than
@@ -138,6 +136,10 @@ cohort, so that a restriction is imposed on a cohort's own trend and not on a mi
 \citet{mikhaeil2026} provide intervals for the ATT that remain valid after a design has passed a pre-trend
 test. All of these methods take the set of treated cohorts as given, while we
 narrow it to the cohorts that are credible.
+Other methods adjust for choices made with the data. \citet{roth2018} uses selective inference for event-study estimates
+after a pre-trend test, and \citet{sarfati2025} use it for estimates that are reported only because of what the data
+showed. These two methods adjust the inference for the choice, while we also let the choice define the effect being
+estimated and allow for violations after treatment.
 
 Our work is also related to papers that choose what to compare in order to make a design more credible.
 Synthetic control methods select and weight comparison units to match the treated unit before treatment
