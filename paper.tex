@@ -80,9 +80,7 @@ average for a subpopulation, like the local average treatment effect of \citet{i
 usually chosen by the data. The change gives up scope to gain
 credibility. The LATT is identified if parallel trends holds for the cohorts we keep, whatever happens in the
 cohorts we drop. The price is that it answers a narrower question, so the cohorts it describes must be
-reported along with the estimate. The same trade is familiar from designs with limited overlap, where
-\citet{crump2009} and \citet{li2018} move the target to the units for which the effect can be
-estimated well. Once the
+reported along with the estimate. Once the
 cohorts are chosen, estimation is simple. The LATT is a weighted average of standard group-time effects
 \citep{callaway2021} over the cohorts that remain.\footnote{Several
 estimators avoid the weighting problems of two-way fixed effects regressions \citep{goodmanbacon2021}. They include
@@ -146,7 +144,8 @@ Synthetic control methods select and weight comparison units to match the treate
 \citep{abadie2010}, and \citet{callaway2025beyond} select comparison groups with similar pre-treatment outcomes
 so that the ATT is recovered under several identification strategies. These methods choose among comparison
 units and keep the treated group fixed. We choose among treated cohorts, which changes the effect being
-estimated and calls for inference that accounts for the choice. \citet{roth2023trending} survey the wider
+estimated and calls for inference that accounts for the choice. A similar change of target is familiar from designs with
+limited overlap, where \citet{crump2009} and \citet{li2018} move to the units for which the effect can be estimated well. \citet{roth2023trending} survey the wider
 literature on difference-in-differences, and \citet{dechaisemartin2024pretest} study when inference after a
 pre-trend test remains reliable.
 
