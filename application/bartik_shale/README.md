@@ -17,6 +17,10 @@
 > The interval for ATT minus LATT adjusts for the selection (`bk_gap.py`, `gap_intervals.json`, added 2026-12-25). At c = 3 it is
 > [-0.36, 1.53] for population and [-1.25, 1.96] for house prices. Both include zero.
 >
+> Cohort coefficients and their covariance matrix are in `cohort_coefficients.csv` and `cohort_covariance.csv` (rows are ordered cohort:event time).
+> `betahat.csv` and `sigma.csv` hold the pooled event study. `bk_checks.py` has the interval valid for any choice of cohorts, coverage given the
+> kept set, and the pooled trend corrections. `bk_spatial.py` has the spatial standard errors and the play-level screen.
+>
 > Files: `bk_paper.py` (numbers, figure), `bk_table.py` (robustness table), `bk_other.py` (other outcomes), `run_honestdid.R`.
 
 Data: Bartik, Currie, Greenstone and Knittel replication package (openICPSR 231454) for treatment, BEA CAINC4 for population.

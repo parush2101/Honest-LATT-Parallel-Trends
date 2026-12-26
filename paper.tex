@@ -41,8 +41,9 @@ without changing the target. We propose
 targeting a local ATT, the average effect for the cohorts with nearly flat pre-trends, and so trade scope for
 credibility. We also provide a confidence interval that remains valid when
 the data choose these cohorts and allows for bounded violations of parallel trends.
-In an application to the shale boom, the pooled estimate implies that fracking raised county population by 1.7 percent,
-while the estimate for the cohorts with nearly flat pre-trends is 0.7 percent.
+In an application to the shale boom, the pooled estimate implies that fracking raised
+population in the most productive counties by 1.7 percent, while the estimate for the cohorts with nearly flat
+pre-trends is 0.7 percent. Neither the smaller effect nor the gap between the two is precisely estimated.
 \end{abstract}
 
 \bigskip
@@ -57,8 +58,8 @@ while the estimate for the cohorts with nearly flat pre-trends is 0.7 percent.
 
 Staggered difference-in-differences designs estimate an effect for each cohort, the group of units first treated at the
 same date. These effects are then averaged, usually to estimate the average treatment effect on the treated (ATT). Each
-cohort effect is credible only if parallel trends holds for that cohort. Cohorts adopt at different times and for
-different reasons \citep{ghanem2022selection}, so parallel trends may hold for some cohorts and fail for others.
+cohort effect is credible only if parallel trends holds for that cohort. Whether it holds depends on how units select into treatment \citep{ghanem2022selection}.
+Cohorts adopt at different times and for different reasons, so it may hold for some cohorts and fail for others.
 
 The usual check can miss this. A pooled pre-trend averages over
 cohorts, so it can look flat when individual cohorts have large trends that move in opposite directions. If
@@ -74,24 +75,26 @@ conduct inference when the data decide which cohorts they are?
 
 This paper answers that question. We change the target from the average effect for all treated cohorts to the
 average effect for the credible ones, which in the leading case are the cohorts with nearly flat pre-trends.
-We call this the local ATT, or LATT, because it is local to a subpopulation in the same
-way as the local average treatment effect of \citet{imbens1994}. The change gives up scope to gain
+We call this the local ATT, or LATT, because it is an
+average for a subpopulation, like the local average treatment effect of \citet{imbens1994}. Here the subpopulation is
+usually chosen by the data. The change gives up scope to gain
 credibility. The LATT is identified if parallel trends holds for the cohorts we keep, whatever happens in the
 cohorts we drop. The price is that it answers a narrower question, so the cohorts it describes must be
 reported along with the estimate. The same trade is familiar from designs with limited overlap, where
-\citet{crump2009} and \citet{li2018} move the target to the units for which a comparison is credible. Once the
+\citet{crump2009} and \citet{li2018} move the target to the units for which the effect can be
+estimated well. Once the
 cohorts are chosen, estimation is simple. The LATT is a weighted average of standard group-time effects
 \citep{callaway2021} over the cohorts that remain.\footnote{Several
 estimators avoid the weighting problems of two-way fixed effects regressions \citep{goodmanbacon2021}. They include
 \citet{callaway2021}, \citet{sun2021}, \citet{dechaisemartin2020}, \citet{borusyak2024}, \citet{gardner2022},
-\citet{wooldridge2025}, and \citet{arora2026}. They still assume parallel trends and are biased when it fails, which
-is the problem we address.}
+\citet{wooldridge2025}, and \citet{arora2026}. In their standard form they assume
+parallel trends and are biased when it fails, which is the problem we address.}
 
 Inference is the harder part, because two problems have to be handled together. The first is that the same data
 choose the cohorts and estimate their effect. A cohort may be kept only because noise made its pre-trend look flat,
 and conventional intervals ignore this \citep{roth2022pretrends}. The second is that a flat pre-trend does not
 guarantee parallel trends after treatment. A shock may arrive with the treatment itself \citep{kahnlang2020}, and
-pre-trend tests often have little power \citep{freyaldenhoven2019, bilinski2020}. For the first problem we use
+pre-trend tests often have little power \citep{roth2022pretrends, freyaldenhoven2019}. For the first problem we use
 selective inference, which adjusts the interval for the choice of cohorts \citep{fithian2014, lee2016}, in a hybrid
 form that keeps the interval from becoming very long \citep{andrews2024, mccloskey2024}. For the second we widen the
 interval to allow for violations up to a bound, in the spirit of \citet{rambachan2023}.
@@ -101,7 +104,8 @@ selective inference for event-study estimates after a pre-trend test, and \citet
 are reported only because of what the data showed. These methods adjust for the
 choice but do not allow for violations after treatment, while sensitivity analysis allows for violations but takes the
 estimate as chosen in advance. Our contribution is to use the two together for a target that the data choose, so that a
-single interval accounts for both problems. The interval remains valid in large samples when the covariance matrix of the estimates is itself
+single interval accounts for both problems. Unless the kept cohorts are a set that the data would rarely select, the
+interval also covers their effect whatever happens after treatment in the cohorts we drop. The interval remains valid in large samples when the covariance matrix of the estimates is itself
 estimated, even if some cohorts lie close to the threshold for being kept. The data cannot reveal the size
 of the bound, so we report how large a violation would have to be before the conclusion changes.
 We are developing packages in R and Stata that implement the method.
@@ -115,13 +119,15 @@ informative about what happens after treatment.
 
 Our application to the shale boom shows the problem in practice. Following \citet{bartik2019}, we compare the
 counties with the most productive shale with the rest of their shale play. The pooled estimate implies that fracking
-raised county population by 1.7 log points, and no pooled pre-treatment coefficient exceeds one log point. Behind it,
+raised population in the most productive counties by 1.7 log points. No pooled pre-treatment coefficient exceeds one log
+point, although a joint test is borderline. Behind it,
 cohort pre-trends reach 8 log points. In two cohorts the treated counties were already growing faster than the rest of
 their plays, while in others they were growing more slowly, and these movements partly offset each other in the pooled
-average. For the five cohorts with nearly flat pre-trends, the estimated effect is 0.7 log points. If parallel trends
-holds after treatment for these cohorts, our interval excludes zero, although violations of 0.11 log points are enough to
-bring zero in. The estimate is less than half the pooled one, but the gap between them is imprecise, and its
-selection-adjusted interval includes zero at our main threshold. For house prices the two estimates are similar, so
+average. For the five cohorts with nearly flat pre-trends, the estimated effect is 0.7 log points. This is
+less than half the pooled estimate, but neither number settles the matter. If parallel trends holds after treatment for
+these cohorts, our interval excludes zero at the main threshold, but violations of 0.11 log points are enough to bring
+zero in, and so is allowing for the choice of threshold. The interval for the gap between the two estimates also
+includes zero at the main threshold. For house prices the two estimates are similar, so
 dropping cohorts does not always change the answer.
 
 Existing methods respond to doubts about parallel trends by keeping the target fixed and adjusting the
@@ -327,7 +333,8 @@ We call this rule the screen. We write $\hat S$ because the set is random. A dif
 The threshold trades scope against credibility. A large $c$ keeps more cohorts but admits larger violations, and a
 small $c$ does the reverse. We recommend reporting the estimate and its interval over a range of $c$, so that the
 reader can see how the conclusion depends on it. When a single value is wanted, it should be the largest pre-trend that
-the researcher considers negligible in the units of the outcome, in the spirit of \citet{bilinski2020}. The critical
+the researcher considers negligible in the units of the outcome, in the spirit of the equivalence
+tests of \citet{bilinski2020} and \citet{dette2024}. The critical
 value of a pre-trend test is a poor choice, because a test with low power keeps cohorts with large violations.
 
 Working cohort by cohort has a cost, because the pre-trend of a single cohort is estimated with more noise than the
@@ -401,8 +408,9 @@ We set $M$ in the units of the outcome and do not scale it to the estimated pre-
 \citet{rambachan2023}, which follows \citet{manski2018}, limits how much the violation can change from one period to the next after treatment, to a multiple $\bar M$ of the largest
 such change before treatment. That would be misleading here. Cohorts are kept only when their estimated pre-trends are
 small, so the changes in them are small as well, and a bound scaled to them would be tight by construction. We use the
-threshold in place of the estimated pre-trend. The value $M=c$ is a natural benchmark, because it allows violations as
-large as the largest pre-trend that the rule accepts. The bound is still an assumption, and the interval is valid only if $M$
+threshold in place of the estimated pre-trend. The value $M=c$ is a natural benchmark, because it allows violations as large as the largest pre-trend that the rule accepts. A linear trend that
+passes the screen stays below $c$ for as many periods after treatment as there are pre-treatment coefficients. Over a longer
+horizon it can exceed $c$, and $M$ should then be larger. The bound is still an assumption, and the interval is valid only if $M$
 is at least as large as the true violation.
 
 \subsection{Cohorts chosen by the data}\label{sec:seladj}
@@ -474,10 +482,11 @@ See Appendix~\ref{app:proofs}.
 We call $\mathcal C_{1-\alpha}(\hat S)$ the selection-adjusted interval. The theorem says that the probability of
 reporting an interval that misses is at most $\alpha$, even when some cohorts are close to the threshold. No interval is
 reported when no cohort passes the screen. If at least one cohort passes with probability $p$, the share of reported
-intervals that miss is at most $\alpha/p$, which is close to $\alpha$ when some cohort is almost always kept.
+intervals that miss is at most $\eta+(1-\eta)\gamma/p$, where $\eta=(\alpha-\gamma)/(1-\gamma)$. With $\alpha=0.05$ and
+$\gamma=\alpha/10$ this is $5.5\%$ even when $p$ is one half.
 
 The guarantee is an average over the sets that could be selected. For a set that is rarely selected, the interval may miss
-more often than $\alpha$ in the samples where that set is chosen. The interval with $\gamma=0$ has exact coverage for each
+more often than $\alpha$ in the samples where that set is chosen. Corollary~\ref{cor:kept} below shows how rare it has to be. The interval with $\gamma=0$ has exact coverage for each
 set, but it can be extremely long.
 
 The choice of $\gamma$ should not be made by looking at the data. We set $\gamma=\alpha/10$ throughout, the value
@@ -514,9 +523,28 @@ steps are needed, because adjusting for the
 selection does nothing about the remaining violation, and bounding the violation does nothing about the selection. The
 interval is conservative, since it adds the worst possible bias to an interval that already accounts for the
 selection. The corollary asks for the
-bound to hold in the cohorts that could have been selected, and not only in those that were. Cohorts with large
-pre-trends matter little here. They are almost never kept, so they add almost nothing to $\pi_M$ even if their violations
-are large. The bound matters most for cohorts with pre-trends below or near the threshold.
+bound to hold in the cohorts that could have been selected, and not only in those that were. This is because it averages
+over all the sets that the data could have chosen. A reader of a finished study cares about the cohorts that were kept, and
+for them less is needed.
+
+\begin{corollary}[Coverage for the cohorts that were kept]\label{cor:kept}
+Let $\gamma>0$ and $\eta=(\alpha-\gamma)/(1-\gamma)$. For every set $S$ with $\Pr(\hat S=S)>0$,
+\[
+\Pr\big(\beta_S\notin\mathcal C_{1-\alpha}(S)\,\big|\,\hat S=S\big)\ \le\
+\eta+(1-\eta)\,\frac{2\Phi(-q_\gamma)}{\Pr(\hat S=S)} ,
+\]
+where $\Phi$ is the standard normal distribution function. If the bound~\eqref{eq:bound} holds for the cohorts in $S$, the
+same is true for $\theta_S$ and $\mathcal C^{M}_{1-\alpha}(S)$, whatever the violations of the other cohorts. The probability is
+at most $\alpha$ whenever $\Pr(\hat S=S)\ge 2\Phi(-q_\gamma)/\gamma$.
+\end{corollary}
+
+\begin{proof}
+See Appendix~\ref{app:proofs}.
+\end{proof}
+
+Among the samples that keep the same cohorts, the interval therefore covers their average effect even if a dropped cohort
+violates parallel trends badly. The exception is a set that is rarely selected. In our application, with eight cohorts,
+the set has to appear in at least $2\%$ of samples.
 
 We also recommend reporting the
 interval for the ATT alongside it, so that the reader can see what is gained and lost by narrowing the target.
@@ -568,7 +596,9 @@ See Appendix~\ref{app:proofs}.
 The proposition says that dropping cohorts gives a shorter interval once the violations they bring are large enough. A
 simple case shows how large. Take two cohorts of equal size whose estimated effects are independent and equally precise.
 One satisfies parallel trends and is kept, and the other is dropped. At $\alpha=0.05$, the interval for the LATT is
-shorter once the violation in the dropped cohort exceeds $1.59$ standard errors of a single cohort's effect.
+shorter once the violation in the dropped cohort exceeds $1.59$ standard errors of a single cohort's effect. If the dropped
+cohorts are the noisy ones, $s_S$ can be smaller than $s_{\mathcal G}$. The interval for the LATT is then shorter whenever
+$B_S\le B_{\mathcal G}$.
 
 Two points limit how the result should be used. It describes the cost of narrowing the target and does not say
 which target to choose, because the two intervals cover different effects. It also applies only to cohorts chosen in
@@ -587,8 +617,8 @@ There are twelve equally weighted cohorts with four periods before treatment and
 treatment effect of one, so the ATT and the LATT are both one and any difference from one is a bias. Six cohorts
 satisfy parallel trends. The other six have a violation of $V=0.6$ after treatment and a pre-trend of $\phi V$. The
 parameter $\phi$ measures how informative pre-trends are. At $\phi=0$ the violation leaves no trace before treatment,
-and at $\phi=1$ it is fully visible. We draw $\hat\beta$ from a normal distribution with a known covariance matrix and
-an AR(1) correlation of $0.5$ within cohorts. Cohorts are kept by rule~\eqref{eq:rule} with $c=0.40$, and the results
+and at $\phi=1$ it is fully visible. We draw $\hat\beta$ from a normal distribution with a known covariance matrix, a standard
+error of $0.20$ for each coefficient, and an AR(1) correlation of $0.5$ within cohorts. Cohorts are kept by rule~\eqref{eq:rule} with $c=0.40$, and the results
 use $8{,}000$ draws.
 
 Figure~\ref{fig:scope} shows the results. The bias of the ATT estimator is $0.30$ at every value of $\phi$, because it
@@ -613,9 +643,10 @@ coverage at low $\phi$ with and without sample splitting, because the kept cohor
 The same pattern appears in simulated unit-level panels with an estimated covariance matrix. These have $14$ periods,
 $1{,}500$ never-treated units, and six cohorts of $500$ treated units, three of which violate parallel trends. The bias
 of the ATT estimator again stays near $0.30$, and that of the LATT estimator falls toward zero. The panels also show
-why inference has to account for the selection. At $\phi=0.75$, where the selection is uncertain, the conventional
-standard error is $0.016$ while the true one is $0.024$, because the conventional one ignores the variation that comes
-from choosing the cohorts.
+that the target itself can change from sample to sample. At $\phi=0.75$, where the selection is uncertain, the estimate has a
+standard deviation of about $0.025$ across samples. Around the population value for the cohorts kept in each sample it is only
+$0.016$, which matches the conventional standard error. The rest comes from changes in which cohorts are kept. The interval
+is for the cohorts that were kept, which is why they have to be reported.
 
 \subsection{When cohort trends cancel}\label{sec:cancel}
 
@@ -639,7 +670,8 @@ size of the hidden violation.
 \caption{Cohort trends that cancel in the pooled study. In design A downward trends stop at treatment and upward
 trends continue. Design B adds a violation of $0.10$ after treatment in the cohorts with flat pre-trends. Noise is
 the standard error of one cohort coefficient. Results use $50{,}000$ draws, and the relative-magnitudes set uses
-$1{,}000$ draws for coverage and $100$ for length.}
+$1{,}000$ draws for coverage and $100$ for length. Simulation standard errors for coverage are at most $0.2$ percentage points,
+and $1.6$ for the relative-magnitudes set.}
 \label{tab:cancel}
 \small
 \setlength{\tabcolsep}{5pt}
@@ -666,10 +698,11 @@ estimated pooled pre-trend is close to zero, so the set allows for little violat
 in design B. When the estimates are noisy, the noise makes the pre-trend look large. The set then covers, but it is
 longer than the interval for the LATT. The interval for the LATT covers in every row.
 
-Two qualifications apply. The first is that the interval for the LATT depends on $M$. In design B with $M=0$, its
+Two qualifications apply. The first is that the interval for the LATT depends on $M$, and Table~\ref{tab:cancel} gives it the true
+size of the hidden violation. In design B with $M=0$, its
 coverage is zero in the first two rows, $12.5\%$ in the third, and $59.1\%$ in the last. With $M=0.25$ it covers in
 every row, but it is then longer than the relative-magnitudes set in every row as well. At a noise level of $0.10$ its
-median length is $0.617$.
+median length is $0.617$. Appendix~\ref{app:liu} reports these results.
 
 The second is that the pooled study is not always wrong. If every trend continues after treatment, the violations
 still cancel and the conventional interval for the ATT covers $95\%$ of the time. The interval for the LATT with $M=0$
@@ -697,7 +730,8 @@ other.
 \caption{Coverage and length after selection. The target is one. Conv. is the conventional interval, Cond. conditions
 on the selection only, Adj. is the selection-adjusted interval, and Split is sample splitting. Panel A uses
 $100{,}000$ draws with a known covariance matrix. Panel B uses $6{,}000$ simulated panels per row with an estimated
-covariance matrix and six of eight cohorts near the threshold.}
+covariance matrix and six of eight cohorts near the threshold. Simulation standard errors for coverage are at most $0.1$ percentage points in
+Panel A and $0.4$ in Panel B.}
 \label{tab:carve}
 \small
 \begin{tabular}{lcccccccc}
@@ -721,7 +755,7 @@ covariance matrix and six of eight cohorts near the threshold.}
 \end{table}
 
 Panel A of Table~\ref{tab:carve} varies the number of cohorts near the threshold. The covariance matrix is known, and
-the errors before and after treatment are strongly correlated. With no cohort near the threshold, ignoring the
+the errors before and after treatment are strongly correlated, with an AR(1) correlation of $0.85$ within cohorts. With no cohort near the threshold, ignoring the
 selection does no harm. With all eight near it, the conventional interval covers only $81.1\%$ of the time. The other
 three intervals have correct coverage throughout, so they differ in length. The selection-adjusted interval has a
 shorter median length than sample splitting in every row. The conditional interval is similar to ours when no cohort is
@@ -747,9 +781,10 @@ We apply the method to the local effects of the shale boom, using the design of 
 \subsection{Data and design}
 
 \citet{bartik2019} rank the counties of each shale play by how productive the shale beneath them is expected to be.
-Counties in the top quarter of their play are treated, and the other counties of the same play form the comparison
-group. A county is first treated in the year fracking began in its play, so a cohort is a play, or a group of plays,
-that opened in the same year. We take the county ranking and the start dates from their replication package. For
+Counties that they place in the top quarter of their play are treated, and the other counties of the same play form the
+comparison group. A county is first treated in the year when the potential for fracking in its play became public, so a cohort
+is a play, or a group of plays, that opened in the same year. We take the classification of counties and the dates from their
+replication package. For
 population this gives $112$ treated counties in eight cohorts, first treated between 2001 and 2012, and $399$
 comparison counties. We require at least four treated counties in a cohort, which leaves out the Woodford-Arkoma play of
 2006 with two. Some comparison counties were also drilled, so the estimates compare the most productive counties
@@ -774,17 +809,18 @@ in every cohort.
 
 \subsection{What the pooled study shows and hides}
 
-The pooled event study looks reassuring (Figure~\ref{fig:frack}b). The four pooled pre-treatment coefficients are
-$-0.9$, $-0.5$, $-0.1$ and $+0.3$ log points. After treatment the pooled path rises, and the average effect on population
+The pooled pre-treatment coefficients are small (Figure~\ref{fig:frack}b). They are $-0.9$, $-0.5$, $-0.1$ and $+0.3$ log points. After treatment the pooled path rises, and the average effect on population
 is $+1.7$ log points (standard error $0.40$).
 
-Formal tests give at most a weak warning. A joint Wald test of the four pre-treatment coefficients has $p=0.047$. Since
+Formal tests are borderline. A joint Wald test of the four pre-treatment coefficients has $p=0.047$. Since
 the smallest cohorts have only four or five treated counties, we also use a randomization check that does not rely on large samples.
 It reshuffles treated status among the counties of each play $5{,}000$ times, keeping the number of treated counties
 fixed, and recomputes the statistic each time. The Wald test then has $p=0.058$, and the largest $t$ statistic among the
-four coefficients has $p=0.28$.
+four coefficients has $p=0.28$. The pooled study gives little guidance on what to do next. Removing the linear trend in the
+pooled coefficients lowers the estimate to $0.9$, while extending the change in the last period before treatment raises it to
+$2.7$.
 
-The cohorts tell a different story (Figure~\ref{fig:frack}a). In the Barnett cohort of 2001 and the Niobrara cohort of
+The cohorts show where the trends come from (Figure~\ref{fig:frack}a). In the Barnett cohort of 2001 and the Niobrara cohort of
 2010, population in the treated counties was already growing faster than in the rest of the play. Their largest
 pre-treatment coefficients are $6.9$ and $8.4$ log points. In the cohorts of 2003 and 2005 the treated counties were
 growing more slowly than the rest of their plays. These movements partly offset each other in the pooled event study,
@@ -808,7 +844,7 @@ confidence set for the ATT is $[+0.3,+3.5]$ log points, and it first includes ze
 therefore treats the pooled estimate of $1.7$ as the quantity of interest and allows violations scaled to the changes in the pooled pre-trend, the largest of which is $0.4$ log points. The pre-trends of individual cohorts reach $8.4$ log points,
 and the next subsection shows that the cohorts with the largest pre-trends are the ones that raise the pooled
 estimate. An analysis that starts from
-the pooled event study cannot see this.
+the pooled event study cannot tell which cohorts are responsible.
 
 \subsection{The effect for the credible cohorts}
 
@@ -877,15 +913,16 @@ carry over to growing urban areas, where the design cannot separate the boom fro
 
 The dropped cohorts explain the gap. If the growth seen before treatment in the Barnett and Niobrara counties had
 simply continued, it would predict gains of $5.3$ and $6.8$ log points over the post-treatment years. The estimated
-effects for these cohorts are $4.0$ and $5.8$. A rough check points the same way. Subtracting each cohort's own linear
-pre-trend from its estimated effect and averaging over all cohorts gives $+0.9$ log points, close to the LATT.
+effects for these cohorts are $4.0$ and $5.8$.
 
 Figure~\ref{fig:frack}(c) shows how the estimate depends on the threshold. Between $c=1$ and $c=5$ the LATT stays
 between $0.68$ and $0.95$ log points. It rises to $1.1$ when the Barnett cohort enters at $c=7$, and it reaches the
 pooled estimate only when the Niobrara cohort, with a pre-trend of $8.4$ log points, is kept. The intervals are less
-settled. With $M=0$ they exclude zero at every threshold we tried except $1.5$ and $2$, so the conclusion that
-the effect is positive depends on the threshold. Each interval is valid for a single threshold that does not depend on the
-estimates. None of them accounts for trying several.
+settled. With $M=0$ they exclude zero at every threshold we tried except $1.5$ and $2$. Each interval is valid for a single
+threshold that does not depend on the estimates, and none of them accounts for trying several. A simple interval that is valid for
+any choice of cohorts replaces $1.96$ by the critical value that holds for all sets at once, which is $3.17$ here
+\citep{berk2013}. At $c=3$ it is $[-0.26,+1.74]$, and it includes zero at all seven thresholds. The data therefore
+do not settle whether the effect for the credible cohorts is positive.
 
 The randomization check gives further information. The spread of the pooled estimate across the reshuffled samples is
 $0.40$, the same as its standard error. A gap as large as $0.96$ appears in fewer than one in $1{,}000$ of these samples,
@@ -893,7 +930,10 @@ and a LATT as far from zero as $0.74$ appears in about $3\%$ of them. The check 
 treated and comparison counties did not differ at all, before or after treatment. It does not replace an interval.
 
 The data chose these cohorts, so we use the interval of Corollary~\ref{cor:causal}. If parallel trends holds after
-treatment for the kept cohorts, the interval is $[+0.11,+1.37]$ log points. It excludes zero as long as the violation in the kept
+treatment for the kept cohorts, the interval at $c=3$ is $[+0.11,+1.37]$ log points. Corollary~\ref{cor:kept} applies, because
+the same five cohorts are kept in about $20\%$ of samples when we take the estimates as the true values. In that
+simulation, a violation of 10 log points in the 2005 cohort, which is only just dropped, leaves coverage for the kept
+cohorts at $96\%$. The interval excludes zero as long as the violation in the kept
 cohorts stays below $0.11$ log points. This is a small violation. The largest estimated pre-treatment coefficients of the
 kept cohorts range from $0.4$ to $2.5$ log points. At the benchmark $M=c=3$ the interval is $[-2.89,+4.37]$ and contains zero.
 
@@ -946,7 +986,7 @@ Alternative series & $103$ & $1.51$ $(0.49)$ & $1.00$ $(0.33)$ & $[0.34,\,1.67]$
 The LATT is positive mainly because of the 2007 cohort, which contains the Bakken and Woodford-Ardmore plays. It has
 $12$ of the $81$ kept counties and an estimated effect of $3.2$ log points, and it supplies about two thirds of the LATT.
 Its pre-trend is flat, so the screen gives no reason to drop it. Without it the LATT falls to $0.30$ and the interval
-includes zero. The evidence that the effect is above zero therefore rests on this cohort. The gap does not, since it rises to
+includes zero. What evidence there is that the effect is above zero therefore rests on this cohort. The gap does not, since it rises to
 $1.21$ without it.
 
 The last two rows change the comparison group and the data. The LATT is then $0.65$ and $1.0$, and it stays below the
@@ -954,10 +994,15 @@ pooled estimate, although the gap is less than two standard errors in both rows.
 row of the table. With comparisons
 within play and state the interval for the LATT just includes zero. When we leave out each cohort in
 turn, the pooled estimate ranges from $1.1$ to $2.5$ log points and the LATT from $0.3$ to $1.3$, and the LATT is
-always the smaller of the two. We do not cluster by play, because there are only 15 plays.\footnote{We chose this design after examining more than 30 other staggered designs built from public data, most of
+always the smaller of the two. Screening single plays in place of cohorts, among plays with at least four
+treated counties, gives a LATT of $0.96$. We do not cluster by play, because there are only 15 plays.\footnote{We chose this design after examining more than 30 other staggered designs built from public data, most of
 which failed basic checks. The list and the results are in the replication files. We also examined employment, wages and
 income per head in this design. For employment and wages the LATT at $c=3$ is close to the pooled estimate, and income per
 head fails the pooled pre-trend test. When we do cluster by play, the pooled pre-trend for population is rejected.}
+Allowing for spatial
+correlation changes the standard error of the LATT little.\footnote{With weights that decline to zero at distances between 50 and
+500 kilometers \citep{conley1999}, it is between $0.30$ and $0.33$, against $0.31$ when the same calculation treats counties as
+independent. With equal weights up to 100 kilometers it is $0.36$.}
 
 The screen lowers the population estimate, but it does not lower every estimate. Price data cover $70$ treated counties in six cohorts. The pooled
 estimate is $+2.8$ log points (standard error $0.90$). Its pre-trend is less flat than for population. The first pooled
@@ -1075,6 +1120,15 @@ implies $\beta_{\hat S}\notin\mathcal C_{1-\alpha}(\hat S)$. Theorem~\ref{thm:ca
 event together with $\hat S\neq\varnothing$ by $\alpha$. Adding $\pi_M$ for the remaining samples gives the result.
 \end{proof}
 
+\begin{proof}[Proof of Corollary~\ref{cor:kept}]
+Let $A_S$ be the event $\lvert\hat\theta_S-\beta_S\rvert\le q_\gamma s_S$. By the proof of Theorem~\ref{thm:carve}, given
+$\{\hat S=S\}$ and $A_S$ the test of $\beta_S$ rejects with probability $\eta$. Outside $A_S$ it always rejects. The
+probability of a miss given $\{\hat S=S\}$ is therefore $\eta+(1-\eta)\Pr(A_S^c\mid\hat S=S)$, and
+$\Pr(A_S^c\mid\hat S=S)\le\Pr(A_S^c)/\Pr(\hat S=S)=2\Phi(-q_\gamma)/\Pr(\hat S=S)$. If the bound holds for the cohorts in
+$S$, then $\lvert\theta_S-\beta_S\rvert\le B_S$, so a miss of $\theta_S$ by $\mathcal C^{M}_{1-\alpha}(S)$ implies a miss of
+$\beta_S$ by $\mathcal C_{1-\alpha}(S)$. The last claim follows because $\eta+(1-\eta)\gamma=\alpha$.
+\end{proof}
+
 \begin{proof}[Proof of Proposition~\ref{thm:width}]
 Write $h_S=h(B_S,s_S)$ and $h_{\mathcal G}=h(B_{\mathcal G},s_{\mathcal G})$ for the two half-widths.
 Set $c_0=s_S\,\mathrm{cv}_\alpha(B_S/s_S)=h_S$. The map
@@ -1165,7 +1219,8 @@ The second claim follows as in the proof of Corollary~\ref{cor:causal}.
 
 \section{Comparison with bounds on each cohort}\label{app:liu}
 
-The method of \citet{liu2026} also works cohort by cohort. It keeps every cohort and bounds the violation of each one using its own pre-trend, so its target is the ATT. We drop the cohorts with large pre-trends, so our target is the LATT. This appendix
+The method of \citet{liu2026} also works cohort by cohort. It keeps every cohort and bounds the violation of each one using its own pre-trend, and its default target is
+the ATT. We drop the cohorts with large pre-trends, so our target is the LATT. This appendix
 shows what the narrower target buys. The two targets are different in general, but in the designs of
 Section~\ref{sec:cancel} every cohort has the same effect, so both equal one.
 
@@ -1211,15 +1266,16 @@ $0.728$, close to ours at $M=0.10$ in the first row, where it covers $87.7\%$ of
 smoothness interval is much shorter, but it covers as little as $0.4\%$.
 
 In the application the cohort-level bounds give wide intervals for the ATT. For population, relative magnitudes gives $[-2.57,+5.97]$ log points
-at $\bar M=1$, and the interval includes zero once $\bar M$ reaches about $0.26$. Smoothness gives $[+0.44,+4.90]$ at $M_s=0$ and
-$[-0.22,+5.56]$ at $M_s=0.1$. Our intervals for the LATT are $[+0.11,+1.37]$ at $M=0$ and $[-2.89,+4.37]$ at $M=c=3$. The
+at $\bar M=1$, and the interval includes zero once $\bar M$ reaches about $0.26$. Smoothness gives $[+0.45,+4.90]$ at $M_s=0$ and
+$[+0.08,+5.26]$ at $M_s=0.1$, and it includes zero once $M_s$ reaches about $0.11$. Our intervals for the LATT are $[+0.11,+1.37]$ at $M=0$ and $[-2.89,+4.37]$ at $M=c=3$. The
 bounds are in different units, so these rows cannot be matched one to one. They show the trade. Keeping all $112$ treated
 counties leaves an interval that says little about the size of the effect unless the allowed violations are small. With
 $81$ counties the interval is shorter, but it speaks only for those cohorts, and it also becomes wide when large
 violations are allowed.
 
 \textit{Computation.} The smoothness interval has the form of \eqref{eq:flci-hw}, applied to the estimate that subtracts
-each cohort's continued slope. In six simulated samples it matched the package of \citet{liu2026} to within $0.005$. For this bound the application uses the package itself. The exact relative-magnitudes interval is a union over $8^{12}$ cases in the simulations and $8^{8}$ in the application, which is not feasible to compute. We replace the largest
+each cohort's continued slope. In six simulated samples it matched the package of \citet{liu2026} to within $0.005$. In the application the package gives
+a somewhat longer interval at $M_s=0.1$, $[-0.22,+5.56]$. The exact relative-magnitudes interval is a union over $8^{12}$ cases in the simulations and $8^{8}$ in the application, which is not feasible to compute. We replace the largest
 pre-treatment change of each cohort by its estimate and add $1.96$ standard errors on each side. This makes the interval too short. With two cohorts, where the package can be run, the exact interval was $30$ to $57\%$ longer than this approximation in six
 simulated samples.
 

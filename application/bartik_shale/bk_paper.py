@@ -32,7 +32,7 @@ for k in ('population','county HPI'):
         sel=np.array([x['g'] in kp for x in co]); v=np.where(sel,nn,0)/nn[sel].sum(); Uv=np.einsum('g,sge->se',v,U); sv=np.sqrt((Uv**2).sum(0)); su=np.sqrt((Up**2).sum(0))
         for path,s,lab,col in ((pool,su,'all cohorts','#c0504d'),(v@b,sv,'kept cohorts','#3b6ea5')):
             y=np.insert(path,pp,0); e=np.insert(s,pp,0); ax[1].errorbar(np.array(ev)+(0.1 if col=='#3b6ea5' else -0.1),y,yerr=1.96*e,fmt='o-',c=col,ms=4,capsize=2,label=lab)
-        ax[1].axhline(0,c='k',lw=.7); ax[1].axvline(-.5,c='k',ls=':',lw=.7); ax[1].legend(frameon=False); ax[1].set_xlabel('years since first fracking in play'); ax[1].set_title('(b) Event study, 100 x log population')
+        ax[1].axhline(0,c='k',lw=.7); ax[1].axvline(-.5,c='k',ls=':',lw=.7); ax[1].legend(frameon=False); ax[1].set_xlabel('years since first treatment'); ax[1].set_title('(b) Event study, 100 x log population')
         cs=sorted(H); ax[2].plot(cs,[H[c]['LATT'] for c in cs],'o-',c='#3b6ea5',label='LATT'); ax[2].fill_between(cs,[H[c]['adj'][0] for c in cs],[H[c]['adj'][1] for c in cs],color='#3b6ea5',alpha=.2,label='selection-adjusted, M = 0')
         ax[2].axhline(res[k]['ATT'],c='#c0504d',ls='--',label='ATT'); ax[2].axhline(0,c='k',lw=.7); ax[2].set_xlabel('threshold c'); ax[2].legend(frameon=False,fontsize=8); ax[2].set_title('(c) LATT as the threshold rises')
         plt.tight_layout(); plt.savefig(R6+'../../honest-latt-sim/fracking_play_diagnostic.png',dpi=200)
