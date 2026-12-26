@@ -61,17 +61,14 @@ same date. These effects are then averaged, usually to estimate the average trea
 cohort effect is credible only if parallel trends holds for that cohort. Whether it holds depends on how units select into treatment \citep{ghanem2022selection}.
 Cohorts adopt at different times and for different reasons, so it may hold for some cohorts and fail for others.
 
-The usual check can miss this. A pooled pre-trend averages over
-cohorts, so it can look flat when individual cohorts have large trends that move in opposite directions. If
-those trends continue after treatment, the estimated effects for these cohorts are biased, their confidence
-intervals are misleading, and differences in trends can be mistaken for differences in treatment effects. Any
-average that includes these cohorts is also biased unless the violations cancel, and a flat pooled pre-trend
-does not show that they still cancel after treatment. A common response is to report bounds that allow for
-violations of parallel trends \citep{rambachan2023}. When these bounds are scaled to the pooled pre-trend, they
-inherit this weakness if the estimates are precise. In one of our simulations the pooled pre-trend test passes $95\%$
-of the time, yet the confidence set based on these bounds contains the true effect in fewer than one percent of
-samples. When the estimates are noisy, the bounds do cover, but the confidence set is wide. This leaves a question open. If only some cohorts are credible, what effect can we report for them, and how do we
-conduct inference when the data decide which cohorts they are?
+The usual check can miss this. A pooled pre-trend averages over cohorts, so it can look flat when individual cohorts have
+large trends in opposite directions. If those trends continue after treatment, the estimated effects for these cohorts are
+biased, and so is any average that includes them unless the violations still cancel. A common response is to report bounds
+that allow for violations of parallel trends \citep{rambachan2023}. When the estimates are precise, bounds scaled to the
+pooled pre-trend inherit the problem. In one of our simulations the pooled pre-trend test passes $95\%$ of the time, yet
+the confidence set based on these bounds contains the true effect in fewer than one percent of samples. This leaves a
+question open. If only some cohorts are credible, what effect can we report for them, and how do we conduct inference when
+the data decide which cohorts they are?
 
 This paper answers that question. We change the target from the average effect for all treated cohorts to the
 average effect for the credible ones, which in the leading case are the cohorts with nearly flat pre-trends.
